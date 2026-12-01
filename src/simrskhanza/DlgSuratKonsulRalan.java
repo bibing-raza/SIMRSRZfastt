@@ -926,8 +926,7 @@ public class DlgSuratKonsulRalan extends javax.swing.JDialog {
             param.put("poliAwal", Sequel.cariIsi("select pl.nm_poli from reg_periksa rp "
                     + "inner join poliklinik pl on pl.kd_poli=rp.kd_poli where rp.no_rawat='" + TNoRw.getText() + "'"));
             param.put("dokterPengonsul", drPengonsul);
-            param.put("tglKunjungan", Valid.SetTglINDONESIA(Sequel.cariIsi("select tgl_permintaan_konsul from surat_konsul_unit_ralan where "
-                    + "waktu_simpan='" + tbKonsul.getValueAt(tbKonsul.getSelectedRow(), 0).toString() + "'")));
+            param.put("tglKunjungan", Valid.SetTglINDONESIA(Sequel.cariIsi("select tgl_registrasi from reg_periksa where no_rawat='" + TNoRw.getText() + "'")));
             param.put("poliTujuan", TPoli.getText());
             param.put("jenisKonsul", cmbJenisKonsul.getSelectedItem().toString());
             param.put("dokterPenjawab", dokterpenjawab);

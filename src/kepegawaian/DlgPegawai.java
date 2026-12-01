@@ -2005,7 +2005,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void tampilAktif() {
         Valid.tabelKosong(tabMode);
         try {
-            ps = koneksi.prepareStatement("SELECT p.*, DATE_FORMAT(p.tgl_lahir,'%d-%m-%Y') tgl_lhr, IF(p.jk='Pria','Laki-laki','Perempuan') jk, CONCAT(p.alamat,', ',p.kota) almt, "
+            ps = koneksi.prepareStatement("SELECT p.*, DATE_FORMAT(p.tgl_lahir,'%d-%m-%Y') tgl_lhr, IF(p.jk='Pria','Laki-laki','Perempuan') jenkel, CONCAT(p.alamat,', ',p.kota) almt, "
                     + "j.nm_jbtn, d.nama nm_dep, sw.ktg stwp, sk.ktg stsk, format(p.gapok,0) gapok, date_format(p.mulai_kerja,'%d-%m-%Y') ml_krja, "
                     + "i.persen indeksing, p.bpd nm_bank, date_format(p.mulai_kontrak,'%d-%m-%Y') ml_kontrak, d.dep_id, "
                     + "IF(p.tmt_pangkat IS NULL OR p.tmt_pangkat = '0000-00-00',CURDATE(),p.tmt_pangkat) tglTmt, "
@@ -2070,7 +2070,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs.getString("nama"),
                         rs.getString("tmp_lahir"),
                         rs.getString("tgl_lhr"),
-                        rs.getString("jk"),
+                        rs.getString("jenkel"),
                         rs.getString("almt"),
                         rs.getString("pendidikan"),
                         rs.getString("nm_jbtn"),
@@ -2135,7 +2135,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void tampilNonAktif() {
         Valid.tabelKosong(tabMode1);
         try {
-            ps1 = koneksi.prepareStatement("SELECT p.*, DATE_FORMAT(p.tgl_lahir,'%d-%m-%Y') tgl_lhr, IF(p.jk='Pria','Laki-laki','Perempuan') jk, CONCAT(p.alamat,', ',p.kota) almt, "
+            ps1 = koneksi.prepareStatement("SELECT p.*, DATE_FORMAT(p.tgl_lahir,'%d-%m-%Y') tgl_lhr, IF(p.jk='Pria','Laki-laki','Perempuan') jenkel, CONCAT(p.alamat,', ',p.kota) almt, "
                     + "j.nm_jbtn, d.nama nm_dep, sw.ktg stwp, sk.ktg stsk, format(p.gapok,0) gapok, date_format(p.mulai_kerja,'%d-%m-%Y') ml_krja, "
                     + "i.persen indeksing, p.bpd nm_bank, date_format(p.mulai_kontrak,'%d-%m-%Y') ml_kontrak, d.dep_id, "
                     + "IF(p.tmt_pangkat IS NULL OR p.tmt_pangkat = '0000-00-00',CURDATE(),p.tmt_pangkat) tglTmt, "
@@ -2200,7 +2200,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs1.getString("nama"),
                         rs1.getString("tmp_lahir"),
                         rs1.getString("tgl_lhr"),
-                        rs1.getString("jk"),
+                        rs1.getString("jenkel"),
                         rs1.getString("almt"),
                         rs1.getString("pendidikan"),
                         rs1.getString("nm_jbtn"),
@@ -2373,13 +2373,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             TnoSurat.setText(tbPegawai.getValueAt(tbPegawai.getSelectedRow(), 46).toString());
             cmbSumber.setSelectedItem(tbPegawai.getValueAt(tbPegawai.getSelectedRow(), 47).toString());
             
-            switch (tbPegawai.getValueAt(tbPegawai.getSelectedRow(), 4).toString()) {
-                case "Laki-laki":
-                    CmbJk.setSelectedItem("LAKI-LAKI");
-                    break;
-                case "Perempuan":
-                    CmbJk.setSelectedItem("PEREMPUAN");
-                    break;
+            if (tbPegawai.getValueAt(tbPegawai.getSelectedRow(), 4).toString().equals("Laki-laki")) {
+                CmbJk.setSelectedIndex(0);
+            } else {
+                CmbJk.setSelectedIndex(1);
             }
 
             if (cekmkAwal.equals("ya")) {
@@ -2457,13 +2454,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             TnoSurat.setText(tbPegawai1.getValueAt(tbPegawai1.getSelectedRow(), 46).toString());
             cmbSumber.setSelectedItem(tbPegawai1.getValueAt(tbPegawai1.getSelectedRow(), 47).toString());
 
-            switch (tbPegawai1.getValueAt(tbPegawai1.getSelectedRow(), 4).toString()) {
-                case "Laki-laki":
-                    CmbJk.setSelectedItem("LAKI-LAKI");
-                    break;
-                case "Perempuan":
-                    CmbJk.setSelectedItem("PEREMPUAN");
-                    break;
+            if (tbPegawai1.getValueAt(tbPegawai1.getSelectedRow(), 4).toString().equals("Laki-laki")) {
+                CmbJk.setSelectedIndex(0);
+            } else {
+                CmbJk.setSelectedIndex(1);
             }
             
             if (cekmkAkhir.equals("ya")) {

@@ -3336,8 +3336,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         } else if (TabData.getSelectedIndex() == 6) {
             Sequel.hapusIisiFolder(Sequel.cariFolderTte() + File.separator);
             tampilRiwayatResum();
-            tampilRingkasanPulangRanap(Sequel.cariIsi("select r.no_rawat from ringkasan_pulang_ranap r inner join reg_periksa rp on rp.no_rawat=r.no_rawat "
-                    + "where rp.no_rkm_medis='" + TNoRM.getText() + "' order by r.no_rawat desc limit 1"));
+            tampilRingkasanPulangRanap(TNoRw.getText());
         }
     }//GEN-LAST:event_TabDataMouseClicked
 
@@ -8476,7 +8475,8 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     + "WHERE ki2.no_rawat = rpr.no_rawat ORDER BY CASE WHEN ki2.stts_pulang = '-' THEN 0 ELSE 1 END, ki2.tgl_masuk DESC, ki2.jam_masuk DESC LIMIT 1) "
                     + "INNER JOIN kamar k ON k.kd_kamar = ki.kd_kamar INNER JOIN bangsal b ON b.kd_bangsal = k.kd_bangsal "
                     + "INNER JOIN dpjp_ranap dr ON dr.no_rawat = rpr.no_rawat INNER JOIN pegawai pg ON pg.nik = dr.kd_dokter "
-                    + "WHERE rp.no_rkm_medis = '" + TNoRM.getText() + "' ORDER BY rpr.no_rawat DESC");
+                    + "WHERE rpr.no_rawat = '" + TNoRw.getText() + "' ORDER BY rpr.no_rawat DESC");
+//                    + "WHERE rp.no_rkm_medis = '" + TNoRM.getText() + "' ORDER BY rpr.no_rawat DESC");
             try {
                 rsResum = psResum.executeQuery();
                 x = 1;

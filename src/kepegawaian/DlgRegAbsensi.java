@@ -15,6 +15,7 @@ import fungsi.akses;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import java.awt.BorderLayout;
+import java.awt.Cursor;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.net.URI;
@@ -107,7 +108,8 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
         PanelContent.setLayout(new BorderLayout());
 
         if ("AKTIF".equalsIgnoreCase(koneksiDB.URLABSENSISERVER().trim())) {
-            urlTerakhir = "https://192.168.0.230:8443/absensi/regabsensi/registrasi.php";
+//            urlTerakhir = "https://192.168.0.230:8443/absensi/regabsensi/registrasi.php";
+            urlTerakhir = "https://apps.rsraza.local:8443/absensi/regabsensi/registrasi.php";            
         } else {
             urlTerakhir = "http://localhost:8080/absensirz/regabsensi/registrasi.php";
         }
@@ -136,7 +138,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
         internalFrame1 = new widget.InternalFrame();
         panelGlass6 = new widget.panelisi();
-        jLabel17 = new widget.Label();
+        BtnPegawai = new widget.Button();
         BtnKeluar = new widget.Button();
         PanelContent = new widget.panelisi();
 
@@ -154,13 +156,19 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
         panelGlass6.setPreferredSize(new java.awt.Dimension(44, 48));
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 9, 9));
 
-        jLabel17.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel17.setName("jLabel17"); // NOI18N
-        jLabel17.setPreferredSize(new java.awt.Dimension(15, 23));
-        panelGlass6.add(jLabel17);
+        BtnPegawai.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/barralan.png"))); // NOI18N
+        BtnPegawai.setText("Kepegawaian");
+        BtnPegawai.setName("BtnPegawai"); // NOI18N
+        BtnPegawai.setPreferredSize(new java.awt.Dimension(130, 30));
+        BtnPegawai.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPegawaiActionPerformed(evt);
+            }
+        });
+        panelGlass6.add(BtnPegawai);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -201,6 +209,22 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
+    private void BtnPegawaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPegawaiActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        akses.setform("DlgRegAbsensi");
+        DlgPegawai pegawai = new DlgPegawai(null, false);        
+        pegawai.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        pegawai.setLocationRelativeTo(internalFrame1);
+        pegawai.ChkInput.setSelected(true);
+        pegawai.isForm();
+        pegawai.isCek();
+        pegawai.emptTeks();
+        pegawai.TCari.setText("");
+        pegawai.TCari.requestFocus();
+        pegawai.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnPegawaiActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -219,9 +243,9 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnKeluar;
+    private widget.Button BtnPegawai;
     private widget.panelisi PanelContent;
     private widget.InternalFrame internalFrame1;
-    private widget.Label jLabel17;
     private widget.panelisi panelGlass6;
     // End of variables declaration//GEN-END:variables
 
@@ -248,8 +272,16 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
                     && path != null
                     && path.startsWith("/absensi/regabsensi/");
 
-            boolean diizinkan
-                    = alamat.getUserInfo() == null && (lokal || server);
+            // Izin HTTP melalui domain internal RSUD Ratu Zalecha.
+            boolean serverDomain = "https".equalsIgnoreCase(alamat.getScheme())
+                    && "apps.rsraza.local".equalsIgnoreCase(alamat.getHost())
+                    && alamat.getPort() == 8443
+                    && path != null
+                    && path.startsWith("/absensi/regabsensi/");
+
+            boolean diizinkan = alamat.getUserInfo() == null
+                    && (lokal || server || serverDomain);
+
 
             if (!diizinkan) {
                 throw new IllegalArgumentException("Alamat registrasi belum diizinkan: " + url);
@@ -469,13 +501,13 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
         // Cari sertifikat dari lokasi aplikasi hingga 4 tingkat ke atas.
         // Contoh:
-        // 1. dist/setting/absensi-root.crt
-        // 2. build/classes/setting/absensi-root.crt
-        // 3. build/setting/absensi-root.crt
-        // 4. setting/absensi-root.crt (folder project)
+        // 1. dist/setting/rootCA.crt
+        // 2. build/classes/setting/rootCA.crt
+        // 3. build/setting/rootCA.crt
+        // 4. setting/rootCA.crt (folder project)
         for (int i = 0; i < 4 && folderCari != null; i++) {
             File kandidat = folderCari.resolve("setting")
-                    .resolve("absensi-root.crt").toFile();
+                    .resolve("rootCA.crt").toFile();
 
             if (kandidat.isFile()) {
                 fileCA = kandidat;
@@ -487,7 +519,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
         // Jika sertifikat tidak ditemukan, hentikan koneksi HTTPS.
         if (fileCA == null) {
-            throw new java.io.FileNotFoundException("File setting/absensi-root.crt tidak ditemukan. " + "Lokasi aplikasi: " + folderAplikasi);
+            throw new java.io.FileNotFoundException("File setting/rootCA.crt tidak ditemukan. " + "Lokasi aplikasi: " + folderAplikasi);
         }
 
         System.out.println("Sertifikat CA Absensi : " + fileCA.getAbsolutePath());

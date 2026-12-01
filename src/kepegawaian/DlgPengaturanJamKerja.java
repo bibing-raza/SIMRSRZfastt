@@ -191,7 +191,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 38, 120, 23);
 
-        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)" }));
+        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)", "24 Jam (Sehari Semalam)" }));
         cmbHari.setName("cmbHari"); // NOI18N
         cmbHari.setPreferredSize(new java.awt.Dimension(55, 23));
         cmbHari.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -200,7 +200,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbHari);
-        cmbHari.setBounds(125, 38, 115, 23);
+        cmbHari.setBounds(125, 38, 150, 23);
 
         jLabel24.setForeground(new java.awt.Color(0, 0, 0));
         jLabel24.setText("Jam Datang Normal :");
@@ -374,6 +374,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -391,6 +392,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
+        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -408,6 +410,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnBatal);
 
         BtnGanti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnGanti.setMnemonic('G');
         BtnGanti.setText("Ganti");
         BtnGanti.setToolTipText("Alt+G");
         BtnGanti.setName("BtnGanti"); // NOI18N
@@ -425,6 +428,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnGanti);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -442,6 +446,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnAll);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -480,6 +485,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass10.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('2');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setName("BtnCari"); // NOI18N
         BtnCari.setPreferredSize(new java.awt.Dimension(130, 23));

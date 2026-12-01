@@ -893,16 +893,16 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode2);
         try {
             ps2 = koneksi.prepareStatement("SELECT CASE "
-                    + "WHEN nm_gedung LIKE '%INST%' OR nm_gedung = '-' OR nm_gedung LIKE '%UNIT%' OR nm_gedung = 'IPSRS' THEN nm_gedung ELSE concat( 'Rg. Rawat ', nm_gedung ) END unit "
+                    + "WHEN nm_gedung LIKE '%INST%' OR nm_gedung = '-' OR nm_gedung LIKE '%UNIT%' OR nm_gedung LIKE '%UPM%' OR nm_gedung = 'IPSRS' THEN nm_gedung ELSE concat( 'Rg. Rawat ', nm_gedung ) END unit "
                     + "FROM bangsal "
-                    + "WHERE nm_gedung NOT IN ('SUB. BAG. SDM', 'SUB. BAG. HUKUM', 'BAYI SEHAT', 'BAGIAN KEUANGAN', 'BID. PELAYANAN MEDIK', 'IGD', 'UPM', 'INST. PEM. JENAZAH') AND nm_gedung <> '-' "
+                    + "WHERE nm_gedung NOT IN ('SUB. BAG. SDM', 'SUB. BAG. HUKUM', 'BAYI SEHAT', 'BAGIAN KEUANGAN', 'BID. PELAYANAN MEDIK', 'IGD', 'INST. PEM. JENAZAH') AND nm_gedung <> '-' "
                     + "GROUP BY nm_gedung UNION ALL SELECT 'MANAJEMEN' UNION ALL SELECT 'RUMAH SAKIT' UNION ALL SELECT DISTINCT "
                     + "CASE WHEN nm_poli = 'IGD'  OR nm_poli LIKE '%UNIT%' THEN nm_poli "
                     + "     WHEN UPPER(nm_poli) LIKE '%BEDAH%' THEN 'Poliklinik BEDAH' "
                     + "     WHEN UPPER(nm_poli) LIKE '%GIGI%' THEN 'Poliklinik GIGI' "
                     + "     WHEN UPPER(nm_poli) LIKE '%ORTHOPEDI%' THEN 'Poliklinik ORTHOPEDI' "
                     + "     WHEN UPPER(nm_poli) LIKE '%REHABILITASI MEDIK%' THEN 'Poliklinik REHABILITASI MEDIK' ELSE CONCAT('Poliklinik ', nm_poli) END AS unit "
-                    + "	FROM poliklinik WHERE kd_poli NOT IN ('-', 'LAA', 'LAB', 'RAD', 'KJH', 'IOB', 'UMUM', 'MCHJ', 'PON') ORDER BY unit");
+                    + "	FROM poliklinik WHERE kd_poli NOT IN ('-', 'LAA', 'LAB', 'RAD', 'KJH', 'IOB', 'PON') ORDER BY unit");
             try {
                 rs2 = ps2.executeQuery();
                 while (rs2.next()) {
