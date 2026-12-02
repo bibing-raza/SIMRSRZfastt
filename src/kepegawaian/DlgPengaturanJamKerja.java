@@ -191,7 +191,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 38, 120, 23);
 
-        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)", "24 Jam (Sehari Semalam)" }));
+        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)", "24 Jam (Sehari Semalam)", "Sift (Pagi)", "Sift (Sore)" }));
         cmbHari.setName("cmbHari"); // NOI18N
         cmbHari.setPreferredSize(new java.awt.Dimension(55, 23));
         cmbHari.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -882,8 +882,8 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
     }
     
     public void isCek() {
-        BtnSimpan.setEnabled(akses.getpetugas());
-        BtnGanti.setEnabled(akses.getpetugas());
+        BtnSimpan.setEnabled(akses.getpegawai_admin());
+        BtnGanti.setEnabled(akses.getpegawai_admin());
     }
     
     public void awalData() {

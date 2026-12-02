@@ -2493,9 +2493,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }
     
     public void isCek(){
-        MnHapus.setEnabled(akses.getpegawai_admin());
+        MnHapus.setEnabled(akses.getadmin());
         
-        if (akses.getpegawai_admin() == true || akses.getpetugas() == true) {
+        if (akses.getpegawai_admin() == true) {
             BtnSimpan.setEnabled(true);
             BtnEdit.setEnabled(true);
         } else {

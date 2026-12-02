@@ -151,7 +151,7 @@
             <Component class="widget.ComboBox" name="cmbHari">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="13">
+                  <StringArray count="15">
                     <StringItem index="0" value="-"/>
                     <StringItem index="1" value="Senin s.d Kamis"/>
                     <StringItem index="2" value="Senin s.d Jumat"/>
@@ -165,6 +165,8 @@
                     <StringItem index="10" value="Sift 2 (Siang)"/>
                     <StringItem index="11" value="Sift 3 (Malam)"/>
                     <StringItem index="12" value="24 Jam (Sehari Semalam)"/>
+                    <StringItem index="13" value="Sift (Pagi)"/>
+                    <StringItem index="14" value="Sift (Sore)"/>
                   </StringArray>
                 </Property>
                 <Property name="name" type="java.lang.String" value="cmbHari" noResource="true"/>

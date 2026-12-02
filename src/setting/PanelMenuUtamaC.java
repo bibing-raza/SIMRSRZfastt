@@ -486,12 +486,12 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         jmlmenu = 0;
         String cari = TCari.getText().toLowerCase().trim();
 
-        if (akses.getpetugas() && btnDataAbsensi.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getpegawai_admin() && btnDataAbsensi.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnDataAbsensi);
             jmlmenu++;
         }
         
-        if (akses.getpetugas() && btnRegAbsensi.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getpegawai_admin() && btnRegAbsensi.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnRegAbsensi);
             jmlmenu++;
         }
@@ -501,7 +501,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
         
-        if (akses.getpetugas() && btnPengaturanJamKerja.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getpegawai_admin() && btnPengaturanJamKerja.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnPengaturanJamKerja);
             jmlmenu++;
         }
@@ -511,12 +511,12 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
         
-        if (akses.getpegawai_admin() && btnDataJabatan.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getadmin() && btnDataJabatan.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnDataJabatan);
             jmlmenu++;
         }
         
-        if (akses.getpegawai_admin() && btnMasterJabatanKomite.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getadmin() && btnMasterJabatanKomite.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnMasterJabatanKomite);
             jmlmenu++;
         }
@@ -526,7 +526,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
         
-        if ((akses.getpegawai_admin() || akses.getpegawai_user() || akses.getpetugas()) && btnKepegawaian.getText().toLowerCase().trim().contains(cari)) {
+        if (akses.getpegawai_admin() && btnKepegawaian.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnKepegawaian);
             jmlmenu++;
         }
@@ -563,12 +563,12 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         FormMenu.removeAll();
         jmlmenu = 0;
         
-        if (akses.getpetugas() == true) {
+        if (akses.getpegawai_admin() == true) {
             FormMenu.add(btnDataAbsensi);
             jmlmenu++;
         }
         
-        if (akses.getpetugas() == true) {
+        if (akses.getpegawai_admin() == true) {
             FormMenu.add(btnRegAbsensi);
             jmlmenu++;
         }
@@ -578,7 +578,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
         
-        if (akses.getpetugas() == true) {
+        if (akses.getpegawai_admin() == true) {
             FormMenu.add(btnPengaturanJamKerja);
             jmlmenu++;
         }
@@ -588,12 +588,12 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
 
-        if (akses.getpegawai_admin() == true) {
+        if (akses.getadmin()== true) {
             FormMenu.add(btnDataJabatan);
             jmlmenu++;
         }
 
-        if (akses.getpegawai_admin() == true) {
+        if (akses.getadmin()== true) {
             FormMenu.add(btnMasterJabatanKomite);
             jmlmenu++;
         }
@@ -603,7 +603,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
             jmlmenu++;
         }
 
-        if ((akses.getpegawai_admin() == true) || (akses.getpegawai_user() == true) || akses.getpetugas() == true) {
+        if ((akses.getpegawai_admin() == true)) {
             FormMenu.add(btnKepegawaian);
             jmlmenu++;
         }

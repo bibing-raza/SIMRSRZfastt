@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 01/12/2026 15:11:51
+ Date: 02/12/2026 15:54:36
 */
 
 SET NAMES utf8mb4;
@@ -23,7 +23,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `absensi`;
 CREATE TABLE `absensi`  (
   `nip` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
-  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)','Sift (Pagi)','Sift (Sore)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `tgl_datang_absen` date NULL DEFAULT NULL,
   `jam_datang_absen` time NULL DEFAULT NULL,
   `wkt_keterlambatan_datang` time NULL DEFAULT NULL,
@@ -46,7 +46,8 @@ CREATE TABLE `absensi`  (
   INDEX `nip`(`nip` ASC) USING BTREE,
   INDEX `tgl_datang_absen`(`tgl_datang_absen` ASC) USING BTREE,
   INDEX `tgl_pulang_absen`(`tgl_pulang_absen` ASC) USING BTREE,
-  CONSTRAINT `absensi_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `absensi_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `absensi_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `reg_absensi` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -66,7 +67,10 @@ CREATE TABLE `absensi_acuan_harian`  (
   `bekerja_dengan_sift` varchar(5) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `jam_datang` time NOT NULL,
   `jam_pulang` time NOT NULL,
-  PRIMARY KEY (`nip`, `waktu_simpan`) USING BTREE
+  PRIMARY KEY (`nip`, `waktu_simpan`) USING BTREE,
+  INDEX `nip`(`nip` ASC) USING BTREE,
+  CONSTRAINT `absensi_acuan_harian_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `reg_absensi` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `absensi_acuan_harian_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -255130,7 +255134,7 @@ CREATE TABLE `pengamatan_menyusui_perinatologi`  (
 DROP TABLE IF EXISTS `pengaturan_jam_kerja`;
 CREATE TABLE `pengaturan_jam_kerja`  (
   `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
-  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)','Sift (Pagi)','Sift (Sore)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `jam_datang_normal` time NOT NULL,
   `jam_pulang_normal` time NOT NULL,
   `jam_datang_ramadhan` time NOT NULL,
@@ -301816,7 +301820,7 @@ DROP TABLE IF EXISTS `reg_absensi`;
 CREATE TABLE `reg_absensi`  (
   `nip` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
-  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)','Sift (Pagi)','Sift (Sore)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `aktivasi_momen` enum('-','Hari Kerja Normal','Hari Kerja Ramadhan') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `nm_gedung` varchar(200) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `bekerja_dengan_sift` enum('Ya','Tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
