@@ -108,8 +108,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
         PanelContent.setLayout(new BorderLayout());
 
         if ("AKTIF".equalsIgnoreCase(koneksiDB.URLABSENSISERVER().trim())) {
-//            urlTerakhir = "https://192.168.0.230:8443/absensi/regabsensi/registrasi.php";
-            urlTerakhir = "https://apps.rsraza.local:8443/absensi/regabsensi/registrasi.php";            
+            urlTerakhir = "https://apps.rsraza.local:8443/absensi/regabsensi/registrasi.php/" + idParameter;
         } else {
             urlTerakhir = "http://localhost:8080/absensirz/regabsensi/registrasi.php";
         }
