@@ -9,31 +9,22 @@ import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.File;
-import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Properties;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.RowSorter;
-import javax.swing.SortOrder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
-import javax.swing.table.TableRowSorter;
-import kepegawaian.DlgCariPetugas;
 import laporan.DlgHasilPenunjangMedis;
 import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import simrskhanza.DlgCariDokter;
@@ -48,7 +39,6 @@ public class RMEvaluasiPraAnestesi extends javax.swing.JDialog {
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private Properties prop = new Properties();
     private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6;
     private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6;
     private int i = 0, x = 0, pilihDokter = 0, pilihan = 0;
@@ -2114,7 +2104,7 @@ public class RMEvaluasiPraAnestesi extends javax.swing.JDialog {
     }//GEN-LAST:event_TriwAnestesiKeyPressed
 
     private void TrencanaAnesKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TrencanaAnesKeyPressed
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+        if (evt.getKeyCode() == KeyEvent.VK_TAB) {
             Tinstruksi.requestFocus();
         }
     }//GEN-LAST:event_TrencanaAnesKeyPressed

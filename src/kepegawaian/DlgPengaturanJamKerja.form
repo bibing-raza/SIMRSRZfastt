@@ -89,7 +89,7 @@
             <Component class="widget.ComboBox" name="cmbKelompok">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="29">
+                  <StringArray count="31">
                     <StringItem index="0" value="-"/>
                     <StringItem index="1" value="Manajemen"/>
                     <StringItem index="2" value="Instalasi Rawat Jalan (Poliklinik)"/>
@@ -119,6 +119,8 @@
                     <StringItem index="26" value="Informasi dan SIPO"/>
                     <StringItem index="27" value="Dokter Spesialis"/>
                     <StringItem index="28" value="Loper Obat"/>
+                    <StringItem index="29" value="Instalasi Bedah Sentral (IBS)"/>
+                    <StringItem index="30" value="Area Produksi Makanan"/>
                   </StringArray>
                 </Property>
                 <Property name="name" type="java.lang.String" value="cmbKelompok" noResource="true"/>
@@ -152,7 +154,7 @@
             <Component class="widget.ComboBox" name="cmbHari">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="16">
+                  <StringArray count="17">
                     <StringItem index="0" value="-"/>
                     <StringItem index="1" value="Senin s.d Kamis"/>
                     <StringItem index="2" value="Senin s.d Jumat"/>
@@ -169,6 +171,7 @@
                     <StringItem index="13" value="Sift (Pagi)"/>
                     <StringItem index="14" value="Sift (Sore)"/>
                     <StringItem index="15" value="Sift (Middle)"/>
+                    <StringItem index="16" value="Sift (CITO)"/>
                   </StringArray>
                 </Property>
                 <Property name="name" type="java.lang.String" value="cmbHari" noResource="true"/>

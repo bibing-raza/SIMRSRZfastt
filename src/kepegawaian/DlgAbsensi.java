@@ -61,7 +61,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
 
         String[] row = {"NIP/NR", "Nama Pegawai/Karyawan", "Kelompok Kerja", "Hari/Sift Kerja", "Momen Kerja", "Lokasi/Tempat Bertugas",
             "Tgl. Kerja/Absen Dtg.", "Jam Absen Dtg.", "Ket. Absen Datang", "Ket. Terlambat Dtg.", "Tgl. Absen Plg.", "Jam Absen Plg.", "Ket. Absen Pulang",
-            "Ket. Terlambat Plg.", "Kualitas Absen", "Jenis Absensi", "waktu_simpan"};
+            "Ket. Terlambat Plg.", "Kualitas Absen", "Jenis Absensi", "waktu_simpan", "tgl_datang_absen"};
         
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -71,7 +71,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         tbAbsensi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAbsensi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < 18; i++) {
             TableColumn column = tbAbsensi.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(130);
@@ -106,6 +106,9 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             } else if (i == 15) {
                 column.setPreferredWidth(100);
             } else if (i == 16) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 17) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }
@@ -613,7 +616,10 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         if (tbAbsensi.getSelectedRow() != -1) {
             x = JOptionPane.showConfirmDialog(rootPane, "Yakin data mau dihapus..??", "Konfirmasi", JOptionPane.YES_NO_OPTION);
             if (x == JOptionPane.YES_OPTION) {
-                Sequel.queryu("delete from absensi where waktu_simpan='" + tbAbsensi.getValueAt(tbAbsensi.getSelectedRow(), 16).toString() + "'");
+                Sequel.queryu("delete from absensi where nip='" + tbAbsensi.getValueAt(tbAbsensi.getSelectedRow(), 0).toString() + "' "
+                        + "and tgl_datang_absen='" + tbAbsensi.getValueAt(tbAbsensi.getSelectedRow(), 17).toString() + "'");
+                Sequel.queryu("delete from absensi_acuan_harian where nip='" + tbAbsensi.getValueAt(tbAbsensi.getSelectedRow(), 0).toString() + "' "
+                        + "and date(waktu_simpan)='" + tbAbsensi.getValueAt(tbAbsensi.getSelectedRow(), 17).toString() + "'");
                 tampil();
             } else {
                 tampil();
@@ -741,7 +747,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
                     + "        WHEN a.absen_lengkap = 'belum' THEN 'Sedang Bekerja' "
                     + "        ELSE 'Lengkap' END AS kualitasAbsen, "
                     + "    IFNULL(a.jenis_absensi, '-') AS jenis_absensi, "
-                    + "    IFNULL(CAST(a.waktu_simpan AS CHAR), '-') AS waktu_simpan "
+                    + "    IFNULL(CAST(a.waktu_simpan AS CHAR), '-') AS waktu_simpan, a.tgl_datang_absen "
                     + "FROM (SELECT ra.nip, pg.nama, MAX(ra.kelompok_kerja) AS kelompok_kerja, MAX(ra.aktivasi_momen) AS aktivasi_momen, MAX(ra.nm_gedung) AS nm_gedung FROM reg_absensi ra "
                     + "    INNER JOIN pegawai pg ON pg.nik = ra.nip GROUP BY ra.nip, pg.nama) dk "
                     + "CROSS JOIN (SELECT DATE_ADD(?, INTERVAL angka.n DAY) AS tanggal "
@@ -804,7 +810,8 @@ public final class DlgAbsensi extends javax.swing.JDialog {
                         rs.getString("ketLambatPulang"),
                         rs.getString("kualitasAbsen"),
                         rs.getString("jenis_absensi"),
-                        rs.getString("waktu_simpan")
+                        rs.getString("waktu_simpan"),
+                        rs.getString("tgl_datang_absen")
                     });
                 }
             } catch (Exception e) {

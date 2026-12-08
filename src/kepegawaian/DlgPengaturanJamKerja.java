@@ -174,7 +174,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 10, 120, 23);
 
-        cmbKelompok.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Manajemen", "Instalasi Rawat Jalan (Poliklinik)", "Loket Pendaftaran (TPPRJ)", "Instalasi Sanitasi", "Instalasi Rawat Inap (Keperawatan)", "Instalasi Gawat Darurat (IGD)", "Dokter Jaga", "Kasir", "Sentral Opname (TPPRI)", "Tenaga Teknis Kefarmasian (TTK)", "IPSRS", "Instalasi Radiologi", "Instalasi Pemulasaran Jenazah", "Instalasi Laboratorium", "Instalasi Pengelolaan Air Limbah (IPAL)", "Kepala Ruangan Rawat Inap", "Kepala Instalasi", "Administrasi", "Gudang Farmasi", "Apoteker", "Unit Hemodialisa", "Instalasi Gizi", "Pengolah dan Penyaji Makanan/Layanan Konsumsi", "Laundry", "CSSD", "Informasi dan SIPO", "Dokter Spesialis", "Loper Obat" }));
+        cmbKelompok.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Manajemen", "Instalasi Rawat Jalan (Poliklinik)", "Loket Pendaftaran (TPPRJ)", "Instalasi Sanitasi", "Instalasi Rawat Inap (Keperawatan)", "Instalasi Gawat Darurat (IGD)", "Dokter Jaga", "Kasir", "Sentral Opname (TPPRI)", "Tenaga Teknis Kefarmasian (TTK)", "IPSRS", "Instalasi Radiologi", "Instalasi Pemulasaran Jenazah", "Instalasi Laboratorium", "Instalasi Pengelolaan Air Limbah (IPAL)", "Kepala Ruangan Rawat Inap", "Kepala Instalasi", "Administrasi", "Gudang Farmasi", "Apoteker", "Unit Hemodialisa", "Instalasi Gizi", "Pengolah dan Penyaji Makanan/Layanan Konsumsi", "Laundry", "CSSD", "Informasi dan SIPO", "Dokter Spesialis", "Loper Obat", "Instalasi Bedah Sentral (IBS)", "Area Produksi Makanan" }));
         cmbKelompok.setName("cmbKelompok"); // NOI18N
         cmbKelompok.setPreferredSize(new java.awt.Dimension(55, 23));
         cmbKelompok.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -191,7 +191,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 38, 120, 23);
 
-        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)", "24 Jam (Sehari Semalam)", "Sift (Pagi)", "Sift (Sore)", "Sift (Middle)" }));
+        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Senin s.d Kamis", "Senin s.d Jumat", "Senin s.d Sabtu", "Senin s.d Minggu", "Jumat", "Sabtu", "Subuh", "Sore", "Sift 1 (Pagi)", "Sift 2 (Siang)", "Sift 3 (Malam)", "24 Jam (Sehari Semalam)", "Sift (Pagi)", "Sift (Sore)", "Sift (Middle)", "Sift (CITO)" }));
         cmbHari.setName("cmbHari"); // NOI18N
         cmbHari.setPreferredSize(new java.awt.Dimension(55, 23));
         cmbHari.addMouseListener(new java.awt.event.MouseAdapter() {

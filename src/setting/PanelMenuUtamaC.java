@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import kepegawaian.DlgAbsensi;
 import kepegawaian.DlgDepartemen;
+import kepegawaian.DlgPasskeyPegawai;
 import kepegawaian.DlgPegawai;
 import kepegawaian.DlgPengaturanJamKerja;
 import kepegawaian.DlgPetugas;
@@ -74,6 +75,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         btnDepartemen = new widget.ButtonBig();
         btnKepegawaian = new widget.ButtonBig();
         btnPengaturanJamKerja = new widget.ButtonBig();
+        btnPasskey = new widget.ButtonBig();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -272,6 +274,19 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         });
         FormMenu.add(btnPengaturanJamKerja);
 
+        btnPasskey.setForeground(new java.awt.Color(0, 0, 0));
+        btnPasskey.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/finger.png"))); // NOI18N
+        btnPasskey.setText("Passkey Absensi");
+        btnPasskey.setIconTextGap(0);
+        btnPasskey.setName("btnPasskey"); // NOI18N
+        btnPasskey.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPasskey.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPasskeyActionPerformed(evt);
+            }
+        });
+        FormMenu.add(btnPasskey);
+
         scrollMenu.setViewportView(FormMenu);
 
         internalFrame1.add(scrollMenu, java.awt.BorderLayout.CENTER);
@@ -458,6 +473,21 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnPengaturanJamKerjaActionPerformed
 
+    private void btnPasskeyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPasskeyActionPerformed
+        try {
+            setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            DlgPasskeyPegawai aplikasi = new DlgPasskeyPegawai(formUtama, false);
+//            aplikasi.isCek();
+            aplikasi.awalData();
+            formUtama.tampilkanDialogDiPanelUtama(aplikasi);
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Gagal membuka form " + btnPasskey.getText() + ".\n" + e.getMessage());
+        } finally {
+            setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_btnPasskeyActionPerformed
+
     /**
     * @param args the command line arguments
     */    
@@ -473,6 +503,7 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
     private widget.ButtonBig btnDokter;
     private widget.ButtonBig btnKepegawaian;
     private widget.ButtonBig btnMasterJabatanKomite;
+    private widget.ButtonBig btnPasskey;
     private widget.ButtonBig btnPengaturanJamKerja;
     private widget.ButtonBig btnPetugas;
     private widget.ButtonBig btnRegAbsensi;
@@ -528,6 +559,11 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
         
         if (akses.getpegawai_admin() && btnKepegawaian.getText().toLowerCase().trim().contains(cari)) {
             FormMenu.add(btnKepegawaian);
+            jmlmenu++;
+        }
+        
+        if (akses.getpegawai_admin() && btnPasskey.getText().toLowerCase().trim().contains(cari)) {
+            FormMenu.add(btnPasskey);
             jmlmenu++;
         }
     }
@@ -605,6 +641,11 @@ public class PanelMenuUtamaC extends javax.swing.JDialog {
 
         if ((akses.getpegawai_admin() == true)) {
             FormMenu.add(btnKepegawaian);
+            jmlmenu++;
+        }
+        
+        if ((akses.getpegawai_admin() == true)) {
+            FormMenu.add(btnPasskey);
             jmlmenu++;
         }
 
