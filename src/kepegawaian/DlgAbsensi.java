@@ -309,7 +309,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         MnHapusBanyak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnHapusBanyak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/delete-16x16.png"))); // NOI18N
         MnHapusBanyak.setText("Hapus Sesuai Tgl. Absen Datang");
-        MnHapusBanyak.setEnabled(false);
         MnHapusBanyak.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         MnHapusBanyak.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         MnHapusBanyak.setIconTextGap(5);
@@ -440,7 +439,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         panelisi3.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('1');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+1");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -458,7 +456,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         panelisi3.add(BtnCari);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('2');
         BtnAll.setText("Semua Data");
         BtnAll.setToolTipText("2Alt+2");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -506,7 +503,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         panelisi6.add(BtnDownload);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('4');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+4");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -1070,7 +1066,8 @@ public final class DlgAbsensi extends javax.swing.JDialog {
     
     public void isCek() {
         MnHapus.setEnabled(akses.getadmin());
-        MnHapusBanyak.setEnabled(akses.getadmin());
+        MnHapusBanyak.setEnabled(false);
+//        MnHapusBanyak.setEnabled(akses.getadmin());
     }
 
     public void awalData() {
