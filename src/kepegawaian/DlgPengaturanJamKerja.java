@@ -174,7 +174,7 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 10, 120, 23);
 
-        cmbKelompok.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Manajemen", "Instalasi Rawat Jalan (Poliklinik)", "Loket Pendaftaran (TPPRJ)", "Instalasi Sanitasi", "Instalasi Rawat Inap (Keperawatan)", "Instalasi Gawat Darurat (IGD)", "Dokter Jaga", "Kasir", "Sentral Opname (TPPRI)", "Tenaga Teknis Kefarmasian (TTK)", "IPSRS", "Instalasi Radiologi", "Instalasi Pemulasaran Jenazah", "Instalasi Laboratorium", "Instalasi Pengelolaan Air Limbah (IPAL)", "Kepala Ruangan Rawat Inap", "Kepala Instalasi", "Administrasi", "Gudang Farmasi", "Apoteker", "Unit Hemodialisa", "Instalasi Gizi", "Pengolah dan Penyaji Makanan/Layanan Konsumsi", "Laundry", "CSSD", "Informasi dan SIPO", "Dokter Spesialis", "Loper Obat", "Instalasi Bedah Sentral (IBS)", "Area Produksi Makanan" }));
+        cmbKelompok.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Manajemen", "Instalasi Rawat Jalan (Poliklinik)", "Loket Pendaftaran (TPPRJ)", "Instalasi Sanitasi", "Instalasi Rawat Inap (Keperawatan)", "Instalasi Gawat Darurat (IGD)", "Dokter Jaga", "Kasir", "Sentral Opname (TPPRI)", "Tenaga Teknis Kefarmasian (TTK)", "IPSRS", "Instalasi Radiologi", "Instalasi Pemulasaran Jenazah", "Instalasi Laboratorium", "Instalasi Pengelolaan Air Limbah (IPAL)", "Kepala Ruangan Rawat Inap", "Kepala Instalasi", "Administrasi", "Gudang Farmasi", "Apoteker", "Unit Hemodialisa", "Instalasi Gizi", "Pengolah dan Penyaji Makanan/Layanan Konsumsi", "Laundry", "CSSD", "Informasi dan SIPO", "Dokter Spesialis", "Loper Obat", "Instalasi Bedah Sentral (IBS)", "Area Produksi Makanan", "Pemeliharaan Gedung & Sanitasi" }));
         cmbKelompok.setName("cmbKelompok"); // NOI18N
         cmbKelompok.setPreferredSize(new java.awt.Dimension(55, 23));
         cmbKelompok.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -374,7 +374,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -392,7 +391,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -410,7 +408,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnBatal);
 
         BtnGanti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnGanti.setMnemonic('G');
         BtnGanti.setText("Ganti");
         BtnGanti.setToolTipText("Alt+G");
         BtnGanti.setName("BtnGanti"); // NOI18N
@@ -428,7 +425,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnGanti);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -446,7 +442,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass8.add(BtnAll);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -485,7 +480,6 @@ public class DlgPengaturanJamKerja extends javax.swing.JDialog {
         panelGlass10.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('2');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setName("BtnCari"); // NOI18N
         BtnCari.setPreferredSize(new java.awt.Dimension(130, 23));

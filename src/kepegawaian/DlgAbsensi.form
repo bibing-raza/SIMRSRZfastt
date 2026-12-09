@@ -41,6 +41,7 @@
               <Image iconType="3" name="/picture/delete-16x16.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Hapus Sesuai Tgl. Absen Datang"/>
+            <Property name="enabled" type="boolean" value="false"/>
             <Property name="horizontalAlignment" type="int" value="2"/>
             <Property name="horizontalTextPosition" type="int" value="4"/>
             <Property name="iconTextGap" type="int" value="5"/>
@@ -222,8 +223,8 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                  <JTabbedPaneConstraints tabName="Rekap Jam Kerja Absensi">
-                    <Property name="tabTitle" type="java.lang.String" value="Rekap Jam Kerja Absensi"/>
+                  <JTabbedPaneConstraints tabName="Rekap Jam Kerja">
+                    <Property name="tabTitle" type="java.lang.String" value="Rekap Jam Kerja"/>
                   </JTabbedPaneConstraints>
                 </Constraint>
               </Constraints>
@@ -233,6 +234,31 @@
                 <Component class="widget.Table" name="tbJamKerja">
                   <Properties>
                     <Property name="name" type="java.lang.String" value="tbJamKerja" noResource="true"/>
+                    <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
+                      <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
+                    </Property>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="widget.ScrollPane" name="Scroll3">
+              <Properties>
+                <Property name="name" type="java.lang.String" value="Scroll3" noResource="true"/>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+                  <JTabbedPaneConstraints tabName="Rekap Hari Kerja">
+                    <Property name="tabTitle" type="java.lang.String" value="Rekap Hari Kerja"/>
+                  </JTabbedPaneConstraints>
+                </Constraint>
+              </Constraints>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="widget.Table" name="tbHariKerja">
+                  <Properties>
+                    <Property name="name" type="java.lang.String" value="tbHariKerja" noResource="true"/>
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                     </Property>

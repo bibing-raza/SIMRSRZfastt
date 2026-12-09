@@ -89,7 +89,7 @@
             <Component class="widget.ComboBox" name="cmbKelompok">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="31">
+                  <StringArray count="32">
                     <StringItem index="0" value="-"/>
                     <StringItem index="1" value="Manajemen"/>
                     <StringItem index="2" value="Instalasi Rawat Jalan (Poliklinik)"/>
@@ -121,6 +121,7 @@
                     <StringItem index="28" value="Loper Obat"/>
                     <StringItem index="29" value="Instalasi Bedah Sentral (IBS)"/>
                     <StringItem index="30" value="Area Produksi Makanan"/>
+                    <StringItem index="31" value="Pemeliharaan Gedung &amp; Sanitasi"/>
                   </StringArray>
                 </Property>
                 <Property name="name" type="java.lang.String" value="cmbKelompok" noResource="true"/>

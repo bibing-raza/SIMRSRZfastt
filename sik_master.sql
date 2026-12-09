@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 08/12/2026 16:46:32
+ Date: 09/12/2026 15:57:07
 */
 
 SET NAMES utf8mb4;
@@ -255133,7 +255133,7 @@ CREATE TABLE `pengamatan_menyusui_perinatologi`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `pengaturan_jam_kerja`;
 CREATE TABLE `pengaturan_jam_kerja`  (
-  `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis','Loper Obat','Instalasi Bedah Sentral (IBS)','Area Produksi Makanan') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis','Loper Obat','Instalasi Bedah Sentral (IBS)','Area Produksi Makanan','Pemeliharaan Gedung & Sanitasi') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)','Sift (Pagi)','Sift (Sore)','Sift (Middle)','Sift (CITO)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `jam_datang_normal` time NOT NULL,
   `jam_pulang_normal` time NOT NULL,
@@ -301819,7 +301819,7 @@ CREATE TABLE `referensi_mobilejkn_bpjs_taskid`  (
 DROP TABLE IF EXISTS `reg_absensi`;
 CREATE TABLE `reg_absensi`  (
   `nip` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
-  `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis','Loper Obat','Instalasi Bedah Sentral (IBS)','Area Produksi Makanan') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `kelompok_kerja` enum('-','Manajemen','Instalasi Rawat Jalan (Poliklinik)','Loket Pendaftaran (TPPRJ)','Instalasi Sanitasi','Instalasi Rawat Inap (Keperawatan)','Instalasi Gawat Darurat (IGD)','Dokter Jaga','Kasir','Sentral Opname (TPPRI)','Tenaga Teknis Kefarmasian (TTK)','IPSRS','Instalasi Radiologi','Instalasi Pemulasaran Jenazah','Instalasi Laboratorium','Instalasi Pengelolaan Air Limbah (IPAL)','Kepala Ruangan Rawat Inap','Kepala Instalasi','Administrasi','Gudang Farmasi','Apoteker','Unit Hemodialisa','Instalasi Gizi','Pengolah dan Penyaji Makanan/Layanan Konsumsi','Laundry','CSSD','Informasi dan SIPO','Dokter Spesialis','Loper Obat','Instalasi Bedah Sentral (IBS)','Area Produksi Makanan','Pemeliharaan Gedung & Sanitasi') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `hari` enum('-','Senin s.d Kamis','Senin s.d Jumat','Senin s.d Sabtu','Senin s.d Minggu','Jumat','Sabtu','Subuh','Sore','Sift 1 (Pagi)','Sift 2 (Siang)','Sift 3 (Malam)','24 Jam (Sehari Semalam)','Sift (Pagi)','Sift (Sore)','Sift (Middle)','Sift (CITO)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `aktivasi_momen` enum('-','Hari Kerja Normal','Hari Kerja Ramadhan') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `nm_gedung` varchar(200) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,

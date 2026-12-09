@@ -27,7 +27,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import simrskhanza.frmUtama;
 
 /**
@@ -35,11 +34,11 @@ import simrskhanza.frmUtama;
  * @author dosen
  */
 public final class DlgAbsensi extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode, tabMode1, tabMode2;
+    private final DefaultTableModel tabMode, tabMode1, tabMode2, tabMode3;
     private validasi Valid = new validasi();
     private Connection koneksi = koneksiDB.condb();    
-    private PreparedStatement ps, ps1, ps2;
-    private ResultSet rs, rs1, rs2;
+    private PreparedStatement ps, ps1, ps2, ps3;
+    private ResultSet rs, rs1, rs2, rs3;
     private sekuel Sequel = new sekuel();
     private int x = 0, i = 0;
     private String dialog_simpan = "";
@@ -121,7 +120,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         tbAbsensi.getColumnModel().getColumn(11).setCellRenderer(centerRenderer);
         
         tabMode1 = new DefaultTableModel(null, new String[]{
-            "NIP/NR", "Nama Pegawai/Karyawan", "Tgl. Periode Awal", "Tgl. Periode Akhir", "Jml. Hari Absen", "Total Jam Kerja", "Keterangan"
+            "NIP/NR", "Nama Pegawai/Karyawan", "Tgl. Periode Awal", "Tgl. Periode Akhir", "Jml. Hari Kerja", "Total Jam Kerja", "Keterangan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -144,7 +143,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             } else if (i == 3) {
                 column.setPreferredWidth(110);
             } else if (i == 4) {
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(90);
             } else if (i == 5) {
                 column.setPreferredWidth(110);
             } else if (i == 6) {
@@ -190,6 +189,40 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             } 
         }
         tbLokasi.setDefaultRenderer(Object.class, new WarnaTable());
+        
+        tabMode3 = new DefaultTableModel(null, new String[]{
+            "No.", "Nama Pegawai/Karyawan", "NIP/NR", "Jabatan", "Jml. Hari Kerja", "Keterangan"
+        }) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
+        };
+        
+        tbHariKerja.setModel(tabMode3);
+        tbHariKerja.setPreferredScrollableViewportSize(new Dimension(500, 500));
+        tbHariKerja.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (int i = 0; i < 6; i++) {
+            TableColumn column = tbHariKerja.getColumnModel().getColumn(i);
+            if (i == 0) {
+                column.setPreferredWidth(40);
+            } else if (i == 1) {
+                column.setPreferredWidth(250);
+            } else if (i == 2) {
+                column.setPreferredWidth(120);
+            } else if (i == 3) {
+                column.setPreferredWidth(700);
+            } else if (i == 4) {
+                column.setPreferredWidth(85);
+            } else if (i == 5) {
+                column.setPreferredWidth(250);
+            } 
+        }
+        tbHariKerja.setDefaultRenderer(Object.class, new WarnaTable());
+        //ini posisi kolom yang datanya ingin rata tengah
+        tbHariKerja.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tbHariKerja.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
         
         TCari.setDocument(new batasInput((byte) 100).getKata(TCari));
         
@@ -238,6 +271,8 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         tbLokasi = new widget.Table();
         Scroll1 = new widget.ScrollPane();
         tbJamKerja = new widget.Table();
+        Scroll3 = new widget.ScrollPane();
+        tbHariKerja = new widget.Table();
         panelisi5 = new widget.panelisi();
         panelisi3 = new widget.panelisi();
         label11 = new widget.Label();
@@ -274,6 +309,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         MnHapusBanyak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnHapusBanyak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/delete-16x16.png"))); // NOI18N
         MnHapusBanyak.setText("Hapus Sesuai Tgl. Absen Datang");
+        MnHapusBanyak.setEnabled(false);
         MnHapusBanyak.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         MnHapusBanyak.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         MnHapusBanyak.setIconTextGap(5);
@@ -344,7 +380,16 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         tbJamKerja.getTableHeader().setReorderingAllowed(false);
         Scroll1.setViewportView(tbJamKerja);
 
-        TabAbsensi.addTab("Rekap Jam Kerja Absensi", Scroll1);
+        TabAbsensi.addTab("Rekap Jam Kerja", Scroll1);
+
+        Scroll3.setName("Scroll3"); // NOI18N
+        Scroll3.setOpaque(true);
+
+        tbHariKerja.setName("tbHariKerja"); // NOI18N
+        tbHariKerja.getTableHeader().setReorderingAllowed(false);
+        Scroll3.setViewportView(tbHariKerja);
+
+        TabAbsensi.addTab("Rekap Hari Kerja", Scroll3);
 
         internalFrame1.add(TabAbsensi, java.awt.BorderLayout.CENTER);
 
@@ -385,7 +430,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(200, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -395,7 +439,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         });
         panelisi3.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('1');
         BtnCari.setText("Tampilkan Data");
@@ -414,7 +457,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         });
         panelisi3.add(BtnCari);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAll.setMnemonic('2');
         BtnAll.setText("Semua Data");
@@ -452,7 +494,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         panelisi6.setPreferredSize(new java.awt.Dimension(100, 43));
         panelisi6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 6, 9));
 
-        BtnDownload.setForeground(new java.awt.Color(0, 0, 0));
         BtnDownload.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
         BtnDownload.setText("Download Data");
         BtnDownload.setName("BtnDownload"); // NOI18N
@@ -464,7 +505,6 @@ public final class DlgAbsensi extends javax.swing.JDialog {
         });
         panelisi6.add(BtnDownload);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('4');
         BtnKeluar.setText("Keluar");
@@ -505,6 +545,8 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             tampil();
         } else if (TabAbsensi.getSelectedIndex() == 1) {
             tampilJamKerja();
+        } else if (TabAbsensi.getSelectedIndex() == 2) {
+            tampilHariKerja();
         }
 }//GEN-LAST:event_BtnCariActionPerformed
 
@@ -581,7 +623,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             } else {
                 JOptionPane.showMessageDialog(null, "Data absensi tidak ditemukan dengan periode tgl. tersebut...");
             }
-        } else {
+        } else if (TabAbsensi.getSelectedIndex() == 1) {
             if (tabMode1.getRowCount() != 0) {
                 dialog_simpan = "";
                 Sequel.queryu("delete from temporary1");
@@ -600,7 +642,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
                 
                 dialog_simpan = Valid.openDialog();
                 if (Valid.MyReportToExcelBoolean("select temp1 as 'NIP/NR', temp2 as 'Nama Pegawai/Karyawan', temp3 as 'Tgl. Periode Awal', temp4 as 'Tgl. Periode Akhir', "
-                        + "temp5 as 'Jml. Hari Absen', temp6 as 'Total Jam Kerja', temp7 as 'Keterangan' from temporary1", dialog_simpan) == true) {
+                        + "temp5 as 'Jml. Hari Kerja', temp6 as 'Total Jam Kerja', temp7 as 'Keterangan' from temporary1", dialog_simpan) == true) {
                     JOptionPane.showMessageDialog(null, "Data berhasil didownload menjadi file excel,..!!!");
                     tampil();
                 } else {
@@ -608,6 +650,34 @@ public final class DlgAbsensi extends javax.swing.JDialog {
                 }
             } else {
                 JOptionPane.showMessageDialog(null, "Data jam kerja tidak ditemukan dengan periode tgl. tersebut...");
+            }
+        } else if (TabAbsensi.getSelectedIndex() == 2) {
+            if (tabMode3.getRowCount() != 0) {
+                dialog_simpan = "";
+                Sequel.queryu("delete from temporary1");
+                Sequel.AutoComitFalse();
+                for (i = 0; i < tbHariKerja.getRowCount(); i++) {
+                    Sequel.menyimpanIgnore("temporary1",
+                            "'" + tbHariKerja.getValueAt(i, 0).toString() + "',"
+                            + "'" + tbHariKerja.getValueAt(i, 1).toString() + "',"
+                            + "'" + tbHariKerja.getValueAt(i, 2).toString() + "',"
+                            + "'" + tbHariKerja.getValueAt(i, 3).toString() + "',"
+                            + "'" + tbHariKerja.getValueAt(i, 4).toString() + "',"
+                            + "'" + tbHariKerja.getValueAt(i, 5).toString() + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''", "Data Jam Kerja");
+                }
+                Sequel.AutoComitTrue();
+
+                dialog_simpan = Valid.openDialog();
+                if (Valid.MyReportToExcelBoolean("select temp1 as 'No.', temp2 as 'Nama Pegawai/Karyawan', temp3 as 'NIP/NR', temp4 as 'Jabatan', "
+                        + "temp5 as 'Jml. Hari Kerja', temp7 as 'I', temp8 as 'S', temp9 as 'C', temp10 as 'DL', temp11 as 'TB', temp12 as 'TK', "
+                        + "temp6 as 'Keterangan' from temporary1", dialog_simpan) == true) {
+                    JOptionPane.showMessageDialog(null, "Data berhasil didownload menjadi file excel,..!!!");
+                    tampil();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Data gagal didownload menjadi file excel,..!!!");
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Data jumlah hari kerja tidak ditemukan dengan periode tgl. tersebut...");
             }
         }
     }//GEN-LAST:event_BtnDownloadActionPerformed
@@ -651,6 +721,8 @@ public final class DlgAbsensi extends javax.swing.JDialog {
             tampil();
         } else if (TabAbsensi.getSelectedIndex() == 1) {
             tampilJamKerja();
+        } else if (TabAbsensi.getSelectedIndex() == 2) {
+            tampilHariKerja();
         }
     }//GEN-LAST:event_TabAbsensiMouseClicked
 
@@ -681,6 +753,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
+    private widget.ScrollPane Scroll3;
     private widget.TextBox TCari;
     private javax.swing.JTabbedPane TabAbsensi;
     private widget.Tanggal Tgl1;
@@ -696,6 +769,7 @@ public final class DlgAbsensi extends javax.swing.JDialog {
     private widget.panelisi panelisi5;
     private widget.panelisi panelisi6;
     private widget.Table tbAbsensi;
+    private widget.Table tbHariKerja;
     private widget.Table tbJamKerja;
     private widget.Table tbLokasi;
     // End of variables declaration//GEN-END:variables
@@ -926,6 +1000,67 @@ public final class DlgAbsensi extends javax.swing.JDialog {
                 }
                 if (ps2 != null) {
                     ps2.close();
+                }
+            }          
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+    }
+    
+    private void tampilHariKerja() {
+        Valid.tabelKosong(tabMode3);
+        try {
+            ps3 = koneksi.prepareStatement("SELECT pg.nama, pg.nik, j.nm_jbtn, IFNULL(total.jumlah_hari, 0) jmlHariKerja, "
+                    + "    CASE WHEN ra.is_dokter_spesialis = 1 THEN 'Jam Kerja Diabaikan' WHEN IFNULL(total.jumlah_terlalu_panjang, 0) > 0 THEN 'Kemungkinan Lupa Absen' "
+                    + "        WHEN IFNULL(total.jumlah_data_bermasalah, 0) > 0 OR IFNULL(total.jumlah_hari, 0) = 0 THEN 'Perlu Pemeriksaan Data' "
+                    + "        WHEN IFNULL(total.jumlah_terlalu_pendek, 0) > 0 THEN 'Jumlah Jam Kerja Kurang' ELSE 'Jumlah Jam Kerja Normal/Wajar' END AS keterangan, "
+                    + "        DATE_FORMAT('" + Valid.SetTgl(Tgl1.getSelectedItem() + "") + "', '%d-%m-%Y') AS periodeAwal, "
+                    + "        DATE_FORMAT('" + Valid.SetTgl(Tgl2.getSelectedItem() + "") + "', '%d-%m-%Y') AS periodeAkhir "
+                    + "FROM (SELECT nip, MAX(kelompok_kerja = 'Dokter Spesialis') AS is_dokter_spesialis, "
+                    + "    GROUP_CONCAT(DISTINCT kelompok_kerja SEPARATOR ', ') AS kelompok_kerja FROM reg_absensi GROUP BY nip) ra "
+                    + "INNER JOIN pegawai pg ON pg.nik = ra.nip "
+                    + "INNER JOIN jabatan j ON j.kd_jbtn=pg.jnj_jabatan "
+                    + "LEFT JOIN (SELECT nip, "
+                    + "        COUNT(DISTINCT CASE WHEN menit_aktual IS NOT NULL THEN tgl_datang_absen ELSE NULL END) AS jumlah_hari, "
+                    + "        SUM(IFNULL(menit_aktual, 0)) AS total_menit, "
+                    + "        SUM(CASE WHEN menit_aktual > 960 THEN 1 ELSE 0 END) AS jumlah_terlalu_panjang, "
+                    + "        SUM(CASE WHEN menit_aktual < 240 THEN 1 ELSE 0 END) AS jumlah_terlalu_pendek, "
+                    + "        SUM(CASE WHEN menit_aktual IS NULL THEN 1 ELSE 0 END) AS jumlah_data_bermasalah "
+                    + "    FROM (SELECT a.nip, a.tgl_datang_absen, "
+                    + "            CASE WHEN a.absen_lengkap <> 'belum' AND a.tgl_datang_absen IS NOT NULL "
+                    + "                AND a.jam_datang_absen IS NOT NULL AND a.tgl_pulang_absen IS NOT NULL AND a.jam_pulang_absen IS NOT NULL "
+                    + "                AND TIMESTAMP(a.tgl_pulang_absen, a.jam_pulang_absen) >= TIMESTAMP(a.tgl_datang_absen, a.jam_datang_absen) "
+                    + "                THEN TIMESTAMPDIFF(MINUTE, TIMESTAMP(a.tgl_datang_absen, a.jam_datang_absen), "
+                    + "                TIMESTAMP(a.tgl_pulang_absen, a.jam_pulang_absen)) ELSE NULL END AS menit_aktual "
+                    + "        FROM absensi a WHERE a.tgl_datang_absen BETWEEN '" + Valid.SetTgl(Tgl1.getSelectedItem() + "") + "' AND '" + Valid.SetTgl(Tgl2.getSelectedItem() + "") + "') data_absensi "
+                    + "GROUP BY nip) total ON total.nip = ra.nip WHERE pg.nik LIKE '%' "
+                    + "HAVING pg.nik LIKE ? OR pg.nama LIKE ? OR keterangan LIKE ? ORDER BY pg.nik");
+            try {
+                String cari = "%" + TCari.getText().trim() + "%";
+                ps3.setString(1, cari);
+                ps3.setString(2, cari);
+                ps3.setString(3, cari);
+                rs3 = ps3.executeQuery();
+                x = 1;
+                while (rs3.next()) {
+                    tabMode3.addRow(new String[]{
+                        x + "",
+                        rs3.getString("nama"),
+                        rs3.getString("nik"),
+                        rs3.getString("nm_jbtn"),
+                        rs3.getString("jmlHariKerja"),
+                        rs3.getString("keterangan")
+                    });
+                    x++;
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            } finally {
+                if (rs3 != null) {
+                    rs3.close();
+                }
+                if (ps3 != null) {
+                    ps3.close();
                 }
             }          
         } catch (Exception e) {
