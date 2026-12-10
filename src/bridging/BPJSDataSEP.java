@@ -13,7 +13,6 @@ package bridging;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.sun.prism.impl.PrismSettings;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -40,8 +39,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.X509TrustManager;
 import javax.swing.JOptionPane;
@@ -53,9 +50,7 @@ import org.apache.http.client.methods.HttpEntityEnclosingRequestBase;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.conn.scheme.Scheme;
 import org.apache.http.conn.ssl.SSLSocketFactory;
-import org.apache.tools.ant.taskdefs.Sleep;
 import org.bouncycastle.util.Strings;
-import org.junit.Test;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -70,12 +65,12 @@ import simrskhanza.DlgRujukMasuk;
  * @author perpustakaan
  */
 public final class BPJSDataSEP extends javax.swing.JDialog {
-    private DefaultTableModel tabMode, tabMode1, tabMode2, tabMode3, tabMode4, tabMode5, tabMode6, tabMode7, tabMode8, tabModeFarmasi;
+    private DefaultTableModel tabMode, tabMode1, tabMode2, tabMode3, tabMode4, tabMode5, tabMode6, tabMode7, tabMode8, tabModeFarmasi, tabModeLab;
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, psFar;
-    private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rsFar;
+    private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, psFar;
+    private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10, rsFar;
     private int i = 0, pilihan = 0, x, tglpulangnya = 0, cekPulang = 0, cekDataPlg = 0, cekRujukan = 0, cekSEP = 0, jml = 0, s = 0, index = 0;
     private final Properties prop = new Properties();
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
@@ -101,7 +96,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             kdprosedur = "", nmprosedur = "", diagSekunderKirim = "", prosedurKirim = "", diagSekunderSimpan = "", prosedurSimpan = "", respons = "",
             tglPulangInap = "", cekLaka = "", SEPkontrol = "", antrianKhusus = "", kasus = "";
     private boolean[] pilih;
-    private String[] nmObat, satuan;
+    private String[] nmObat, satuan, kdPemeriksaan, idTemplate, nmPemerikaanLab;
 
     /**
      * Creates new form DlgRujuk
@@ -273,27 +268,21 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             } else if (i == 50) {
                 column.setPreferredWidth(75);
             } else if (i == 51) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 52) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 53) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 54) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 55) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 56) {
-//                column.setPreferredWidth(165);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }
@@ -708,6 +697,47 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             }
         }
         tbRekapKunjungan.setDefaultRenderer(Object.class, new WarnaTable());
+        
+        tabModeLab = new DefaultTableModel(null, new Object[]{
+            "Cek", "kd_jenis_prw", "id_template", "Nama Pemeriksaan"
+        }) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                boolean a = false;
+                if (colIndex == 0) {
+                    a = true;
+                }
+                return a;
+            }
+            Class[] types = new Class[]{
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+            };
+
+            @Override
+            public Class getColumnClass(int columnIndex) {
+                return types[columnIndex];
+            }
+        };
+
+        tbLab.setModel(tabModeLab);
+        tbLab.setPreferredScrollableViewportSize(new Dimension(500, 500));
+        tbLab.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (int i = 0; i < 4; i++) {
+            TableColumn column = tbLab.getColumnModel().getColumn(i);
+            if (i == 0) {
+                column.setPreferredWidth(30);
+            } else if (i == 1) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 2) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 3) {
+                column.setPreferredWidth(600);
+            }
+        }
+        tbLab.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte) 100).getKata(TCari));
         NoRujukan.setDocument(new batasInput((byte) 40).getKata(NoRujukan));
@@ -1646,16 +1676,18 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         cmbTindakan = new widget.ComboBox();
         WindowCariPeriksaLab = new javax.swing.JDialog();
         internalFrame17 = new widget.InternalFrame();
-        BtnCloseIn11 = new widget.Button();
-        BtnRekapPeriksaLab = new widget.Button();
-        TperiksaCari = new widget.TextBox();
-        jLabel61 = new widget.Label();
+        Scroll34 = new widget.ScrollPane();
+        tbLab = new widget.Table();
+        internalFrame20 = new widget.InternalFrame();
         jLabel62 = new widget.Label();
         DTPCari7 = new widget.Tanggal();
         jLabel63 = new widget.Label();
         DTPCari8 = new widget.Tanggal();
-        jLabel64 = new widget.Label();
-        cmbRawat2 = new widget.ComboBox();
+        jLabel61 = new widget.Label();
+        TCariPemeriksaan = new widget.TextBox();
+        BtnCari3 = new widget.Button();
+        BtnRekapPeriksaLab = new widget.Button();
+        BtnCloseIn11 = new widget.Button();
         WindowRekapFaskes = new javax.swing.JDialog();
         internalFrame18 = new widget.InternalFrame();
         BtnCloseIn12 = new widget.Button();
@@ -2478,7 +2510,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame5.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame5.setLayout(null);
 
-        BtnCloseIn4.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn4.setMnemonic('U');
         BtnCloseIn4.setText("Tutup");
@@ -2504,7 +2535,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame5.add(jLabel38);
         jLabel38.setBounds(6, 62, 120, 23);
 
-        cmbSttsPlg.setForeground(new java.awt.Color(0, 0, 0));
         cmbSttsPlg.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Dirujuk", "APS", "Meninggal >= 48 Jam", "Meninggal < 48 Jam", "Sembuh/BLPL", "Kabur" }));
         cmbSttsPlg.setName("cmbSttsPlg"); // NOI18N
         internalFrame5.add(cmbSttsPlg);
@@ -2519,16 +2549,14 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         noSrtMati.setEditable(false);
         noSrtMati.setBackground(new java.awt.Color(245, 250, 240));
-        noSrtMati.setForeground(new java.awt.Color(0, 0, 0));
         noSrtMati.setName("noSrtMati"); // NOI18N
         internalFrame5.add(noSrtMati);
         noSrtMati.setBounds(130, 62, 280, 23);
 
         tglMati.setEditable(false);
-        tglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        tglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         tglMati.setDisplayFormat("dd-MM-yyyy");
         tglMati.setName("tglMati"); // NOI18N
-        tglMati.setOpaque(false);
         tglMati.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame5.add(tglMati);
         tglMati.setBounds(130, 91, 90, 23);
@@ -2541,10 +2569,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel48.setBounds(220, 91, 90, 23);
 
         noLP.setEditable(false);
-        noLP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        noLP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         noLP.setDisplayFormat("dd-MM-yyyy");
         noLP.setName("noLP"); // NOI18N
-        noLP.setOpaque(false);
         noLP.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame5.add(noLP);
         noLP.setBounds(315, 91, 90, 23);
@@ -2558,7 +2585,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         tglPlgRuangan.setEditable(false);
         tglPlgRuangan.setBackground(new java.awt.Color(245, 250, 240));
-        tglPlgRuangan.setForeground(new java.awt.Color(0, 0, 0));
         tglPlgRuangan.setName("tglPlgRuangan"); // NOI18N
         internalFrame5.add(tglPlgRuangan);
         tglPlgRuangan.setBounds(130, 121, 128, 23);
@@ -2570,7 +2596,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame5.add(jLabel54);
         jLabel54.setBounds(6, 135, 120, 23);
 
-        BtnUpdatePulang.setForeground(new java.awt.Color(0, 0, 0));
         BtnUpdatePulang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnUpdatePulang.setMnemonic('S');
         BtnUpdatePulang.setText("Simpan");
@@ -2596,7 +2621,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame6.setLayout(null);
 
-        BtnCloseIn5.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn5.setMnemonic('U');
         BtnCloseIn5.setText("Tutup");
@@ -2610,7 +2634,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.add(BtnCloseIn5);
         BtnCloseIn5.setBounds(550, 230, 100, 30);
 
-        BtnSimpan5.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan5.setMnemonic('S');
         BtnSimpan5.setText("Simpan");
@@ -2631,10 +2654,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel30.setBounds(0, 25, 160, 23);
 
         TanggalRujukKeluar.setEditable(false);
-        TanggalRujukKeluar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        TanggalRujukKeluar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         TanggalRujukKeluar.setDisplayFormat("dd-MM-yyyy");
         TanggalRujukKeluar.setName("TanggalRujukKeluar"); // NOI18N
-        TanggalRujukKeluar.setOpaque(false);
         TanggalRujukKeluar.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame6.add(TanggalRujukKeluar);
         TanggalRujukKeluar.setBounds(165, 25, 90, 23);
@@ -2647,20 +2669,17 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdPpkRujukan1.setEditable(false);
         KdPpkRujukan1.setBackground(new java.awt.Color(245, 250, 240));
-        KdPpkRujukan1.setForeground(new java.awt.Color(0, 0, 0));
         KdPpkRujukan1.setName("KdPpkRujukan1"); // NOI18N
         internalFrame6.add(KdPpkRujukan1);
         KdPpkRujukan1.setBounds(165, 83, 75, 23);
 
         NmPpkRujukan1.setEditable(false);
         NmPpkRujukan1.setBackground(new java.awt.Color(245, 250, 240));
-        NmPpkRujukan1.setForeground(new java.awt.Color(0, 0, 0));
         NmPpkRujukan1.setHighlighter(null);
         NmPpkRujukan1.setName("NmPpkRujukan1"); // NOI18N
         internalFrame6.add(NmPpkRujukan1);
         NmPpkRujukan1.setBounds(245, 83, 384, 23);
 
-        btnPPKRujukan1.setForeground(new java.awt.Color(0, 0, 0));
         btnPPKRujukan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPPKRujukan1.setMnemonic('X');
         btnPPKRujukan1.setToolTipText("Alt+X");
@@ -2679,7 +2698,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.add(jLabel31);
         jLabel31.setBounds(255, 54, 90, 23);
 
-        JenisPelayanan1.setForeground(new java.awt.Color(0, 0, 0));
         JenisPelayanan1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1. Rawat Inap", "2. Rawat Jalan" }));
         JenisPelayanan1.setSelectedIndex(1);
         JenisPelayanan1.setName("JenisPelayanan1"); // NOI18N
@@ -2704,7 +2722,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdPenyakit1.setEditable(false);
         KdPenyakit1.setBackground(new java.awt.Color(245, 250, 240));
-        KdPenyakit1.setForeground(new java.awt.Color(0, 0, 0));
         KdPenyakit1.setHighlighter(null);
         KdPenyakit1.setName("KdPenyakit1"); // NOI18N
         internalFrame6.add(KdPenyakit1);
@@ -2712,12 +2729,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmPenyakit1.setEditable(false);
         NmPenyakit1.setBackground(new java.awt.Color(245, 250, 240));
-        NmPenyakit1.setForeground(new java.awt.Color(0, 0, 0));
         NmPenyakit1.setName("NmPenyakit1"); // NOI18N
         internalFrame6.add(NmPenyakit1);
         NmPenyakit1.setBounds(245, 112, 384, 23);
 
-        btnDiagnosa1.setForeground(new java.awt.Color(0, 0, 0));
         btnDiagnosa1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiagnosa1.setMnemonic('X');
         btnDiagnosa1.setToolTipText("Alt+X");
@@ -2738,7 +2753,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdPoli1.setEditable(false);
         KdPoli1.setBackground(new java.awt.Color(245, 250, 240));
-        KdPoli1.setForeground(new java.awt.Color(0, 0, 0));
         KdPoli1.setHighlighter(null);
         KdPoli1.setName("KdPoli1"); // NOI18N
         internalFrame6.add(KdPoli1);
@@ -2746,13 +2760,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmPoli1.setEditable(false);
         NmPoli1.setBackground(new java.awt.Color(245, 250, 240));
-        NmPoli1.setForeground(new java.awt.Color(0, 0, 0));
         NmPoli1.setHighlighter(null);
         NmPoli1.setName("NmPoli1"); // NOI18N
         internalFrame6.add(NmPoli1);
         NmPoli1.setBounds(245, 141, 384, 23);
 
-        btnPoli1.setForeground(new java.awt.Color(0, 0, 0));
         btnPoli1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPoli1.setMnemonic('X');
         btnPoli1.setToolTipText("Alt+X");
@@ -2771,7 +2783,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.add(jLabel33);
         jLabel33.setBounds(255, 25, 90, 23);
 
-        TipeRujukan.setForeground(new java.awt.Color(0, 0, 0));
         TipeRujukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Penuh", "1. Partial", "2. Balik PRB" }));
         TipeRujukan.setName("TipeRujukan"); // NOI18N
         TipeRujukan.addItemListener(new java.awt.event.ItemListener() {
@@ -2803,7 +2814,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.add(jLabel34);
         jLabel34.setBounds(0, 200, 160, 23);
 
-        Catatan1.setForeground(new java.awt.Color(0, 0, 0));
         Catatan1.setName("Catatan1"); // NOI18N
         Catatan1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2820,7 +2830,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         LabelPoli2.setBounds(0, 141, 160, 23);
 
         sepRujuk.setEditable(false);
-        sepRujuk.setForeground(new java.awt.Color(0, 0, 0));
         sepRujuk.setName("sepRujuk"); // NOI18N
         sepRujuk.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2830,7 +2839,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame6.add(sepRujuk);
         sepRujuk.setBounds(165, 170, 160, 23);
 
-        BtnResetRujuk.setForeground(new java.awt.Color(0, 0, 0));
         BtnResetRujuk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnResetRujuk.setMnemonic('B');
         BtnResetRujuk.setText("Baru");
@@ -2851,15 +2859,13 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel49.setBounds(0, 54, 160, 23);
 
         tglRencanaKunjungan.setEditable(false);
-        tglRencanaKunjungan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        tglRencanaKunjungan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         tglRencanaKunjungan.setDisplayFormat("dd-MM-yyyy");
         tglRencanaKunjungan.setName("tglRencanaKunjungan"); // NOI18N
-        tglRencanaKunjungan.setOpaque(false);
         tglRencanaKunjungan.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame6.add(tglRencanaKunjungan);
         tglRencanaKunjungan.setBounds(165, 54, 90, 23);
 
-        BtnGantiRujukan.setForeground(new java.awt.Color(0, 0, 0));
         BtnGantiRujukan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnGantiRujukan.setMnemonic('G');
         BtnGantiRujukan.setText("Ganti");
@@ -2885,7 +2891,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame10.setLayout(null);
 
-        BtnCloseIn7.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn7.setMnemonic('U');
         BtnCloseIn7.setText("Tutup");
@@ -2899,7 +2904,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(BtnCloseIn7);
         BtnCloseIn7.setBounds(520, 330, 80, 30);
 
-        BtnSimpan7.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan7.setMnemonic('S');
         BtnSimpan7.setText("Simpan");
@@ -2925,7 +2929,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(jLabel51);
         jLabel51.setBounds(0, 83, 130, 23);
 
-        btnDiagSekunder.setForeground(new java.awt.Color(0, 0, 0));
         btnDiagSekunder.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiagSekunder.setMnemonic('X');
         btnDiagSekunder.setToolTipText("Alt+X");
@@ -2944,7 +2947,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(jLabel53);
         jLabel53.setBounds(0, 189, 130, 23);
 
-        btnProsedur.setForeground(new java.awt.Color(0, 0, 0));
         btnProsedur.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnProsedur.setMnemonic('X');
         btnProsedur.setToolTipText("Alt+X");
@@ -2964,7 +2966,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         LabelPoli3.setBounds(0, 295, 130, 23);
 
         sepRujukKhusus.setEditable(false);
-        sepRujukKhusus.setForeground(new java.awt.Color(0, 0, 0));
         sepRujukKhusus.setName("sepRujukKhusus"); // NOI18N
         sepRujukKhusus.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2974,7 +2975,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(sepRujukKhusus);
         sepRujukKhusus.setBounds(135, 295, 160, 23);
 
-        BtnResetRujuk1.setForeground(new java.awt.Color(0, 0, 0));
         BtnResetRujuk1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnResetRujuk1.setMnemonic('B');
         BtnResetRujuk1.setText("Baru");
@@ -2995,27 +2995,23 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel56.setBounds(0, 54, 130, 23);
 
         noRujukanKhusus.setEditable(false);
-        noRujukanKhusus.setForeground(new java.awt.Color(0, 0, 0));
         noRujukanKhusus.setName("noRujukanKhusus"); // NOI18N
         internalFrame10.add(noRujukanKhusus);
         noRujukanKhusus.setBounds(135, 25, 290, 23);
 
         kdDiagPrimer.setEditable(false);
         kdDiagPrimer.setBackground(new java.awt.Color(245, 250, 240));
-        kdDiagPrimer.setForeground(new java.awt.Color(0, 0, 0));
         kdDiagPrimer.setName("kdDiagPrimer"); // NOI18N
         internalFrame10.add(kdDiagPrimer);
         kdDiagPrimer.setBounds(135, 54, 75, 23);
 
         nmDiagPrimer.setEditable(false);
         nmDiagPrimer.setBackground(new java.awt.Color(245, 250, 240));
-        nmDiagPrimer.setForeground(new java.awt.Color(0, 0, 0));
         nmDiagPrimer.setHighlighter(null);
         nmDiagPrimer.setName("nmDiagPrimer"); // NOI18N
         internalFrame10.add(nmDiagPrimer);
         nmDiagPrimer.setBounds(215, 54, 384, 23);
 
-        btnDiagPrimer.setForeground(new java.awt.Color(0, 0, 0));
         btnDiagPrimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiagPrimer.setMnemonic('X');
         btnDiagPrimer.setToolTipText("Alt+X");
@@ -3039,7 +3035,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(Scroll4);
         Scroll4.setBounds(135, 83, 460, 100);
 
-        BtnHapusSekun.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusSekun.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusSekun.setMnemonic('H');
         BtnHapusSekun.setToolTipText("Alt+H");
@@ -3064,7 +3059,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame10.add(Scroll5);
         Scroll5.setBounds(135, 189, 460, 100);
 
-        BtnHapusProsedur.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusProsedur.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusProsedur.setMnemonic('H');
         BtnHapusProsedur.setToolTipText("Alt+H");
@@ -3095,7 +3089,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame7.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame7.setLayout(null);
 
-        BtnCloseIn6.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn6.setMnemonic('U');
         BtnCloseIn6.setText("Tutup");
@@ -3109,7 +3102,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame7.add(BtnCloseIn6);
         BtnCloseIn6.setBounds(290, 70, 100, 30);
 
-        BtnSimpan6.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan6.setMnemonic('S');
         BtnSimpan6.setText("Simpan");
@@ -3123,7 +3115,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame7.add(BtnSimpan6);
         BtnSimpan6.setBounds(20, 70, 100, 30);
 
-        NoSEP.setForeground(new java.awt.Color(0, 0, 0));
         NoSEP.setName("NoSEP"); // NOI18N
         NoSEP.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -3136,7 +3127,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame7.add(NoSEP);
         NoSEP.setBounds(126, 25, 220, 23);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari1.setMnemonic('C');
         BtnCari1.setText("Cek");
@@ -3153,7 +3143,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         ChkNoSEP.setBackground(new java.awt.Color(255, 255, 250));
         ChkNoSEP.setBorder(null);
-        ChkNoSEP.setForeground(new java.awt.Color(0, 0, 0));
         ChkNoSEP.setText("No. SEP VClaim :");
         ChkNoSEP.setBorderPainted(true);
         ChkNoSEP.setBorderPaintedFlat(true);
@@ -3294,7 +3283,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelisi1.setPreferredSize(new java.awt.Dimension(44, 54));
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnKeluar1.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar1.setMnemonic('K');
         BtnKeluar1.setText("Keluar");
@@ -3327,7 +3315,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame14.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame14.setLayout(null);
 
-        BtnCloseIn8.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn8.setMnemonic('U');
         BtnCloseIn8.setText("Tutup");
@@ -3341,7 +3328,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame14.add(BtnCloseIn8);
         BtnCloseIn8.setBounds(270, 70, 100, 30);
 
-        BtnSimpan8.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan8.setMnemonic('S');
         BtnSimpan8.setText("Simpan");
@@ -3355,7 +3341,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame14.add(BtnSimpan8);
         BtnSimpan8.setBounds(20, 70, 100, 30);
 
-        NoRujukanVclaim.setForeground(new java.awt.Color(0, 0, 0));
         NoRujukanVclaim.setName("NoRujukanVclaim"); // NOI18N
         NoRujukanVclaim.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -3401,7 +3386,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame19.setLayout(null);
 
-        BtnCloseIn9.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn9.setMnemonic('U');
         BtnCloseIn9.setText("Tutup");
@@ -3415,7 +3399,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.add(BtnCloseIn9);
         BtnCloseIn9.setBounds(680, 34, 100, 30);
 
-        BtnRekapObat.setForeground(new java.awt.Color(0, 0, 0));
         BtnRekapObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
         BtnRekapObat.setMnemonic('S');
         BtnRekapObat.setText("Export Data Ke Excel");
@@ -3429,7 +3412,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.add(BtnRekapObat);
         BtnRekapObat.setBounds(500, 34, 165, 30);
 
-        TobatCari.setForeground(new java.awt.Color(0, 0, 0));
         TobatCari.setName("TobatCari"); // NOI18N
         TobatCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3454,10 +3436,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.add(jLabel35);
         jLabel35.setBounds(0, 38, 80, 23);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
-        DTPCari3.setOpaque(false);
         DTPCari3.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame19.add(DTPCari3);
         DTPCari3.setBounds(83, 38, 95, 23);
@@ -3470,10 +3451,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.add(jLabel43);
         jLabel43.setBounds(185, 38, 23, 23);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
-        DTPCari4.setOpaque(false);
         DTPCari4.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame19.add(DTPCari4);
         DTPCari4.setBounds(215, 38, 95, 23);
@@ -3484,13 +3464,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame19.add(jLabel59);
         jLabel59.setBounds(310, 38, 70, 23);
 
-        cmbRawat.setForeground(new java.awt.Color(0, 0, 0));
         cmbRawat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Rawat Inap" }));
         cmbRawat.setName("cmbRawat"); // NOI18N
         internalFrame19.add(cmbRawat);
         cmbRawat.setBounds(382, 38, 95, 23);
 
-        BtnCari2.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnCari2.setMnemonic('C');
         BtnCari2.setText("Cek");
@@ -3519,7 +3497,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame16.setLayout(null);
 
-        BtnCloseIn10.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn10.setMnemonic('U');
         BtnCloseIn10.setText("Tutup");
@@ -3533,7 +3510,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.add(BtnCloseIn10);
         BtnCloseIn10.setBounds(280, 111, 90, 30);
 
-        BtnRekapTindakan.setForeground(new java.awt.Color(0, 0, 0));
         BtnRekapTindakan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
         BtnRekapTindakan.setMnemonic('S');
         BtnRekapTindakan.setText("Export Data Ke Excel");
@@ -3547,7 +3523,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.add(BtnRekapTindakan);
         BtnRekapTindakan.setBounds(50, 111, 180, 30);
 
-        TtindakanCari.setForeground(new java.awt.Color(0, 0, 0));
         TtindakanCari.setName("TtindakanCari"); // NOI18N
         TtindakanCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3572,10 +3547,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.add(jLabel57);
         jLabel57.setBounds(2, 25, 80, 23);
 
-        DTPCari5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari5.setDisplayFormat("dd-MM-yyyy");
         DTPCari5.setName("DTPCari5"); // NOI18N
-        DTPCari5.setOpaque(false);
         DTPCari5.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame16.add(DTPCari5);
         DTPCari5.setBounds(86, 25, 95, 23);
@@ -3588,10 +3562,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.add(jLabel58);
         jLabel58.setBounds(185, 25, 23, 23);
 
-        DTPCari6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari6.setDisplayFormat("dd-MM-yyyy");
         DTPCari6.setName("DTPCari6"); // NOI18N
-        DTPCari6.setOpaque(false);
         DTPCari6.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame16.add(DTPCari6);
         DTPCari6.setBounds(215, 25, 95, 23);
@@ -3602,13 +3575,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame16.add(jLabel60);
         jLabel60.setBounds(2, 81, 80, 23);
 
-        cmbRawat1.setForeground(new java.awt.Color(0, 0, 0));
         cmbRawat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Rawat Inap" }));
         cmbRawat1.setName("cmbRawat1"); // NOI18N
         internalFrame16.add(cmbRawat1);
         cmbRawat1.setBounds(86, 81, 95, 23);
 
-        cmbTindakan.setForeground(new java.awt.Color(0, 0, 0));
         cmbTindakan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua Tindakan", "Pertindakan" }));
         cmbTindakan.setName("cmbTindakan"); // NOI18N
         cmbTindakan.addActionListener(new java.awt.event.ActionListener() {
@@ -3629,96 +3600,102 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame17.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 255), 3), "::[ Rekap Pemeriksan Lab. Dicari Sesuai Data SEP ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         internalFrame17.setName("internalFrame17"); // NOI18N
         internalFrame17.setWarnaBawah(new java.awt.Color(245, 250, 240));
-        internalFrame17.setLayout(null);
+        internalFrame17.setLayout(new java.awt.BorderLayout());
 
-        BtnCloseIn11.setForeground(new java.awt.Color(0, 0, 0));
-        BtnCloseIn11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn11.setMnemonic('U');
-        BtnCloseIn11.setText("Tutup");
-        BtnCloseIn11.setToolTipText("Alt+U");
-        BtnCloseIn11.setName("BtnCloseIn11"); // NOI18N
-        BtnCloseIn11.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnCloseIn11ActionPerformed(evt);
-            }
-        });
-        internalFrame17.add(BtnCloseIn11);
-        BtnCloseIn11.setBounds(280, 111, 90, 30);
+        Scroll34.setName("Scroll34"); // NOI18N
+        Scroll34.setOpaque(true);
 
-        BtnRekapPeriksaLab.setForeground(new java.awt.Color(0, 0, 0));
-        BtnRekapPeriksaLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
-        BtnRekapPeriksaLab.setMnemonic('S');
-        BtnRekapPeriksaLab.setText("Export Data Ke Excel");
-        BtnRekapPeriksaLab.setToolTipText("Alt+S");
-        BtnRekapPeriksaLab.setName("BtnRekapPeriksaLab"); // NOI18N
-        BtnRekapPeriksaLab.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnRekapPeriksaLabActionPerformed(evt);
-            }
-        });
-        internalFrame17.add(BtnRekapPeriksaLab);
-        BtnRekapPeriksaLab.setBounds(50, 111, 180, 30);
+        tbLab.setName("tbLab"); // NOI18N
+        tbLab.getTableHeader().setReorderingAllowed(false);
+        Scroll34.setViewportView(tbLab);
 
-        TperiksaCari.setForeground(new java.awt.Color(0, 0, 0));
-        TperiksaCari.setName("TperiksaCari"); // NOI18N
-        TperiksaCari.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TperiksaCariKeyPressed(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                TperiksaCariKeyTyped(evt);
-            }
-        });
-        internalFrame17.add(TperiksaCari);
-        TperiksaCari.setBounds(126, 53, 260, 23);
+        internalFrame17.add(Scroll34, java.awt.BorderLayout.CENTER);
 
-        jLabel61.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel61.setText("Nama Pemeriksaan : ");
-        jLabel61.setName("jLabel61"); // NOI18N
-        internalFrame17.add(jLabel61);
-        jLabel61.setBounds(2, 53, 120, 23);
+        internalFrame20.setName("internalFrame20"); // NOI18N
+        internalFrame20.setPreferredSize(new java.awt.Dimension(0, 48));
+        internalFrame20.setWarnaBawah(new java.awt.Color(245, 250, 240));
+        internalFrame20.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 7, 9));
 
         jLabel62.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel62.setText("Tgl. SEP : ");
+        jLabel62.setText("Tgl. SEP :");
         jLabel62.setName("jLabel62"); // NOI18N
-        internalFrame17.add(jLabel62);
-        jLabel62.setBounds(2, 25, 120, 23);
+        jLabel62.setPreferredSize(new java.awt.Dimension(60, 23));
+        internalFrame20.add(jLabel62);
 
-        DTPCari7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari7.setDisplayFormat("dd-MM-yyyy");
         DTPCari7.setName("DTPCari7"); // NOI18N
-        DTPCari7.setOpaque(false);
-        DTPCari7.setPreferredSize(new java.awt.Dimension(95, 23));
-        internalFrame17.add(DTPCari7);
-        DTPCari7.setBounds(126, 25, 95, 23);
+        DTPCari7.setPreferredSize(new java.awt.Dimension(85, 23));
+        internalFrame20.add(DTPCari7);
 
         jLabel63.setForeground(new java.awt.Color(0, 0, 0));
         jLabel63.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel63.setText("s.d");
         jLabel63.setName("jLabel63"); // NOI18N
         jLabel63.setPreferredSize(new java.awt.Dimension(23, 23));
-        internalFrame17.add(jLabel63);
-        jLabel63.setBounds(225, 25, 23, 23);
+        internalFrame20.add(jLabel63);
 
-        DTPCari8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari8.setDisplayFormat("dd-MM-yyyy");
         DTPCari8.setName("DTPCari8"); // NOI18N
-        DTPCari8.setOpaque(false);
-        DTPCari8.setPreferredSize(new java.awt.Dimension(95, 23));
-        internalFrame17.add(DTPCari8);
-        DTPCari8.setBounds(255, 25, 95, 23);
+        DTPCari8.setPreferredSize(new java.awt.Dimension(85, 23));
+        internalFrame20.add(DTPCari8);
 
-        jLabel64.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel64.setText("Dari SEP : ");
-        jLabel64.setName("jLabel64"); // NOI18N
-        internalFrame17.add(jLabel64);
-        jLabel64.setBounds(2, 81, 120, 23);
+        jLabel61.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel61.setText("Key Word :");
+        jLabel61.setName("jLabel61"); // NOI18N
+        jLabel61.setPreferredSize(new java.awt.Dimension(70, 23));
+        internalFrame20.add(jLabel61);
 
-        cmbRawat2.setForeground(new java.awt.Color(0, 0, 0));
-        cmbRawat2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Rawat Inap" }));
-        cmbRawat2.setName("cmbRawat2"); // NOI18N
-        internalFrame17.add(cmbRawat2);
-        cmbRawat2.setBounds(126, 81, 95, 23);
+        TCariPemeriksaan.setName("TCariPemeriksaan"); // NOI18N
+        TCariPemeriksaan.setPreferredSize(new java.awt.Dimension(200, 23));
+        TCariPemeriksaan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariPemeriksaanKeyPressed(evt);
+            }
+        });
+        internalFrame20.add(TCariPemeriksaan);
+
+        BtnCari3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnCari3.setMnemonic('C');
+        BtnCari3.setText("Cek");
+        BtnCari3.setToolTipText("Alt+C");
+        BtnCari3.setName("BtnCari3"); // NOI18N
+        BtnCari3.setPreferredSize(new java.awt.Dimension(65, 30));
+        BtnCari3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCari3ActionPerformed(evt);
+            }
+        });
+        internalFrame20.add(BtnCari3);
+
+        BtnRekapPeriksaLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
+        BtnRekapPeriksaLab.setMnemonic('S');
+        BtnRekapPeriksaLab.setText("Export Data Ke Excel");
+        BtnRekapPeriksaLab.setToolTipText("Alt+S");
+        BtnRekapPeriksaLab.setName("BtnRekapPeriksaLab"); // NOI18N
+        BtnRekapPeriksaLab.setPreferredSize(new java.awt.Dimension(156, 30));
+        BtnRekapPeriksaLab.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnRekapPeriksaLabActionPerformed(evt);
+            }
+        });
+        internalFrame20.add(BtnRekapPeriksaLab);
+
+        BtnCloseIn11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn11.setMnemonic('U');
+        BtnCloseIn11.setText("Tutup");
+        BtnCloseIn11.setToolTipText("Alt+U");
+        BtnCloseIn11.setName("BtnCloseIn11"); // NOI18N
+        BtnCloseIn11.setPreferredSize(new java.awt.Dimension(75, 30));
+        BtnCloseIn11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseIn11ActionPerformed(evt);
+            }
+        });
+        internalFrame20.add(BtnCloseIn11);
+
+        internalFrame17.add(internalFrame20, java.awt.BorderLayout.PAGE_END);
 
         WindowCariPeriksaLab.getContentPane().add(internalFrame17, java.awt.BorderLayout.CENTER);
 
@@ -3732,7 +3709,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame18.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame18.setLayout(null);
 
-        BtnCloseIn12.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn12.setMnemonic('U');
         BtnCloseIn12.setText("Tutup");
@@ -3746,7 +3722,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame18.add(BtnCloseIn12);
         BtnCloseIn12.setBounds(240, 111, 90, 30);
 
-        BtnRekapFaskes.setForeground(new java.awt.Color(0, 0, 0));
         BtnRekapFaskes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/export-excel.png"))); // NOI18N
         BtnRekapFaskes.setMnemonic('S');
         BtnRekapFaskes.setText("Export Data Ke Excel");
@@ -3772,10 +3747,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame18.add(jLabel66);
         jLabel66.setBounds(2, 25, 100, 23);
 
-        DTPCari9.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari9.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari9.setDisplayFormat("dd-MM-yyyy");
         DTPCari9.setName("DTPCari9"); // NOI18N
-        DTPCari9.setOpaque(false);
         DTPCari9.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame18.add(DTPCari9);
         DTPCari9.setBounds(106, 25, 95, 23);
@@ -3788,10 +3762,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame18.add(jLabel67);
         jLabel67.setBounds(205, 25, 23, 23);
 
-        DTPCari10.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari10.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari10.setDisplayFormat("dd-MM-yyyy");
         DTPCari10.setName("DTPCari10"); // NOI18N
-        DTPCari10.setOpaque(false);
         DTPCari10.setPreferredSize(new java.awt.Dimension(95, 23));
         internalFrame18.add(DTPCari10);
         DTPCari10.setBounds(235, 25, 95, 23);
@@ -3802,13 +3775,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         internalFrame18.add(jLabel68);
         jLabel68.setBounds(2, 81, 100, 23);
 
-        cmbRawat3.setForeground(new java.awt.Color(0, 0, 0));
         cmbRawat3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Rawat Inap" }));
         cmbRawat3.setName("cmbRawat3"); // NOI18N
         internalFrame18.add(cmbRawat3);
         cmbRawat3.setBounds(106, 81, 95, 23);
 
-        cmbTipe.setForeground(new java.awt.Color(0, 0, 0));
         cmbTipe.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Rumah Sakit", "RS TNI/POLRI", "Puskesmas", "Praktek Dokter", "Praktek Dokter Gigi", "Klinik Pratama", "Klinik Utama", "Klinik TNI", "Klinik POLRI", "Apotek", "Optik", "Lainnya", "Raza" }));
         cmbTipe.setName("cmbTipe"); // NOI18N
         internalFrame18.add(cmbTipe);
@@ -3819,7 +3790,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NoBalasan.setHighlighter(null);
         NoBalasan.setName("NoBalasan"); // NOI18N
 
-        LokasiLaka.setForeground(new java.awt.Color(0, 0, 0));
         LokasiLaka.setHighlighter(null);
         LokasiLaka.setName("LokasiLaka"); // NOI18N
         LokasiLaka.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3828,7 +3798,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             }
         });
 
-        kode_rujukanya.setForeground(new java.awt.Color(0, 0, 0));
         kode_rujukanya.setHighlighter(null);
         kode_rujukanya.setName("kode_rujukanya"); // NOI18N
         kode_rujukanya.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3837,7 +3806,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             }
         });
 
-        nmfaskes_keluar.setForeground(new java.awt.Color(0, 0, 0));
         nmfaskes_keluar.setHighlighter(null);
         nmfaskes_keluar.setName("nmfaskes_keluar"); // NOI18N
         nmfaskes_keluar.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3848,12 +3816,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdPPK.setEditable(false);
         KdPPK.setBackground(new java.awt.Color(245, 250, 240));
-        KdPPK.setForeground(new java.awt.Color(0, 0, 0));
         KdPPK.setName("KdPPK"); // NOI18N
 
         NmPPK.setEditable(false);
         NmPPK.setBackground(new java.awt.Color(245, 250, 240));
-        NmPPK.setForeground(new java.awt.Color(0, 0, 0));
         NmPPK.setHighlighter(null);
         NmPPK.setName("NmPPK"); // NOI18N
 
@@ -3908,21 +3874,18 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         TNoRw.setEditable(false);
         TNoRw.setBackground(new java.awt.Color(245, 250, 240));
-        TNoRw.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw.setName("TNoRw"); // NOI18N
         FormInput1.add(TNoRw);
         TNoRw.setBounds(113, 12, 130, 23);
 
         TPasien.setEditable(false);
         TPasien.setBackground(new java.awt.Color(245, 250, 240));
-        TPasien.setForeground(new java.awt.Color(0, 0, 0));
         TPasien.setHighlighter(null);
         TPasien.setName("TPasien"); // NOI18N
         FormInput1.add(TPasien);
         TPasien.setBounds(319, 12, 400, 23);
 
         TNoRM.setEditable(false);
-        TNoRM.setForeground(new java.awt.Color(0, 0, 0));
         TNoRM.setName("TNoRM"); // NOI18N
         TNoRM.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -3940,7 +3903,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NoKartu.setEditable(false);
         NoKartu.setBackground(new java.awt.Color(245, 250, 240));
-        NoKartu.setForeground(new java.awt.Color(0, 0, 0));
         NoKartu.setComponentPopupMenu(Popup1);
         NoKartu.setName("NoKartu"); // NOI18N
         FormInput1.add(NoKartu);
@@ -3954,10 +3916,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel20.setBounds(233, 96, 50, 23);
 
         TanggalSEP.setEditable(false);
-        TanggalSEP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        TanggalSEP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         TanggalSEP.setDisplayFormat("dd-MM-yyyy");
         TanggalSEP.setName("TanggalSEP"); // NOI18N
-        TanggalSEP.setOpaque(false);
         TanggalSEP.setPreferredSize(new java.awt.Dimension(95, 23));
         TanggalSEP.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -3975,10 +3936,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel22.setBounds(0, 96, 110, 23);
 
         TanggalRujuk.setEditable(false);
-        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         TanggalRujuk.setDisplayFormat("dd-MM-yyyy");
         TanggalRujuk.setName("TanggalRujuk"); // NOI18N
-        TanggalRujuk.setOpaque(false);
         TanggalRujuk.setPreferredSize(new java.awt.Dimension(95, 23));
         TanggalRujuk.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -4000,7 +3960,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel23);
         jLabel23.setBounds(420, 68, 100, 23);
 
-        NoRujukan.setForeground(new java.awt.Color(0, 0, 0));
         NoRujukan.setName("NoRujukan"); // NOI18N
         NoRujukan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -4016,7 +3975,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(label_surat);
         label_surat.setBounds(420, 96, 100, 23);
 
-        btnPPKRujukan.setForeground(new java.awt.Color(0, 0, 0));
         btnPPKRujukan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPPKRujukan.setMnemonic('X');
         btnPPKRujukan.setToolTipText("Alt+X");
@@ -4042,14 +4000,12 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdPpkRujukan.setEditable(false);
         KdPpkRujukan.setBackground(new java.awt.Color(245, 250, 240));
-        KdPpkRujukan.setForeground(new java.awt.Color(0, 0, 0));
         KdPpkRujukan.setName("KdPpkRujukan"); // NOI18N
         FormInput1.add(KdPpkRujukan);
         KdPpkRujukan.setBounds(113, 152, 75, 23);
 
         NmPpkRujukan.setEditable(false);
         NmPpkRujukan.setBackground(new java.awt.Color(245, 250, 240));
-        NmPpkRujukan.setForeground(new java.awt.Color(0, 0, 0));
         NmPpkRujukan.setName("NmPpkRujukan"); // NOI18N
         FormInput1.add(NmPpkRujukan);
         NmPpkRujukan.setBounds(190, 152, 370, 23);
@@ -4062,12 +4018,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmPenyakit.setEditable(false);
         NmPenyakit.setBackground(new java.awt.Color(245, 250, 240));
-        NmPenyakit.setForeground(new java.awt.Color(0, 0, 0));
         NmPenyakit.setName("NmPenyakit"); // NOI18N
         FormInput1.add(NmPenyakit);
         NmPenyakit.setBounds(190, 180, 370, 23);
 
-        btnDiagnosa.setForeground(new java.awt.Color(0, 0, 0));
         btnDiagnosa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiagnosa.setMnemonic('X');
         btnDiagnosa.setToolTipText("Alt+X");
@@ -4085,7 +4039,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnDiagnosa);
         btnDiagnosa.setBounds(562, 180, 28, 23);
 
-        btnPoli.setForeground(new java.awt.Color(0, 0, 0));
         btnPoli.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPoli.setMnemonic('X');
         btnPoli.setToolTipText("Alt+X");
@@ -4105,14 +4058,12 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmPoli.setEditable(false);
         NmPoli.setBackground(new java.awt.Color(245, 250, 240));
-        NmPoli.setForeground(new java.awt.Color(0, 0, 0));
         NmPoli.setName("NmPoli"); // NOI18N
         FormInput1.add(NmPoli);
         NmPoli.setBounds(190, 208, 370, 23);
 
         KdPoli.setEditable(false);
         KdPoli.setBackground(new java.awt.Color(245, 250, 240));
-        KdPoli.setForeground(new java.awt.Color(0, 0, 0));
         KdPoli.setName("KdPoli"); // NOI18N
         FormInput1.add(KdPoli);
         KdPoli.setBounds(113, 208, 75, 23);
@@ -4135,7 +4086,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel14);
         jLabel14.setBounds(0, 348, 110, 23);
 
-        JenisPelayanan.setForeground(new java.awt.Color(0, 0, 0));
         JenisPelayanan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1. Ranap", "2. Ralan" }));
         JenisPelayanan.setEnabled(false);
         JenisPelayanan.setName("JenisPelayanan"); // NOI18N
@@ -4152,7 +4102,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(JenisPelayanan);
         JenisPelayanan.setBounds(690, 152, 80, 23);
 
-        hakKelas.setForeground(new java.awt.Color(0, 0, 0));
         hakKelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1. Kelas 1", "2. Kelas 2", "3. Kelas 3" }));
         hakKelas.setName("hakKelas"); // NOI18N
         hakKelas.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4169,7 +4118,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(LabTglkll);
         LabTglkll.setBounds(343, 403, 93, 23);
 
-        LakaLantas.setForeground(new java.awt.Color(0, 0, 0));
         LakaLantas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Bukan Kecelakaan lalu lintas [BKLL]", "1. KLL dan Bukan Kecelakaan Kerja [BKK]", "2. KLL dan KK", "3. KK" }));
         LakaLantas.setName("LakaLantas"); // NOI18N
         LakaLantas.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4199,7 +4147,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         TglLahir.setEditable(false);
         TglLahir.setBackground(new java.awt.Color(245, 250, 240));
-        TglLahir.setForeground(new java.awt.Color(0, 0, 0));
         TglLahir.setName("TglLahir"); // NOI18N
         FormInput1.add(TglLahir);
         TglLahir.setBounds(113, 40, 100, 23);
@@ -4219,7 +4166,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         JenisPeserta.setEditable(false);
         JenisPeserta.setBackground(new java.awt.Color(245, 250, 240));
-        JenisPeserta.setForeground(new java.awt.Color(0, 0, 0));
         JenisPeserta.setName("JenisPeserta"); // NOI18N
         FormInput1.add(JenisPeserta);
         JenisPeserta.setBounds(288, 40, 250, 23);
@@ -4233,7 +4179,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         Status.setEditable(false);
         Status.setBackground(new java.awt.Color(245, 250, 240));
-        Status.setForeground(new java.awt.Color(0, 0, 0));
         Status.setHighlighter(null);
         Status.setName("Status"); // NOI18N
         FormInput1.add(Status);
@@ -4246,7 +4191,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(rujukanSEP);
         rujukanSEP.setBounds(223, 124, 250, 23);
 
-        AsalRujukan.setForeground(new java.awt.Color(0, 0, 0));
         AsalRujukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1. Faskes 1", "2. Faskes 2(RS)" }));
         AsalRujukan.setName("AsalRujukan"); // NOI18N
         AsalRujukan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4273,7 +4217,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel15);
         jLabel15.setBounds(600, 180, 85, 23);
 
-        Eksekutif.setForeground(new java.awt.Color(0, 0, 0));
         Eksekutif.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Tidak", "1.Ya" }));
         Eksekutif.setName("Eksekutif"); // NOI18N
         FormInput1.add(Eksekutif);
@@ -4285,7 +4228,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(LabelKelas1);
         LabelKelas1.setBounds(770, 152, 90, 23);
 
-        COB.setForeground(new java.awt.Color(0, 0, 0));
         COB.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Tidak ", "1.Ya" }));
         COB.setName("COB"); // NOI18N
         COB.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4314,7 +4256,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel29);
         jLabel29.setBounds(483, 320, 55, 23);
 
-        NoTelp.setForeground(new java.awt.Color(0, 0, 0));
         NoTelp.setMaxLenth(13);
         NoTelp.setName("NoTelp"); // NOI18N
         FormInput1.add(NoTelp);
@@ -4327,15 +4268,13 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel36.setBounds(0, 403, 110, 23);
 
         TanggalKejadian.setEditable(false);
-        TanggalKejadian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        TanggalKejadian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         TanggalKejadian.setDisplayFormat("dd-MM-yyyy");
         TanggalKejadian.setName("TanggalKejadian"); // NOI18N
-        TanggalKejadian.setOpaque(false);
         TanggalKejadian.setPreferredSize(new java.awt.Dimension(95, 23));
         FormInput1.add(TanggalKejadian);
         TanggalKejadian.setBounds(443, 403, 90, 23);
 
-        Ket.setForeground(new java.awt.Color(0, 0, 0));
         Ket.setHighlighter(null);
         Ket.setName("Ket"); // NOI18N
         Ket.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4360,7 +4299,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdProv.setEditable(false);
         KdProv.setBackground(new java.awt.Color(245, 250, 240));
-        KdProv.setForeground(new java.awt.Color(0, 0, 0));
         KdProv.setHighlighter(null);
         KdProv.setName("KdProv"); // NOI18N
         FormInput1.add(KdProv);
@@ -4368,7 +4306,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdKab.setEditable(false);
         KdKab.setBackground(new java.awt.Color(245, 250, 240));
-        KdKab.setForeground(new java.awt.Color(0, 0, 0));
         KdKab.setHighlighter(null);
         KdKab.setName("KdKab"); // NOI18N
         FormInput1.add(KdKab);
@@ -4376,7 +4313,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         KdKec.setEditable(false);
         KdKec.setBackground(new java.awt.Color(245, 250, 240));
-        KdKec.setForeground(new java.awt.Color(0, 0, 0));
         KdKec.setHighlighter(null);
         KdKec.setName("KdKec"); // NOI18N
         FormInput1.add(KdKec);
@@ -4384,7 +4320,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmProv.setEditable(false);
         NmProv.setBackground(new java.awt.Color(245, 250, 240));
-        NmProv.setForeground(new java.awt.Color(0, 0, 0));
         NmProv.setHighlighter(null);
         NmProv.setName("NmProv"); // NOI18N
         FormInput1.add(NmProv);
@@ -4392,7 +4327,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmKab.setEditable(false);
         NmKab.setBackground(new java.awt.Color(245, 250, 240));
-        NmKab.setForeground(new java.awt.Color(0, 0, 0));
         NmKab.setHighlighter(null);
         NmKab.setName("NmKab"); // NOI18N
         FormInput1.add(NmKab);
@@ -4400,13 +4334,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmKec.setEditable(false);
         NmKec.setBackground(new java.awt.Color(245, 250, 240));
-        NmKec.setForeground(new java.awt.Color(0, 0, 0));
         NmKec.setHighlighter(null);
         NmKec.setName("NmKec"); // NOI18N
         FormInput1.add(NmKec);
         NmKec.setBounds(176, 515, 500, 23);
 
-        btnProv.setForeground(new java.awt.Color(0, 0, 0));
         btnProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnProv.setMnemonic('X');
         btnProv.setToolTipText("Alt+X");
@@ -4424,7 +4356,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnProv);
         btnProv.setBounds(680, 459, 28, 23);
 
-        btnKab.setForeground(new java.awt.Color(0, 0, 0));
         btnKab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnKab.setMnemonic('X');
         btnKab.setToolTipText("Alt+X");
@@ -4442,7 +4373,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnKab);
         btnKab.setBounds(680, 487, 28, 23);
 
-        btnKec.setForeground(new java.awt.Color(0, 0, 0));
         btnKec.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnKec.setMnemonic('X');
         btnKec.setToolTipText("Alt+X");
@@ -4466,7 +4396,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(LabKec);
         LabKec.setBounds(0, 515, 110, 23);
 
-        suplesi.setForeground(new java.awt.Color(0, 0, 0));
         suplesi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Tidak", "1. Ya" }));
         suplesi.setName("suplesi"); // NOI18N
         suplesi.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4488,7 +4417,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(LabSup);
         LabSup.setBounds(0, 543, 110, 23);
 
-        NoSEPSuplesi.setForeground(new java.awt.Color(0, 0, 0));
         NoSEPSuplesi.setHighlighter(null);
         NoSEPSuplesi.setName("NoSEPSuplesi"); // NOI18N
         NoSEPSuplesi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4505,7 +4433,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(LabelPoli);
         LabelPoli.setBounds(0, 208, 110, 23);
 
-        KasusKatarak.setForeground(new java.awt.Color(0, 0, 0));
         KasusKatarak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Tidak", "1. Ya" }));
         KasusKatarak.setName("KasusKatarak"); // NOI18N
         KasusKatarak.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4527,7 +4454,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel42);
         jLabel42.setBounds(480, 124, 40, 23);
 
-        noSurat.setForeground(new java.awt.Color(0, 0, 0));
         noSurat.setName("noSurat"); // NOI18N
         noSurat.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -4539,12 +4465,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         NmDPJP.setEditable(false);
         NmDPJP.setBackground(new java.awt.Color(245, 250, 240));
-        NmDPJP.setForeground(new java.awt.Color(0, 0, 0));
         NmDPJP.setName("NmDPJP"); // NOI18N
         FormInput1.add(NmDPJP);
         NmDPJP.setBounds(593, 124, 315, 23);
 
-        btnDPJP.setForeground(new java.awt.Color(0, 0, 0));
         btnDPJP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDPJP.setMnemonic('X');
         btnDPJP.setToolTipText("Alt+X");
@@ -4557,7 +4481,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnDPJP);
         btnDPJP.setBounds(910, 124, 28, 23);
 
-        btnNoSurat.setForeground(new java.awt.Color(0, 0, 0));
         btnNoSurat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnNoSurat.setMnemonic('X');
         btnNoSurat.setToolTipText("Alt+X");
@@ -4570,7 +4493,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnNoSurat);
         btnNoSurat.setBounds(720, 96, 28, 23);
 
-        btnNoRujukan.setForeground(new java.awt.Color(0, 0, 0));
         btnNoRujukan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnNoRujukan.setMnemonic('X');
         btnNoRujukan.setToolTipText("Alt+X");
@@ -4631,7 +4553,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel37.setBounds(565, 264, 120, 23);
 
         pngJwb.setEditable(false);
-        pngJwb.setForeground(new java.awt.Color(0, 0, 0));
         pngJwb.setMaxLenth(13);
         pngJwb.setName("pngJwb"); // NOI18N
         pngJwb.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -4660,25 +4581,21 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel41);
         jLabel41.setBounds(0, 264, 110, 23);
 
-        tujuanKun.setForeground(new java.awt.Color(0, 0, 0));
         tujuanKun.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0. Normal", "1. Prosedur", "2. Konsul Dokter" }));
         tujuanKun.setName("tujuanKun"); // NOI18N
         FormInput1.add(tujuanKun);
         tujuanKun.setBounds(113, 264, 110, 23);
 
-        flagPro.setForeground(new java.awt.Color(0, 0, 0));
         flagPro.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "", "0. Prosedur Tidak Berkelanjutan", "1. Prosedur dan Terapi Berkelanjutan" }));
         flagPro.setName("flagPro"); // NOI18N
         FormInput1.add(flagPro);
         flagPro.setBounds(113, 292, 210, 23);
 
-        kdPenunjang.setForeground(new java.awt.Color(0, 0, 0));
         kdPenunjang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "1. Radioterapi", "2. Kemoterapi", "3. Rehabilitasi Medik", "4. Rehabilitasi Psikososial", "5. Transfusi Darah", "6. Pelayanan Gigi", "7. Laboratorium", "8. USG", "9. Farmasi", "10. Lain-Lain", "11. MRI", "12. HEMODIALISA" }));
         kdPenunjang.setName("kdPenunjang"); // NOI18N
         FormInput1.add(kdPenunjang);
         kdPenunjang.setBounds(424, 292, 150, 23);
 
-        asesmenPel.setForeground(new java.awt.Color(0, 0, 0));
         asesmenPel.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "1. Poli spesialis tidak tersedia pada hari sebelumnya", "2. Jam Poli telah berakhir pada hari sebelumnya", "3. Dokter Spesialis yang dimaksud tidak praktek pada hari sebelumnya", "4. Atas Instruksi RS", "5. Tujuan Kontrol" }));
         asesmenPel.setName("asesmenPel"); // NOI18N
         FormInput1.add(asesmenPel);
@@ -4690,7 +4607,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(jLabel45);
         jLabel45.setBounds(323, 292, 95, 23);
 
-        btnDPJPlayan.setForeground(new java.awt.Color(0, 0, 0));
         btnDPJPlayan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDPJPlayan.setMnemonic('X');
         btnDPJPlayan.setToolTipText("Alt+X");
@@ -4703,7 +4619,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput1.add(btnDPJPlayan);
         btnDPJPlayan.setBounds(562, 236, 28, 23);
 
-        cmbPembiayaan.setForeground(new java.awt.Color(0, 0, 0));
         cmbPembiayaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "1. Pribadi", "2. Pemberi Kerja", "3. Asuransi Kesehatan Tambahan" }));
         cmbPembiayaan.setName("cmbPembiayaan"); // NOI18N
         cmbPembiayaan.addItemListener(new java.awt.event.ItemListener() {
@@ -4727,18 +4642,15 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         nmdpjpLayan.setEditable(false);
         nmdpjpLayan.setBackground(new java.awt.Color(245, 250, 240));
-        nmdpjpLayan.setForeground(new java.awt.Color(0, 0, 0));
         nmdpjpLayan.setName("nmdpjpLayan"); // NOI18N
         FormInput1.add(nmdpjpLayan);
         nmdpjpLayan.setBounds(190, 236, 370, 23);
 
         JK.setEditable(false);
-        JK.setForeground(new java.awt.Color(0, 0, 0));
         JK.setName("JK"); // NOI18N
         FormInput1.add(JK);
         JK.setBounds(628, 40, 90, 23);
 
-        btnNoRujukanInap.setForeground(new java.awt.Color(0, 0, 0));
         btnNoRujukanInap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Preview.png"))); // NOI18N
         btnNoRujukanInap.setToolTipText("Cek No. SEP Rawat Inap terakhir");
         btnNoRujukanInap.setName("btnNoRujukanInap"); // NOI18N
@@ -4751,7 +4663,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnNoRujukanInap.setBounds(753, 68, 32, 23);
 
         kdNaikKls.setEditable(false);
-        kdNaikKls.setForeground(new java.awt.Color(0, 0, 0));
         kdNaikKls.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         kdNaikKls.setMaxLenth(13);
         kdNaikKls.setName("kdNaikKls"); // NOI18N
@@ -4759,13 +4670,11 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         kdNaikKls.setBounds(690, 236, 33, 23);
 
         nmKlsNaik.setEditable(false);
-        nmKlsNaik.setForeground(new java.awt.Color(0, 0, 0));
         nmKlsNaik.setMaxLenth(13);
         nmKlsNaik.setName("nmKlsNaik"); // NOI18N
         FormInput1.add(nmKlsNaik);
         nmKlsNaik.setBounds(728, 236, 80, 23);
 
-        btnNaikKls.setForeground(new java.awt.Color(0, 0, 0));
         btnNaikKls.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnNaikKls.setMnemonic('X');
         btnNaikKls.setToolTipText("Alt+X");
@@ -4780,25 +4689,21 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
 
         Kddpjp.setEditable(false);
         Kddpjp.setBackground(new java.awt.Color(245, 250, 240));
-        Kddpjp.setForeground(new java.awt.Color(0, 0, 0));
         Kddpjp.setName("Kddpjp"); // NOI18N
         FormInput1.add(Kddpjp);
         Kddpjp.setBounds(523, 124, 67, 23);
 
         KdPenyakit.setEditable(false);
         KdPenyakit.setBackground(new java.awt.Color(245, 250, 240));
-        KdPenyakit.setForeground(new java.awt.Color(0, 0, 0));
         KdPenyakit.setName("KdPenyakit"); // NOI18N
         FormInput1.add(KdPenyakit);
         KdPenyakit.setBounds(113, 180, 75, 23);
 
         KddpjpLayan.setEditable(false);
-        KddpjpLayan.setForeground(new java.awt.Color(0, 0, 0));
         KddpjpLayan.setName("KddpjpLayan"); // NOI18N
         FormInput1.add(KddpjpLayan);
         KddpjpLayan.setBounds(113, 236, 75, 23);
 
-        btnBatalNaikKls.setForeground(new java.awt.Color(0, 0, 0));
         btnBatalNaikKls.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/delete-16x16.png"))); // NOI18N
         btnBatalNaikKls.setMnemonic('D');
         btnBatalNaikKls.setText("Batal Naik Kelas Rawat");
@@ -4825,7 +4730,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass10.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
@@ -4844,7 +4748,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnSimpan);
 
-        BtnBatal.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
@@ -4863,7 +4766,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnBatal);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
@@ -4882,7 +4784,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnHapus);
 
-        BtnEdit.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
@@ -4901,7 +4802,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnEdit);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -4920,7 +4820,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnKeluar);
 
-        BtnCatatan.setForeground(new java.awt.Color(0, 0, 0));
         BtnCatatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnCatatan.setText("Catatan Diagnosa");
         BtnCatatan.setName("BtnCatatan"); // NOI18N
@@ -4979,10 +4878,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass11.add(jLabel19);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         DTPCari1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -4998,10 +4896,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass11.add(jLabel21);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-06-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-11-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         DTPCari2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -5016,7 +4913,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel6);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(205, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -5026,7 +4922,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass11.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('3');
         BtnCari.setText("Tampilkan Data");
@@ -5045,7 +4940,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass11.add(BtnCari);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAll.setMnemonic('M');
         BtnAll.setText("Semua Data");
@@ -5064,7 +4958,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         });
         panelGlass11.add(BtnAll);
 
-        BtnKeluar2.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar2.setMnemonic('K');
         BtnKeluar2.setText("Keluar");
@@ -5148,7 +5041,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         LCount1.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass12.add(LCount1);
 
-        BtnKeluar3.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar3.setMnemonic('K');
         BtnKeluar3.setText("Keluar");
@@ -7875,14 +7767,18 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_TtindakanCariKeyTyped
 
     private void MnRekapPeriksaLabBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRekapPeriksaLabBtnPrintActionPerformed
-        WindowCariPeriksaLab.setSize(416, 165);
+        WindowCariPeriksaLab.setSize(938, internalFrame1.getHeight() - 40);
         WindowCariPeriksaLab.setLocationRelativeTo(internalFrame1);
         WindowCariPeriksaLab.setVisible(true);
 
+        for (i = 0; i < tbLab.getRowCount(); i++) {
+            tbLab.setValueAt(Boolean.FALSE, i, 0);
+        }
+        
         DTPCari7.setDate(new Date());
-        DTPCari8.setDate(new Date());
-        cmbRawat2.setSelectedIndex(0);
-        TperiksaCari.setText("");
+        DTPCari8.setDate(new Date());        
+        TCariPemeriksaan.setText("");
+        tampilPemeriksaanLab();
     }//GEN-LAST:event_MnRekapPeriksaLabBtnPrintActionPerformed
 
     private void BtnCloseIn11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseIn11ActionPerformed
@@ -7890,53 +7786,50 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCloseIn11ActionPerformed
 
     private void BtnRekapPeriksaLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRekapPeriksaLabActionPerformed
-        if (TperiksaCari.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Isi dulu nama pemeriksaan lab. yang dicari...!!!!");
-            TperiksaCari.requestFocus();
-        } else if (Sequel.cariInteger("select count(-1) from template_laboratorium where Pemeriksaan like '%" + TperiksaCari.getText() + "%'") == 0) {
-            JOptionPane.showMessageDialog(null, "Cek lagi penulisan nama pemeriksaan labnya...!!!!");
-            TperiksaCari.requestFocus();
-        } else {
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            if (cmbRawat2.getSelectedIndex() == 0) {
-                dialog_simpan = Valid.openDialog();
-                Valid.MyReportToExcel("SELECT DISTINCT bs.no_sep 'No. SEP', DATE_FORMAT(bs.tglsep,'%d/%m/%Y') 'Tgl. SEP', p.no_rkm_medis 'No. RM', p.nm_pasien 'Nama Pasien', "
-                        + "DATE_FORMAT(lr.tgl_periksa,'%d/%m/%Y') 'Tgl. Pemeriksaan', pl.nm_poli 'Poliklinik', lh.pemeriksaan_nama 'Nama Pemeriksaan Lab.', "
-                        + "concat(lh.nilai_hasil,' ',lh.satuan) 'Hasil' FROM bridging_sep bs INNER JOIN reg_periksa rp ON rp.no_rawat = bs.no_rawat "
-                        + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN poliklinik pl ON pl.kd_poli = rp.kd_poli "
-                        + "INNER JOIN lis_reg lr ON lr.no_rawat = bs.no_rawat INNER JOIN lis_hasil_periksa_lab lh ON lh.no_lab = lr.no_lab where "
-                        + "bs.tglsep BETWEEN '" + Valid.SetTgl(DTPCari7.getSelectedItem() + "") + "' and '" + Valid.SetTgl(DTPCari8.getSelectedItem() + "") + "' "
-                        + "and rp.status_lanjut='ralan' and lh.pemeriksaan_nama like '%" + TperiksaCari.getText() + "%'", dialog_simpan);
-
-                JOptionPane.showMessageDialog(null, "Rekap pemeriksaan lab. " + TperiksaCari.getText().toUpperCase() + " sesuai SEP Rawat Jalan berhasil diexport menjadi file excel,..!!!");
-                WindowCariPeriksaLab.dispose();
-            } else {
-                dialog_simpan = Valid.openDialog();
-                Valid.MyReportToExcel("SELECT DISTINCT bs.no_sep 'No. SEP', DATE_FORMAT(bs.tglsep,'%d/%m/%Y') 'Tgl. SEP', p.no_rkm_medis 'No. RM', p.nm_pasien 'Nama Pasien', "
-                        + "DATE_FORMAT(lr.tgl_periksa,'%d/%m/%Y') 'Tgl. Pemeriksaan', b.nm_bangsal 'Ruang Perawatan', lh.pemeriksaan_nama 'Nama Pemeriksaan Lab.', "
-                        + "concat(lh.nilai_hasil,' ',lh.satuan) 'Hasil' FROM bridging_sep bs INNER JOIN reg_periksa rp ON rp.no_rawat = bs.no_rawat "
-                        + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN kamar_inap ki ON ki.no_rawat = rp.no_rawat "
-                        + "INNER JOIN kamar k ON k.kd_kamar = ki.kd_kamar INNER JOIN bangsal b ON b.kd_bangsal = k.kd_bangsal "
-                        + "INNER JOIN lis_reg lr ON lr.no_rawat = bs.no_rawat INNER JOIN lis_hasil_periksa_lab lh ON lh.no_lab = lr.no_lab where "
-                        + "bs.tglsep BETWEEN '" + Valid.SetTgl(DTPCari7.getSelectedItem() + "") + "' and '" + Valid.SetTgl(DTPCari8.getSelectedItem() + "") + "' "
-                        + "and rp.status_lanjut='ranap' and lh.pemeriksaan_nama like '%" + TperiksaCari.getText() + "%'", dialog_simpan);
-
-                JOptionPane.showMessageDialog(null, "Rekap pemeriksaan lab. " + TperiksaCari.getText().toUpperCase() + " sesuai SEP Rawat Inap berhasil diexport menjadi file excel,..!!!");
-                WindowCariPeriksaLab.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        x = 0;
+        for (i = 0; i < tbLab.getRowCount(); i++) {
+            if (tbLab.getValueAt(i, 0).toString().equals("true")) {
+                x++;
             }
-            this.setCursor(Cursor.getDefaultCursor());
         }
+
+        if (x == 0) {
+            JOptionPane.showMessageDialog(null, "Silahkan conteng/pilih dulu jenis pemeriksaan lab. yang dipilih.");
+            tbLab.requestFocus();
+        } else {
+            String pemeriksaanLab = "";
+            try {
+                for (i = 0; i < tbLab.getRowCount(); i++) {
+                    if (tbLab.getValueAt(i, 0).toString().equals("true")) {
+                        if (pemeriksaanLab.equals("")) {
+                            pemeriksaanLab = "'" + tbLab.getValueAt(i, 3).toString() + "'";
+                        } else {
+                            pemeriksaanLab = pemeriksaanLab + ",'" + tbLab.getValueAt(i, 3).toString() + "'";
+                        }
+                    }
+                }
+
+                dialog_simpan = Valid.openDialog();
+                Valid.MyReportToExcel("SELECT distinct bs.no_sep 'No. SEP', date_format(bs.tglsep,'%d-%m-%Y') 'Tgl. SEP', p.no_rkm_medis 'No. RM', bs.no_kartu 'No. Kartu', "
+                        +"p.nm_pasien 'Nama Pasien', if(r.status_lanjut='Ralan',pl.nm_poli,b.nm_bangsal) 'Poliklinik/Inst./Rg. Rawat', tl.Pemeriksaan 'Nama Pemeriksaan', "
+                        + "date_format(d.tgl_periksa,'%d-%m-%Y') 'Tgl. Pemeriksaan' FROM detail_periksa_lab d "
+                        + "INNER JOIN template_laboratorium tl ON d.id_template = tl.id_template INNER JOIN reg_periksa r ON d.no_rawat = r.no_rawat "
+                        + "inner join pasien p on p.no_rkm_medis=r.no_rkm_medis INNER JOIN bridging_sep bs ON bs.no_rawat = r.no_rawat "
+                        + "inner join poliklinik pl on pl.kd_poli=r.kd_poli left join kamar_inap ki on ki.no_rawat=r.no_rawat "
+                        + "left join kamar k on k.kd_kamar=ki.kd_kamar left join bangsal b on b.kd_bangsal=k.kd_bangsal WHERE "
+                        + "bs.tglsep BETWEEN '" + Valid.SetTgl(DTPCari7.getSelectedItem() + "") + "' and '" + Valid.SetTgl(DTPCari8.getSelectedItem() + "") + "' "
+                        + "and tl.Pemeriksaan in (" + pemeriksaanLab + ") order by d.tgl_periksa", dialog_simpan);
+
+                JOptionPane.showMessageDialog(null, "Rekap pemeriksaan lab. yang dipilih sesuai SEP berhasil diexport menjadi file excel,..");
+
+                WindowCariPeriksaLab.dispose();
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnRekapPeriksaLabActionPerformed
-
-    private void TperiksaCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TperiksaCariKeyPressed
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            cmbRawat2.requestFocus();
-        }
-    }//GEN-LAST:event_TperiksaCariKeyPressed
-
-    private void TperiksaCariKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TperiksaCariKeyTyped
-        evt.setKeyChar(Character.toUpperCase(evt.getKeyChar()));
-    }//GEN-LAST:event_TperiksaCariKeyTyped
 
     private void MnRekapSEPRanapPasienMatiBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRekapSEPRanapPasienMatiBtnPrintActionPerformed
         if (tbSEP.getRowCount() == 0) {
@@ -8132,6 +8025,16 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnCatatanActionPerformed
 
+    private void TCariPemeriksaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariPemeriksaanKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            BtnCari3ActionPerformed(null);
+        }
+    }//GEN-LAST:event_TCariPemeriksaanKeyPressed
+
+    private void BtnCari3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari3ActionPerformed
+        tampilPemeriksaanLab();
+    }//GEN-LAST:event_BtnCari3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -8155,6 +8058,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnCari1;
     private widget.Button BtnCari2;
+    private widget.Button BtnCari3;
     private widget.Button BtnCatatan;
     private widget.Button BtnCloseIn10;
     private widget.Button BtnCloseIn11;
@@ -8281,10 +8185,12 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private javax.swing.JPopupMenu Popup2;
     private widget.ScrollPane Scroll3;
     private widget.ScrollPane Scroll33;
+    private widget.ScrollPane Scroll34;
     private widget.ScrollPane Scroll4;
     private widget.ScrollPane Scroll5;
     private widget.TextBox Status;
     private widget.TextBox TCari;
+    private widget.TextBox TCariPemeriksaan;
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
@@ -8297,7 +8203,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.TextBox TglLahir;
     private widget.ComboBox TipeRujukan;
     private widget.TextBox TobatCari;
-    private widget.TextBox TperiksaCari;
     private widget.TextBox TtindakanCari;
     private javax.swing.JDialog WindowCariNoRujuk;
     private javax.swing.JDialog WindowCariObat;
@@ -8332,7 +8237,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.ComboBox cmbPembiayaan;
     private widget.ComboBox cmbRawat;
     private widget.ComboBox cmbRawat1;
-    private widget.ComboBox cmbRawat2;
     private widget.ComboBox cmbRawat3;
     private widget.ComboBox cmbSttsPlg;
     private widget.ComboBox cmbTindakan;
@@ -8351,6 +8255,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.InternalFrame internalFrame18;
     private widget.InternalFrame internalFrame19;
     private widget.InternalFrame internalFrame2;
+    private widget.InternalFrame internalFrame20;
     private widget.InternalFrame internalFrame3;
     private widget.InternalFrame internalFrame4;
     private widget.InternalFrame internalFrame5;
@@ -8416,7 +8321,6 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.Label jLabel61;
     private widget.Label jLabel62;
     private widget.Label jLabel63;
-    private widget.Label jLabel64;
     private widget.Label jLabel65;
     private widget.Label jLabel66;
     private widget.Label jLabel67;
@@ -8482,6 +8386,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.Table tbFaskes2;
     private widget.Table tbFaskes3;
     private widget.Table tbFaskes4;
+    private widget.Table tbLab;
     private widget.Table tbObat;
     private widget.Table tbProsedur;
     public widget.Table tbRekapKunjungan;
@@ -10890,6 +10795,67 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             if (ex.toString().contains("UnknownHostException")) {
                 JOptionPane.showMessageDialog(null, "Koneksi ke server BPJS terputus...!");
             }
+        }
+    }
+    
+    private void tampilPemeriksaanLab() {
+        try {
+            jml = 0;
+            for (s = 0; s < tbLab.getRowCount(); s++) {
+                if (tbLab.getValueAt(s, 0).toString().equals("true")) {
+                    jml++;
+                }
+            }
+
+            pilih = null;
+            pilih = new boolean[jml];            
+            kdPemeriksaan = null;
+            kdPemeriksaan = new String[jml];
+            idTemplate = null;
+            idTemplate = new String[jml];
+            nmPemerikaanLab = null;
+            nmPemerikaanLab = new String[jml];
+
+            index = 0;
+            for (s = 0; s < tbLab.getRowCount(); s++) {
+                if (tbLab.getValueAt(s, 0).toString().equals("true")) {
+                    pilih[index] = true;
+                    kdPemeriksaan[index] = tbLab.getValueAt(s, 1).toString();
+                    idTemplate[index] = tbLab.getValueAt(s, 2).toString();
+                    nmPemerikaanLab[index] = tbLab.getValueAt(s, 3).toString();
+                    index++;
+                }
+            }
+
+            Valid.tabelKosong(tabModeLab);
+            for (s = 0; s < jml; s++) {
+                tabModeLab.addRow(new Object[]{pilih[s], kdPemeriksaan[s], idTemplate[s], nmPemerikaanLab[s]});
+            }
+
+            ps10 = koneksi.prepareStatement("select * from template_laboratorium where Pemeriksaan like ? group by Pemeriksaan order by Pemeriksaan");
+            try {
+                ps10.setString(1, "%" + TCariPemeriksaan.getText().trim() + "%");
+                rs10 = ps10.executeQuery();
+                while (rs10.next()) {
+                    tabModeLab.addRow(new Object[]{
+                        false,
+                        rs10.getString("kd_jenis_prw"),
+                        rs10.getString("id_template"),
+                        rs10.getString("Pemeriksaan")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            } finally {
+                if (rs10 != null) {
+                    rs10.close();
+                }
+                if (ps10 != null) {
+                    ps10.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
         }
     }
 }

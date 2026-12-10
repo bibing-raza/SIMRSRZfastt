@@ -4776,19 +4776,32 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         try {
             psralan = koneksi.prepareStatement("SELECT IFNULL(pr1.diagnosa, '-') diag_resum_dr, IFNULL(pr2.diagnosa, '-') diag_resum_pr, "
                     + "IFNULL(pr1.keluhan, '-') keluhan_dr, IFNULL(pr2.keluhan, '-') keluhan_pr, IFNULL(pr1.rincian_tindakan, '-') tindakan_dr, "
-                    + "IFNULL(pr2.rincian_tindakan, '-') tindakan_pr FROM reg_periksa rp "
+                    + "IFNULL(pr2.rincian_tindakan, '-') tindakan_pr, rp.kd_poli, if(pam.no_rawat is null,'-',pam.diag_medis_sementara) diagMedisIgd, "
+                    + "if(pam.no_rawat is null,'-',pam.anamnesis) anamMedisIgd, if(pak.no_rawat is null,'-',pak.diagnosa_keperawatan) diagKepIgd, "
+                    + "if(pak.no_rawat is null,'-',pak.keluhan_utama) keluhanIgd, if(pak.no_rawat is null,'-',pak.tindakan_keperawatan) tinKepIgd FROM reg_periksa rp "
                     + "LEFT JOIN pemeriksaan_ralan pr1 ON pr1.no_rawat = rp.no_rawat "
                     + "LEFT JOIN pemeriksaan_ralan_petugas pr2 ON pr2.no_rawat = rp.no_rawat "
+                    + "left join penilaian_awal_medis_igd pam on pam.no_rawat=rp.no_rawat "
+                    + "left join penilaian_awal_keperawatan_igdrz pak on pak.no_rawat=rp.no_rawat "
                     + "WHERE rp.status_lanjut = 'Ralan' AND rp.kd_poli NOT IN ('laa', 'lab', 'rad', '-') AND rp.no_rawat = '" + TNoRw.getText() + "'");
             try {
                 rsralan = psralan.executeQuery();
                 while (rsralan.next()) {
-                    TDiagDokter.setText(rsralan.getString("diag_resum_dr"));
-                    TDiagPerawat.setText(rsralan.getString("diag_resum_pr"));
-                    TKeluhan1.setText(rsralan.getString("keluhan_dr"));
-                    TKeluhan2.setText(rsralan.getString("keluhan_pr"));                    
-                    TRincianTindakan1.setText(rsralan.getString("tindakan_dr"));
-                    TRincianTindakan2.setText(rsralan.getString("tindakan_pr"));
+                    if (rsralan.getString("kd_poli").equals("IGDK")) {
+                        TDiagDokter.setText(rsralan.getString("diagMedisIgd"));
+                        TDiagPerawat.setText(rsralan.getString("diagKepIgd"));
+                        TKeluhan1.setText(rsralan.getString("anamMedisIgd"));
+                        TKeluhan2.setText(rsralan.getString("keluhanIgd"));
+                        TRincianTindakan1.setText("-");
+                        TRincianTindakan2.setText(rsralan.getString("tinKepIgd"));
+                    } else {
+                        TDiagDokter.setText(rsralan.getString("diag_resum_dr"));
+                        TDiagPerawat.setText(rsralan.getString("diag_resum_pr"));
+                        TKeluhan1.setText(rsralan.getString("keluhan_dr"));
+                        TKeluhan2.setText(rsralan.getString("keluhan_pr"));
+                        TRincianTindakan1.setText(rsralan.getString("tindakan_dr"));
+                        TRincianTindakan2.setText(rsralan.getString("tindakan_pr"));
+                    }
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : " + e);
