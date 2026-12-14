@@ -60,7 +60,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
     private PreparedStatement ps, ps3;
     private ResultSet rs;
     private int x = 0;
-    private String sql = " pasien_mati.no_rkm_medis=pasien.no_rkm_medis  ", umur = "0", nipDokter = "", tte = "", isi = "",
+    private String sql = " pasien_mati.no_rkm_medis=pasien.no_rkm_medis  ", umur = "0", nipDokter = "", tte = "", isi = "", nipPetugas = "",
             sttsumur = "Th", a, b, noSurat = "", regBulan = "", thmati = "", blmati = "", noRwNew = "", URUTNOREG = "", aktifjadwal = "";
     private String now = dateformat.format(date), timeIn = timeFormat.format(date);
     private double cek = 0, pasienIGD = 0;
@@ -390,6 +390,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
             }
         });
         
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         try {
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
             aktifjadwal = prop.getProperty("JADWALDOKTERDIREGISTRASI");
@@ -1407,7 +1408,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
                     Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                             new String[]{TNoReg.getText(), TNoRw.getText(), Valid.SetTgl(DTPTgl.getSelectedItem() + ""), cmbJam.getSelectedItem() + ":" + cmbMnt.getSelectedItem() + ":" + cmbDtk.getSelectedItem(),
                                 "-", TNoRM.getText(), "KJH", "-", "-", "-", 0 + "", "Belum",
-                                "Baru", "Ralan", "U01", umur, sttsumur, akses.getkode(), "Tidak"});
+                                "Baru", "Ralan", "U01", umur, sttsumur, nipPetugas, "Tidak"});
 
                     Sequel.menyimpan("pasien_mati", "'" + Valid.SetTgl(DTPTgl.getSelectedItem() + "") + "','"
                             + cmbJam.getSelectedItem() + ":" + cmbMnt.getSelectedItem() + ":" + cmbDtk.getSelectedItem() + "','"
@@ -1938,7 +1939,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
                     Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                             new String[]{TNoRegNew.getText(), noRwNew, Valid.SetTgl(DTPTgl.getSelectedItem() + ""), cmbJam.getSelectedItem() + ":" + cmbMnt.getSelectedItem() + ":" + cmbDtk.getSelectedItem(),
                                 "-", TNoRM.getText(), "KJH", "-", "-", "-", 0 + "", "Belum",
-                                "Baru", "Ralan", "U01", umur, sttsumur, akses.getkode(), "Tidak"});
+                                "Baru", "Ralan", "U01", umur, sttsumur, nipPetugas, "Tidak"});
                     tampil();
                     emptTeks();
                     JOptionPane.showMessageDialog(null, "Jenazah berhasil diregistrasikan....");

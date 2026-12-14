@@ -110,7 +110,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
         if ("AKTIF".equalsIgnoreCase(koneksiDB.URLABSENSISERVER().trim())) {            
             urlTerakhir = "https://apps.rsraza.local:8443/absensi/regabsensi/login.php?idparameter=" + idParameter;
         } else {
-            urlTerakhir = "http://localhost:8080/absensirz/regabsensi/registrasi.php";
+            urlTerakhir = "http://localhost:8080/absensirz/regabsensi/login.php?idparameter=" + idParameter;
         }
 
         PanelContent.addHierarchyListener(e -> {
@@ -398,6 +398,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
             conn = (HttpURLConnection) url.openConnection();
 
             // Gunakan Root CA khusus absensi.
+            // Tetap berlaku untuk koneksi HTTPS server.
             if (conn instanceof HttpsURLConnection) {
                 HttpsURLConnection https = (HttpsURLConnection) conn;
                 https.setSSLSocketFactory(buatSSLAbsensi());
@@ -411,7 +412,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
             int responseCode = conn.getResponseCode();
 
-            System.out.println("URL Absensi : " + alamatURL);
+            System.out.println("URL Absensi : " + url.getProtocol() + "://" + url.getAuthority() + url.getPath());
             System.out.println("HTTP Status : " + responseCode);
 
             // Respons normal.
@@ -419,7 +420,7 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
                 return true;
             }
 
-            // Periksa redirect HTTP (301, 302, 303, 307, 308).
+            // Periksa redirect HTTP.
             if (responseCode >= 300 && responseCode < 400) {
                 String location = conn.getHeaderField("Location");
 
@@ -430,16 +431,56 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
 
                 URL tujuanRedirect = new URL(url, location);
 
-                int portAwal = url.getPort() == -1 ? 443 : url.getPort();
+                int portAwal = url.getPort() == -1
+                        ? 443 : url.getPort();
+
                 int portTujuan = tujuanRedirect.getPort() == -1
                         ? 443 : tujuanRedirect.getPort();
 
+                // ==============================================
+                // VALIDASI REDIRECT SERVER PRODUKSI
+                // Logika lama tetap dipertahankan.
+                // ==============================================
                 boolean redirectAman
-                        = "https".equalsIgnoreCase(tujuanRedirect.getProtocol())
-                        && url.getHost().equalsIgnoreCase(tujuanRedirect.getHost())
+                        = "https".equalsIgnoreCase(
+                                tujuanRedirect.getProtocol())
+                        && url.getHost().equalsIgnoreCase(
+                                tujuanRedirect.getHost())
                         && portAwal == portTujuan;
 
-                System.out.println("Redirect Location : " + tujuanRedirect);
+                // ==============================================
+                // TAMBAHAN KHUSUS LINGKUNGAN DEVELOPMENT
+                // Hanya berlaku jika akses server tidak AKTIF.
+                // ==============================================
+                if (!"AKTIF".equalsIgnoreCase(
+                        koneksiDB.URLABSENSISERVER().trim())) {
+
+                    String pathTujuan = tujuanRedirect.toURI()
+                            .normalize().getPath();
+
+                    boolean redirectLokal
+                            = "http".equalsIgnoreCase(
+                                    url.getProtocol())
+                            && "http".equalsIgnoreCase(
+                                    tujuanRedirect.getProtocol())
+                            && "localhost".equalsIgnoreCase(
+                                    url.getHost())
+                            && "localhost".equalsIgnoreCase(
+                                    tujuanRedirect.getHost())
+                            && url.getPort() == 8080
+                            && tujuanRedirect.getPort() == 8080
+                            && tujuanRedirect.getUserInfo() == null
+                            && pathTujuan != null
+                            && pathTujuan.startsWith("/absensirz/regabsensi/");
+
+                    redirectAman = redirectAman || redirectLokal;
+                }
+
+                System.out.println("Redirect Location : "
+                        + tujuanRedirect.getProtocol() + "://"
+                        + tujuanRedirect.getAuthority()
+                        + tujuanRedirect.getPath());
+
                 System.out.println("Redirect Aman : " + redirectAman);
 
                 return redirectAman;
@@ -448,8 +489,8 @@ public final class DlgRegAbsensi extends javax.swing.JDialog {
             return false;
 
         } catch (Exception e) {
-            System.err.println("Gagal mengakses URL absensi: " + alamatURL);
-            e.printStackTrace();
+            System.err.println("Gagal mengakses URL absensi.");
+            System.err.println("Jenis error : " + e.getClass().getSimpleName());
             return false;
 
         } finally {

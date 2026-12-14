@@ -11,7 +11,6 @@
  */
 package simrskhanza;
 import bridging.BPJSDataSEP;
-import bridging.INACBGPerawatanCorona;
 import bridging.SisruteRujukanKeluar;
 import laporan.DlgFrekuensiPenyakitRalan;
 import keuangan.DlgBilingRalan;
@@ -32,8 +31,6 @@ import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
@@ -49,7 +46,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -58,8 +54,6 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.Timer;
-import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -88,7 +82,7 @@ public final class DlgIGD extends javax.swing.JDialog {
     private Properties prop = new Properties();
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
     private double biaya = 0, cek = 0;
-    private String nosisrute = "", URUTNOREG = "", alamatperujuk = "-", umur = "0", sttsumur = "Th", kdkamar = "",
+    private String nosisrute = "", URUTNOREG = "", alamatperujuk = "-", umur = "0", sttsumur = "Th", kdkamar = "", nipPetugas = "",
             kelaminPJ = "", IPPRINTERTRACER = "", norawatAPS = "", kdAPS = "", cekSurat = "", sttsumur1 = "", noSEP = "",
             cekAPS = "", kdKel = "", kdKec = "", kdKab = "", diagnosa_ok = "", tglDaftar = "", tglnoRW = "", KataDatang = "",
             validasiregistrasi = Sequel.cariIsi("select wajib_closing_kasir from set_validasi_registrasi");
@@ -739,6 +733,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
 
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         try {
             pscaripiutang = koneksi.prepareStatement("select tgl_piutang from piutang_pasien where no_rkm_medis=? and status='Belum Lunas' order by tgl_piutang asc limit 1");
         } catch (Exception ex) {
@@ -4100,7 +4095,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                         new String[]{TNoReg.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("SELECT TIME(NOW())"),
                             kddokter.getText(), TNoRM.getText(), "IGDK", TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), biaya + "", "Belum",
-                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
                     UpdateUmur();
                     Sequel.menyimpan("data_igd", "'" + TNoRw.getText() + "','" + cmbTindakan.getSelectedItem().toString() + "',"
                             + "'" + cmbTrauma.getSelectedItem().toString() + "','" + KataDatang + "',"
@@ -4130,7 +4125,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                     if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                             new String[]{TNoReg.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("SELECT TIME(NOW())"),
                                 kddokter.getText(), TNoRM.getText(), "IGDK", TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), biaya + "", "Belum",
-                                TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                                TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
                         UpdateUmur();
                         Sequel.menyimpan("data_igd", "'" + TNoRw.getText() + "','" + cmbTindakan.getSelectedItem().toString() + "',"
                                 + "'" + cmbTrauma.getSelectedItem().toString() + "','" + KataDatang + "',"
@@ -4160,7 +4155,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                         if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                                 new String[]{TNoReg.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("SELECT TIME(NOW())"),
                                     kddokter.getText(), TNoRM.getText(), "IGDK", TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), biaya + "", "Belum",
-                                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
                             UpdateUmur();
                             Sequel.menyimpan("data_igd", "'" + TNoRw.getText() + "','" + cmbTindakan.getSelectedItem().toString() + "',"
                                     + "'" + cmbTrauma.getSelectedItem().toString() + "','" + KataDatang + "',"
@@ -4190,7 +4185,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                             if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                                     new String[]{TNoReg.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("SELECT TIME(NOW())"),
                                         kddokter.getText(), TNoRM.getText(), "IGDK", TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), biaya + "", "Belum",
-                                        TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                                        TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
                                 UpdateUmur();
                                 Sequel.menyimpan("data_igd", "'" + TNoRw.getText() + "','" + cmbTindakan.getSelectedItem().toString() + "',"
                                         + "'" + cmbTrauma.getSelectedItem().toString() + "','" + KataDatang + "',"
@@ -4220,7 +4215,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                                 if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                                         new String[]{TNoReg.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("SELECT TIME(NOW())"),
                                             kddokter.getText(), TNoRM.getText(), "IGDK", TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), biaya + "", "Belum",
-                                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
                                     UpdateUmur();
                                     Sequel.menyimpan("data_igd", "'" + TNoRw.getText() + "','" + cmbTindakan.getSelectedItem().toString() + "',"
                                             + "'" + cmbTrauma.getSelectedItem().toString() + "','" + KataDatang + "',"
@@ -4254,7 +4249,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                     }
                 }
             }
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi IGD','Simpan'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi IGD','Simpan'");
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -4304,7 +4299,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                     }
                 }
             }
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi IGD','Hapus'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi IGD','Hapus'");
             tampilAwal();
             emptTeks();
         }
@@ -4524,7 +4519,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 }
             }
 
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi IGD','Ganti'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi IGD','Ganti'");
             tampilAwal();
             emptTeks();
         }
@@ -4676,7 +4671,7 @@ private void MnTindakanRawatJalanActionPerformed(java.awt.event.ActionEvent evt)
                 dlgrwjl.TotalNominal();
                 dlgrwjl.setVisible(true);
                 dlgrwjl.fokus();
-                dlgrwjl.petugas(kddokter.getText(), akses.getkode());
+                dlgrwjl.petugas(kddokter.getText(), nipPetugas);
                 dlgrwjl.isCek();
             } else {
                 DlgRawatJalan dlgrwjl = new DlgRawatJalan(null, false);                
@@ -4687,7 +4682,7 @@ private void MnTindakanRawatJalanActionPerformed(java.awt.event.ActionEvent evt)
                 dlgrwjl.TotalNominal();
                 dlgrwjl.setVisible(true);
                 dlgrwjl.fokus();
-                dlgrwjl.petugas(kddokter.getText(), akses.getkode());
+                dlgrwjl.petugas(kddokter.getText(), nipPetugas);
                 dlgrwjl.isCek();
             }
         }
@@ -4855,9 +4850,9 @@ private void MnSuratIstirahatSakitActionPerformed(java.awt.event.ActionEvent evt
             form.setLocationRelativeTo(internalFrame1);
             form.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
-        } else if (Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "' and kode_unit ='IGDK'").equals("IGDK")
-                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan")
-                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan ranap")) {
+        } else if (Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + nipPetugas + "' and kode_unit ='IGDK'").equals("IGDK")
+                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + nipPetugas + "'").equals("semua ralan")
+                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + nipPetugas + "'").equals("semua ralan ranap")) {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             DlgSuratIstirahatSakit form = new DlgSuratIstirahatSakit(null, false);
             form.isCek();
@@ -6213,7 +6208,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan menklik data pada tabel...!!!");
             tbregistrasiIGD.requestFocus();
         } else {
-            if (akses.getkode().equals("Admin Utama") || (akses.getsisrute_rujukan_keluar())) {
+            if (akses.getadmin() == true || (akses.getsisrute_rujukan_keluar())) {
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 akses.setform("DlgIGD");
                 SisruteRujukanKeluar dlgki = new SisruteRujukanKeluar(null, false);

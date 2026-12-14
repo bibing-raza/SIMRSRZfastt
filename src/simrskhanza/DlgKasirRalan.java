@@ -140,7 +140,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             namapoli = "", norw_dipilih = "", kddokter_dipilih = "", TPngJwb = "", TAlmt = "", THbngn = "", TBiaya = "", TStatus = "", sttsumur1 = "",
             kdsuku = "", kdbahasa = "", skorAsesIGD = "", kesimpulanGZanak = "", kesimpulanGZDewasa = "", TotSkorGZD = "", TotSkorGZA = "",
             faktorresikoigd = "", TotSkorRJ = "", kesimpulanResikoJatuh = "", kdItemrad = "", itemDipilih = "", tglRad = "", jamRad = "", pilihMenu = "",
-            konfirmasi_terapi = "", dataKonfir = "", dialog_simpan = "", isi = "", tte = "";
+            konfirmasi_terapi = "", dataKonfir = "", dialog_simpan = "", isi = "", tte = "", nipPetugas = "";
     private String bangsal = Sequel.cariIsi("select kd_bangsal from set_lokasi limit 1"), nonota = "", URUTNOREG = "",
             sqlpsotomatis2 = "insert into rawat_jl_dr values (?,?,?,?,?,?,?,?,?,?,?)",
             sqlpsotomatis2petugas = "insert into rawat_jl_pr values (?,?,?,?,?,?,?,?,?,?,?)",
@@ -544,6 +544,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }
         });
 
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         try {
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
             namadokter = prop.getProperty("DOKTERAKTIFKASIRRALAN");
@@ -7232,11 +7233,11 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                         Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                                 new String[]{TNoReg.getText(), norwBoking.getText(), Valid.SetTgl(tglPeriksa.getSelectedItem() + ""), Sequel.cariIsi("SELECT TIME(NOW())"),
                                     KdDokter.getText(), norm.getText(), kdpoli1.getText(), "-", "-", "-", 0 + "", "Belum",
-                                    "Lama", "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"});
+                                    "Lama", "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"});
 
                         Sequel.mengedit("reg_konsul_internal", "waktu_simpan='" + wktsimpan + "'", "no_rawat='" + norwBoking.getText() + "',jalur_registrasi='tpprj'");
                         Sequel.mengedit("booking_registrasi", "kd_booking='" + kdboking.getText() + "'", "status_booking='Terdaftar',no_rawat='" + norwBoking.getText() + "'");
-                        Sequel.menyimpan("history_user", "Now(),'" + norwBoking.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                        Sequel.menyimpan("history_user", "Now(),'" + norwBoking.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                         emptBooking();
                         WindowPasienBooking.dispose();
                         if (TabRawat.getSelectedIndex() == 0) {
@@ -7259,7 +7260,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                 Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                         new String[]{TNoReg.getText(), norwBoking.getText(), Valid.SetTgl(tglPeriksa.getSelectedItem() + ""), Sequel.cariIsi("SELECT TIME(NOW())"),
                             KdDokter.getText(), norm.getText(), kdpoli1.getText(), "-", "-", "-", 0 + "", "Belum",
-                            "Lama", "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"});
+                            "Lama", "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"});
                 
                 if (Tantrian.getText().equals("YA")) {
                     Sequel.menyimpanIgnore("antrian_prioritas", "'" + norwBoking.getText() + "','" + Sequel.cariIsi("select now()") + "'", "Data Antrian Prioritas");
@@ -7267,7 +7268,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
 
                 Sequel.mengedit("reg_konsul_internal", "waktu_simpan='" + wktsimpan + "'", "no_rawat='" + norwBoking.getText() + "',jalur_registrasi='tpprj'");
                 Sequel.mengedit("booking_registrasi", "kd_booking='" + kdboking.getText() + "'", "status_booking='Terdaftar',no_rawat='" + norwBoking.getText() + "'");
-                Sequel.menyimpan("history_user", "Now(),'" + norwBoking.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                Sequel.menyimpan("history_user", "Now(),'" + norwBoking.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                 emptBooking();
                 WindowPasienBooking.dispose();
                 if (TabRawat.getSelectedIndex() == 0) {
@@ -8535,7 +8536,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
             if (Sequel.menyimpantf("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                     new String[]{TNoReg.getText(), norwBARU.getText(), Tanggal.getText(), Sequel.cariIsi("SELECT TIME(NOW())"),
                         kdDokterRujuk.getText(), NoRM.getText(), "TBD", TPngJwb, TAlmt, THbngn, TBiaya, "Belum",
-                        TStatus, "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), "Tidak"}) == true) {
+                        TStatus, "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, "Tidak"}) == true) {
 
                 Sequel.menyimpan("reg_rujukan_intern", "'" + TNoRw.getText() + "','" + norwBARU.getText() + "'", "Reg. Rujukan Internal Poliklinik");
                 Sequel.mengedit("pasien", "no_rkm_medis=?", "umur=CONCAT(CONCAT(CONCAT(TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()), ' Th '),CONCAT(TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) - ((TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) div 12) * 12), ' Bl ')),CONCAT(TIMESTAMPDIFF(DAY, DATE_ADD(DATE_ADD(tgl_lahir,INTERVAL TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) YEAR), INTERVAL TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) - ((TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) div 12) * 12) MONTH), CURDATE()), ' Hr'))", 1, new String[]{NoRM.getText()});

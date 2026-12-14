@@ -138,7 +138,7 @@ public final class DlgReg extends javax.swing.JDialog {
     private Date cal = new Date();
     private String nosisrute = "", URUTNOREG = "", alamatperujuk = "-", URL = "", utc = "", noka = "", wktPanggil = "", wktAmbilNomor = "", panggilanFix = "",
             aktifjadwal = "", IPPRINTERTRACER = "", umur = "0", sttsumur = "Th", cekSEPboking = "", diagnosa_ok = "", noPangAkhir = "", noRwNew = "",
-            tglDaftar = "", tglnoRW = "", sttsumur1 = "", 
+            tglDaftar = "", tglnoRW = "", sttsumur1 = "", nipPetugas = "",
 //            validasiregistrasi = Sequel.cariIsi("select wajib_closing_kasir from set_validasi_registrasi"),
             noakhirbpjs = "", noakhirumum = "", noakhirkhusus = "", noakhirranap = "", cekAntrianKhusus = "", link = "", nik = "", nokartu = "",
             poliIter = "", tglKelamaan = "", kodeITER = "", noSEPITER = "", noKARTUITER = "", noRMITER = "", noRAWATITER = "", tglEXPRUJUKANITER = "", 
@@ -660,6 +660,7 @@ public final class DlgReg extends javax.swing.JDialog {
 //            });
 //        }
         
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         try {
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
             aktifjadwal = prop.getProperty("JADWALDOKTERDIREGISTRASI");
@@ -6533,7 +6534,7 @@ public final class DlgReg extends javax.swing.JDialog {
                     }
                 }
             }
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Hapus'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Hapus'");
             tampilAwal();
             emptTeks();
             tampilCekFinger();
@@ -6737,7 +6738,7 @@ public final class DlgReg extends javax.swing.JDialog {
                 }
             }
             
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Ganti'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Ganti'");
             tampilAwal();
             emptTeks();
             tampilCekFinger();
@@ -8591,7 +8592,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             param.put("emailrs", akses.getemailrs());
             param.put("perujuk", Sequel.cariIsi("select perujuk from rujuk_masuk where no_rawat=?", TNoRw.getText()));
             param.put("no_rawat", TNoRw.getText());
-            param.put("petugas", Sequel.cariIsi("select nama from petugas where nip=?", akses.getkode()));
+            param.put("petugas", Sequel.cariIsi("select nama from petugas where nip=?", nipPetugas));
             param.put("logo", Sequel.cariGambar("select logo from setting"));
             Valid.MyReport("rptJkra.jasper", param, "::[ SURAT JAMINAN KESEHATAN NASIONAL (JKRA) RAWAT JALAN ]::");
             this.setCursor(Cursor.getDefaultCursor());
@@ -13176,7 +13177,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                 new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                     kddokter.getText(), TNoRM.getText(), kdpoli.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
             simpanIKM();
             UpdateUmur();
          
@@ -13191,7 +13192,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             }
 
             Sequel.mengedit("pasien", "no_rkm_medis='" + TNoRM.getText() + "'", "suku_bangsa='" + kdsuku.getText() + "', bahasa_pasien='" + kdbahasa.getText() + "' ");
-            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
             
             if (!AsalRujukan.getText().equals("")) {
                 Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
@@ -13207,7 +13208,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                     new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                         kddokter.getText(), TNoRM.getText(), kdpoli.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                        TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                        TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
                 simpanIKM();
                 UpdateUmur();
 
@@ -13222,7 +13223,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                 }
 
                 Sequel.mengedit("pasien", "no_rkm_medis='" + TNoRM.getText() + "'", "suku_bangsa='" + kdsuku.getText() + "', bahasa_pasien='" + kdbahasa.getText() + "' ");
-                Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                 
                 if (!AsalRujukan.getText().equals("")) {
                     Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
@@ -13238,7 +13239,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                 if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                         new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                             kddokter.getText(), TNoRM.getText(), kdpoli.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                            TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
                     simpanIKM();
                     UpdateUmur();
 
@@ -13253,7 +13254,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     }
 
                     Sequel.mengedit("pasien", "no_rkm_medis='" + TNoRM.getText() + "'", "suku_bangsa='" + kdsuku.getText() + "', bahasa_pasien='" + kdbahasa.getText() + "' ");
-                    Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                    Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                     
                     if (!AsalRujukan.getText().equals("")) {
                         Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
@@ -13269,7 +13270,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     if (Sequel.menyimpantf2("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                             new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                                 kddokter.getText(), TNoRM.getText(), kdpoli.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                                TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                                TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
                         simpanIKM();
                         UpdateUmur();
                         
@@ -13284,7 +13285,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                         }
 
                         Sequel.mengedit("pasien", "no_rkm_medis='" + TNoRM.getText() + "'", "suku_bangsa='" + kdsuku.getText() + "', bahasa_pasien='" + kdbahasa.getText() + "' ");
-                        Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                        Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                         
                         if (!AsalRujukan.getText().equals("")) {
                             Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
@@ -13300,7 +13301,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                         if (Sequel.menyimpantf("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                                 new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                                     kddokter.getText(), TNoRM.getText(), kdpoli.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
                             simpanIKM();
                             UpdateUmur();
                             
@@ -13315,7 +13316,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                             }
                             
                             Sequel.mengedit("pasien", "no_rkm_medis='" + TNoRM.getText() + "'", "suku_bangsa='" + kdsuku.getText() + "', bahasa_pasien='" + kdbahasa.getText() + "' ");
-                            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + akses.getkode() + "','Registrasi Pasien','Simpan'");
+                            Sequel.menyimpan("history_user", "Now(),'" + TNoRw.getText() + "','" + nipPetugas + "','Registrasi Pasien','Simpan'");
                             
                             if (!AsalRujukan.getText().equals("")) {
                                 Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
@@ -13342,7 +13343,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         if (Sequel.menyimpantf("reg_periksa", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 19,
                 new String[]{TNoReg.getText(), TNoRw.getText(), tglDaftar, Sequel.cariIsi("SELECT TIME(NOW()) jam"),
                     kdDokterRujuk.getText(), TNoRM.getText(), kdpoliRujuk.getText(), TPngJwb.getText(), TAlmt.getText(), THbngn.getText(), TBiaya.getText(), "Belum",
-                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, akses.getkode(), cmbKIR.getSelectedItem().toString()}) == true) {
+                    TStatus.getText(), "Ralan", kdpnj.getText(), umur, sttsumur, nipPetugas, cmbKIR.getSelectedItem().toString()}) == true) {
 
             Sequel.menyimpan("reg_rujukan_intern", "'" + norwPerujuk.getText() + "','" + TNoRw.getText() + "'", "Reg. Rujukan Internal Poliklinik");
             UpdateUmur();

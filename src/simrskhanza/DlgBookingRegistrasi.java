@@ -103,7 +103,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private String URUTNOREG = "", status = "", no_rawat = "", umur = "", sttsumur = "", no_peserta = "", user = "", 
             tglkkl = "0000-00-00", URL = "", utc = "", pembi = "", kdpnjg = "", SEPkontrol = "", tglPulangInap = "",
             flag = "", asesmen = "", jkel = "", cekPembi = "", cekFlag = "", cekKDpen = "", cekAses = "", cekRujukan = "",
-            link = "", cekKodePJ = "", nik = "", nokartu = "", noSepTerakhir = "", nmHari = "";
+            link = "", cekKodePJ = "", nik = "", nokartu = "", noSepTerakhir = "", nmHari = "", nipPetugas = "";
     private LocalDate date1, date2;
     private final JProgressBar progressBar = new JProgressBar();
     private frmUtama formUtama;
@@ -758,16 +758,22 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         
         try {
             if (akses.getadmin() == true) {
+                nipPetugas = "Admin Utama";
                 user = "AdminUtama";
             } else {
-                user = Sequel.cariIsi("select nama from pegawai where nik='" + akses.getkode() + "'").replace(" ", "").substring(0, 10);
+                nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+                user = Sequel.cariIsi("select pg.nama from pegawai pg inner join petugas pt on pt.nip=pg.nik where "
+                        + "pt.user_id='" + akses.getkode() + "'").replace(" ", "").substring(0, 10);
 //                user = akses.getnamauser().replace(" ", "").substring(0, 10);
             }
         } catch (Exception e) {
             if (akses.getadmin() == true) {
+                nipPetugas = "Admin Utama";
                 user = "AdminUtama";
             } else {
-                user = Sequel.cariIsi("select nama from pegawai where nik='" + akses.getkode() + "'");
+                nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+                user = Sequel.cariIsi("select pg.nama from pegawai pg inner join petugas pt on pt.nip=pg.nik where "
+                        + "pt.user_id='" + akses.getkode() + "'").replace(" ", "").substring(0, 10);
 //                user = akses.getnamauser();
             }
         }
@@ -5605,7 +5611,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             if (Sequel.menyimpantf("booking_registrasi", "?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No. Rawat", 14, new String[]{
                 Sequel.cariIsi("select now()"), TNoRM.getText(), Valid.SetTgl(TanggalPeriksa.getSelectedItem() + ""), KdDokter.getText(),
                 KdPoli.getText(), NoReg.getText(), kdboking.getText(), "Menunggu", kdpnj.getText(), verif_data.getSelectedItem().toString(),
-                no_telp.getText(), "-", cmbAntrianKhusus.getSelectedItem().toString(), akses.getkode()
+                no_telp.getText(), "-", cmbAntrianKhusus.getSelectedItem().toString(), nipPetugas
             }) == true) {                
                 if (kdpnj.getText().equals("B01") || kdpnj.getText().equals("A03")) {
                     simpanKelengkapanSEP();

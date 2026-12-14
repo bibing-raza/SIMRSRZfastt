@@ -52,7 +52,8 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
             usernya = "", nmpasienSEP = "", TglLahir = "", JenisPeserta = "", JK = "", NoKartu = "", NoTelp = "", tglkll = "", Ket = "",
             NoSEPSuplesi = "", KdProv = "", NmProv = "", KdKab = "", NmKab = "", KdKec = "", NmKec = "", noSurat = "", Kddpjp = "",
             NmDPJP = "", nmrujukan = "", kode_rujukanya = "", kdppkrujukSEP = "", URUTNOREGbpjs = "", kdPengajuan = "", kdAproval = "",
-            utc = "", URL = "", requestJson, respons = "", LokasiLaka = "", cekSipo = "", norawat = "", statusSEP = "", wktSimpan = "";
+            utc = "", URL = "", requestJson, respons = "", LokasiLaka = "", cekSipo = "", norawat = "", statusSEP = "", wktSimpan = "",
+            nmUser = "";
 
     /**
      * Creates new form DlgSpesialis
@@ -590,6 +591,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
         pJawab = "";
         klsHAK = "";
         tujuanKunKirim = "";
+        nmUser = "";
 
         try {
             psCek = koneksi.prepareStatement("select tglrujukan,no_rujukan,kdppkrujukan,nmppkrujukan,kdppkpelayanan,"
@@ -616,7 +618,8 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                 nmpoliSEP = rsCek.getString("nmpolitujuan");
                 Kelas.setSelectedItem(rsCek.getString("kls_rwt"));
                 LakaLantas.setSelectedItem(rsCek.getString("kasus_laka"));
-                usernya = rsCek.getString("user");
+                usernya = Sequel.cariIsi("select nip_petugas from booking_registrasi where kd_booking='" + kdbokingbpjs.getText() + "'");
+                nmUser = Sequel.cariIsi("select nama from petugas where nip='" + usernya + "'").replace(" ", "").substring(0, 10);
                 nmpasienSEP = rsCek.getString("nama_pasien");
                 TglLahir = rsCek.getString("tanggal_lahir");
                 JenisPeserta = rsCek.getString("peserta");
@@ -751,7 +754,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                     + "\"jnsPelayanan\": \"" + jenpel + "\","
                     + "\"jnsPengajuan\": \"2\","
                     + "\"keterangan\": \"Pengajuan finger print dari anjungan pasien elektronik\","
-                    + "\"user\": \"" + usernya + "\""
+                    + "\"user\": \"" + nmUser + "\""
                     + "}"
                     + "}"
                     + "}";
@@ -772,7 +775,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         + Valid.SetTgl(TanggalSEP.getSelectedItem() + "") + "','"
                         + jenpel + "','2','"
                         + "Pengajuan Finger Print','Pengajuan finger print dari anjungan pasien elektronik','"
-                        + usernya + "'", "Pengajuan SEP Finger Print");
+                        + nmUser + "'", "Pengajuan SEP Finger Print");
 
                 System.out.println("Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP (Pengajuan Finger Print)..!!");
             } else {
@@ -808,7 +811,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                     + "\"jnsPelayanan\": \"" + jenpel + "\","
                     + "\"jnsPengajuan\": \"2\","
                     + "\"keterangan\": \"Aproval finger print dari anjungan pasien elektronik\","
-                    + "\"user\": \"" + usernya + "\""
+                    + "\"user\": \"" + nmUser + "\""
                     + "}"
                     + "}"
                     + "}";
@@ -829,7 +832,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         + NoKartu + "','"
                         + Valid.SetTgl(TanggalSEP.getSelectedItem() + "") + "','"
                         + jenpel + "','Aproval finger print dari anjungan pasien elektronik','"
-                        + usernya + "','2'", "Aproval Pengajuan SEP Finger Print");
+                        + nmUser + "','2'", "Aproval Pengajuan SEP Finger Print");
 
                 System.out.println("Proses aproval finger print selesai, data nomor rawat berhasil dikirim ke SEP..!!");
             } else {
@@ -920,7 +923,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                     + "\"dpjpLayan\": \"" + kddpjpLayan + "\","
                     //sampai sini -------------
                     + "\"noTelp\": \"" + NoTelp + "\","
-                    + "\"user\":\"" + usernya + "\""
+                    + "\"user\":\"" + nmUser + "\""
                     + "}"
                     + "}"
                     + "}";
@@ -952,7 +955,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         response.asText(), norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                         NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                         nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                         normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                         "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                         COB.getSelectedItem().toString(), "", NoTelp, KasusKatarak.getSelectedItem().toString(), tglkll, Ket,
@@ -970,7 +973,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                         NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                         nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                         normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                         "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                         COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -983,7 +986,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                             "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                             NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                             nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                             normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                             "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                             COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -1001,7 +1004,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         response.asText(), norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                         NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                         nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                         normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                         "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                         COB.getSelectedItem().toString(), "", NoTelp, KasusKatarak.getSelectedItem().toString(),
@@ -1019,7 +1022,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                         NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                         nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                         normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                         "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                         COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -1032,7 +1035,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                             "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                             NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                             nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                             normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                             "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                             COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -1051,7 +1054,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                     "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                     NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                     nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                    LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                    LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                     normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                     "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                     COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -1063,7 +1066,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                         "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                         NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                         nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                        LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                         normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                         "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                         COB.getSelectedItem().toString(), "", NoTelp, nameNode.path("code").asText(), nameNode.path("message").asText(),
@@ -1092,7 +1095,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
             "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
             NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
             nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+            LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
             normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
             "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
             COB.getSelectedItem().toString(), "", NoTelp, "XXX", "Anjungan Pasien Elektronik Mengirim",
@@ -1104,7 +1107,7 @@ public class DlgVerifikasiKodeBoking extends javax.swing.JDialog {
                 "-", norwBokingBPJS.getText(), Valid.SetTgl(TanggalSEP.getSelectedItem() + ""), Valid.SetTgl(tglrujukanbpjs.getSelectedItem() + ""),
                 NoRujukan, kdppkrujuk, nmppkrujukan, kdppk, nmppk, jenpel, Catatan, KdPenyakit,
                 nmdiagnosa, kdpoliSEP, nmpoliSEP, Kelas.getSelectedItem().toString().substring(0, 1),
-                LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, usernya,
+                LakaLantas.getSelectedItem().toString().substring(0, 1), LokasiLaka, nmUser,
                 normbpjs, nmpasienSEP, TglLahir, JenisPeserta, JK, NoKartu,
                 "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(),
                 COB.getSelectedItem().toString(), "", NoTelp, "XXX", "Anjungan Pasien Elektronik Mengirim",
