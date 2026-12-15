@@ -660,7 +660,6 @@ public final class DlgReg extends javax.swing.JDialog {
 //            });
 //        }
         
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         try {
             prop.loadFromXML(new FileInputStream("setting/database.xml"));
             aktifjadwal = prop.getProperty("JADWALDOKTERDIREGISTRASI");
@@ -7618,6 +7617,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
 //        tampilAwal();
 //        infoSEP();
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         akses.tRefreshAntri.start();
 //        tampilCekFinger();
     }//GEN-LAST:event_formWindowOpened
@@ -14841,6 +14841,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }
     
     public void awalData() {
+        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
         akses.tRefreshAntri.start();
     }
 }
