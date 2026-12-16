@@ -1673,7 +1673,12 @@ public class DlgPasienMati extends javax.swing.JDialog {
 }//GEN-LAST:event_tbMatiKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
+
         tampil();
     }//GEN-LAST:event_formWindowOpened
 

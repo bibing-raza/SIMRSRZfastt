@@ -56,6 +56,9 @@
 	<field name="no_kirim" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
+	<field name="tgl_pemeriksaan" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
 	<title>
 		<band height="55" splitType="Stretch">
 			<textField isBlankWhenNull="true">
@@ -329,7 +332,7 @@
 				<text><![CDATA[No.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="25" y="113" width="467" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="c2a79fcd-399c-4f71-a6c9-3910b5cad44d"/>
+				<reportElement mode="Transparent" x="25" y="113" width="370" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="c2a79fcd-399c-4f71-a6c9-3910b5cad44d"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font fontName="Tahoma" size="9" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -366,12 +369,26 @@
 					<pen lineWidth="0.75"/>
 				</graphicElement>
 			</line>
+			<staticText>
+				<reportElement mode="Transparent" x="398" y="113" width="94" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="775e8d1a-50a8-4b27-b155-390db06411e2"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Tahoma" size="9" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tgl. Pemeriksaan]]></text>
+			</staticText>
+			<line>
+				<reportElement stretchType="RelativeToTallestObject" x="396" y="112" width="1" height="14" uuid="6915ea16-8317-4060-938b-e9411ff6cad5"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
 		</band>
 	</pageHeader>
 	<detail>
 		<band height="14">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="31" y="0" width="461" height="13" uuid="b974097a-9c30-45ef-ada0-d8c1d7ba9d53"/>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="31" y="0" width="364" height="13" uuid="b974097a-9c30-45ef-ada0-d8c1d7ba9d53"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
@@ -408,6 +425,19 @@
 					<font fontName="Tahoma" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement stretchType="RelativeToTallestObject" x="396" y="0" width="1" height="13" uuid="22e1834a-f473-437c-9ad2-5c9707e3588a"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="398" y="0" width="94" height="13" uuid="212d4f2f-867e-400c-b3b0-c15fbb9778db"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_pemeriksaan}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

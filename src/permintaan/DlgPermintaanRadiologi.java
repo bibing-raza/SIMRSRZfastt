@@ -11,7 +11,6 @@
 
 package permintaan;
 
-import simrskhanza.*;
 import simrskhanza.DlgCariDokter;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
@@ -21,8 +20,6 @@ import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
@@ -30,13 +27,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -64,7 +59,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         
-        Object[] row = {"Kode Periksa", "Nama Pemeriksaan", "Tarif PerBup (Rp.)"};
+        String[] row = {"Kode Periksa", "Nama Pemeriksaan", "Tarif PerBup (Rp.)"};
         tabMode=new DefaultTableModel(null,row){
               @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -89,9 +84,9 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         }
         tbPemeriksaan.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabMode1 = new DefaultTableModel(null, new Object[]{
-            "No.", "Nama Pemeriksaan", "Tgl. Permintaan", "Jam Permintaan", "Status", 
-            "norawat", "kddokter", "No. Permintaan", "No. Kirim"
+        tabMode1 = new DefaultTableModel(null, new String[]{
+            "No.", "Nama Pemeriksaan", "Tgl. Permintaan", "Jam Permintaan", "Status",
+            "norawat", "kddokter", "No. Permintaan", "No. Kirim", "Tgl. Pemeriksaan", "tgl_pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -102,7 +97,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         tbPermintaan.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbPermintaan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 11; i++) {
             TableColumn column = tbPermintaan.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(35);
@@ -124,13 +119,18 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
                 column.setPreferredWidth(115);
             } else if (i == 8) {
                 column.setPreferredWidth(100);
+            } else if (i == 9) {
+                column.setPreferredWidth(100);
+            } else if (i == 10) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }
         }
         tbPermintaan.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabMode2 = new DefaultTableModel(null, new Object[]{
+        tabMode2 = new DefaultTableModel(null, new String[]{
             "No.", "No. Kirim", "Tgl. Permintaan", "Jam Permintaan", "'tgl_permintaan",
-            "jam_permintaan", "status", "Status Kirim"
+            "jam_permintaan", "status", "Status Kirim", "Tgl. Pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -141,7 +141,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         tbNomor.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbNomor.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 9; i++) {
             TableColumn column = tbNomor.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(35);
@@ -162,6 +162,8 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
                 column.setMaxWidth(0);
             } else if (i == 7) {
                 column.setPreferredWidth(80);
+            } else if (i == 8) {
+                column.setPreferredWidth(100);
             } 
         }
         tbNomor.setDefaultRenderer(Object.class, new WarnaTable());
@@ -241,6 +243,8 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         TnmUnit = new widget.TextBox();
         jLabel6 = new widget.Label();
         TnmPemeriksaan = new widget.TextBox();
+        jLabel8 = new widget.Label();
+        TtglPeriksa = new widget.Tanggal();
         jPanel1 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -262,11 +266,9 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         btnCariPeriksa = new widget.Button();
 
         TNoPermintaan.setEditable(false);
-        TNoPermintaan.setForeground(new java.awt.Color(0, 0, 0));
         TNoPermintaan.setName("TNoPermintaan"); // NOI18N
 
         TNoKirim.setEditable(false);
-        TNoKirim.setForeground(new java.awt.Color(0, 0, 0));
         TNoKirim.setName("TNoKirim"); // NOI18N
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -312,7 +314,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(55, 55));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
@@ -331,7 +332,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnSimpan);
 
-        BtnBatal.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
@@ -350,7 +350,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnBatal);
 
-        BtnGanti.setForeground(new java.awt.Color(0, 0, 0));
         BtnGanti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnGanti.setMnemonic('G');
         BtnGanti.setText("Ganti");
@@ -369,7 +368,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnGanti);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
@@ -383,7 +381,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -402,7 +399,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnKeluar);
 
-        BtnKirim.setForeground(new java.awt.Color(0, 0, 0));
         BtnKirim.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/34.png"))); // NOI18N
         BtnKirim.setMnemonic('T');
         BtnKirim.setText("Kirim Permintaan");
@@ -423,7 +419,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         FormInput.setPreferredSize(new java.awt.Dimension(560, 160));
         FormInput.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkInput.setForeground(new java.awt.Color(0, 0, 0));
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
         ChkInput.setMnemonic('I');
         ChkInput.setSelected(true);
@@ -457,19 +452,16 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         jLabel3.setBounds(0, 12, 127, 23);
 
         TNoRw.setEditable(false);
-        TNoRw.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw.setName("TNoRw"); // NOI18N
         PanelInput.add(TNoRw);
         TNoRw.setBounds(130, 12, 128, 23);
 
         TNoRM.setEditable(false);
-        TNoRM.setForeground(new java.awt.Color(0, 0, 0));
         TNoRM.setName("TNoRM"); // NOI18N
         PanelInput.add(TNoRM);
         TNoRM.setBounds(260, 12, 105, 23);
 
         TPasien.setEditable(false);
-        TPasien.setForeground(new java.awt.Color(0, 0, 0));
         TPasien.setName("TPasien"); // NOI18N
         PanelInput.add(TPasien);
         TPasien.setBounds(367, 12, 300, 23);
@@ -481,18 +473,15 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         jLabel9.setBounds(0, 42, 127, 23);
 
         kdDokter.setEditable(false);
-        kdDokter.setForeground(new java.awt.Color(0, 0, 0));
         kdDokter.setName("kdDokter"); // NOI18N
         PanelInput.add(kdDokter);
         kdDokter.setBounds(130, 42, 128, 23);
 
         nmDokter.setEditable(false);
-        nmDokter.setForeground(new java.awt.Color(0, 0, 0));
         nmDokter.setName("nmDokter"); // NOI18N
         PanelInput.add(nmDokter);
         nmDokter.setBounds(260, 42, 377, 23);
 
-        btnDokter.setForeground(new java.awt.Color(0, 0, 0));
         btnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/download24.png"))); // NOI18N
         btnDokter.setMnemonic('4');
         btnDokter.setToolTipText("ALt+4");
@@ -503,7 +492,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
             }
         });
         PanelInput.add(btnDokter);
-        btnDokter.setBounds(639, 42, 28, 23);
+        btnDokter.setBounds(644, 42, 28, 23);
 
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Poli / IGD / Rg. Rawat : ");
@@ -512,7 +501,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         jLabel4.setBounds(0, 72, 127, 23);
 
         TnmUnit.setEditable(false);
-        TnmUnit.setForeground(new java.awt.Color(0, 0, 0));
         TnmUnit.setName("TnmUnit"); // NOI18N
         PanelInput.add(TnmUnit);
         TnmUnit.setBounds(130, 72, 390, 23);
@@ -523,7 +511,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         PanelInput.add(jLabel6);
         jLabel6.setBounds(0, 102, 127, 23);
 
-        TnmPemeriksaan.setForeground(new java.awt.Color(0, 0, 0));
         TnmPemeriksaan.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         TnmPemeriksaan.setName("TnmPemeriksaan"); // NOI18N
         TnmPemeriksaan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -533,6 +520,19 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         PanelInput.add(TnmPemeriksaan);
         TnmPemeriksaan.setBounds(130, 102, 535, 23);
+
+        jLabel8.setForeground(new java.awt.Color(0, 0, 204));
+        jLabel8.setText("Untuk Pemeriksaan Tgl. :");
+        jLabel8.setName("jLabel8"); // NOI18N
+        PanelInput.add(jLabel8);
+        jLabel8.setBounds(665, 102, 140, 23);
+
+        TtglPeriksa.setEditable(false);
+        TtglPeriksa.setDisplayFormat("dd-MM-yyyy");
+        TtglPeriksa.setName("TtglPeriksa"); // NOI18N
+        TtglPeriksa.setPreferredSize(new java.awt.Dimension(90, 23));
+        PanelInput.add(TtglPeriksa);
+        TtglPeriksa.setBounds(810, 102, 90, 23);
 
         FormInput.add(PanelInput, java.awt.BorderLayout.CENTER);
 
@@ -612,13 +612,11 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         jLabel7.setPreferredSize(new java.awt.Dimension(110, 23));
         panelisi6.add(jLabel7);
 
-        cmbStatus.setForeground(new java.awt.Color(0, 0, 0));
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Belum", "Diterima", "Semua" }));
         cmbStatus.setName("cmbStatus"); // NOI18N
         cmbStatus.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi6.add(cmbStatus);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('5');
         BtnCari.setText("Tampilkan Data");
@@ -677,7 +675,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         label10.setPreferredSize(new java.awt.Dimension(130, 23));
         panelisi5.add(label10);
 
-        TCariPeriksa.setForeground(new java.awt.Color(0, 0, 0));
         TCariPeriksa.setToolTipText("Alt+C");
         TCariPeriksa.setName("TCariPeriksa"); // NOI18N
         TCariPeriksa.setPreferredSize(new java.awt.Dimension(190, 23));
@@ -688,7 +685,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelisi5.add(TCariPeriksa);
 
-        btnCariPeriksa.setForeground(new java.awt.Color(0, 0, 0));
         btnCariPeriksa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         btnCariPeriksa.setMnemonic('C');
         btnCariPeriksa.setText("Cek");
@@ -789,9 +785,10 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
             Valid.textKosong(TnmPemeriksaan, "nama pemeriksaan radiologi");
         } else {
             AutoNomerMinta();
-            if (Sequel.menyimpantf("permintaan_radiologi", "?,?,?,?,?,?,?,?,?,?", "No.Permintaan", 10, new String[]{
+            if (Sequel.menyimpantf("permintaan_radiologi", "?,?,?,?,?,?,?,?,?,?,?", "No.Permintaan", 11, new String[]{
                 TNoPermintaan.getText(), TNoRw.getText(), Sequel.cariIsi("select date(now())"),
-                Sequel.cariIsi("select time(now())"), kdDokter.getText(), "Belum", TnmUnit.getText(), TnmPemeriksaan.getText(), "-", "Menunggu"
+                Sequel.cariIsi("select time(now())"), kdDokter.getText(), "Belum", TnmUnit.getText(), TnmPemeriksaan.getText(),
+                "-", "Menunggu", Valid.SetTgl(TtglPeriksa.getSelectedItem() + "")
             }) == true) {
 
                 tampilNomor();
@@ -851,7 +848,8 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
             tbPermintaan.requestFocus();
         } else {
             Sequel.mengedit("permintaan_radiologi", "noorder='" + cekNOMINTA + "'",
-                    "dokter_perujuk='" + kdDokter.getText() + "',nm_pemeriksaan='" + TnmPemeriksaan.getText() + "'");
+                    "dokter_perujuk='" + kdDokter.getText() + "',nm_pemeriksaan='" + TnmPemeriksaan.getText() + "',"
+                    + "tgl_pemeriksaan='" + Valid.SetTgl(TtglPeriksa.getSelectedItem() + "") + "'");
 
             tampilNomor();
             tampilPermintaan(nokirim);
@@ -893,7 +891,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
 
     private void TnmPemeriksaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TnmPemeriksaanKeyPressed
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            BtnSimpanActionPerformed(null);
+            TtglPeriksa.requestFocus();
         }
     }//GEN-LAST:event_TnmPemeriksaanKeyPressed
 
@@ -931,6 +929,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         tampilNomor();
+        tampilPermintaan("Menunggu");
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -1103,6 +1102,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
     private widget.TextBox TPasien;
     private widget.TextBox TnmPemeriksaan;
     private widget.TextBox TnmUnit;
+    private widget.Tanggal TtglPeriksa;
     private widget.Button btnCariPeriksa;
     private widget.Button btnDokter;
     private widget.ComboBox cmbStatus;
@@ -1111,6 +1111,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
     private widget.Label jLabel4;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
+    private widget.Label jLabel8;
     private widget.Label jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
@@ -1166,6 +1167,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         TnmPemeriksaan.setText("");
         cekNOMINTA = "";
         cmbStatus.setSelectedIndex(0);
+        TtglPeriksa.setDate(new Date());
         Valid.tabelKosong(tabMode1);
         tampilNomor();
     }
@@ -1237,12 +1239,14 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         try {
             if (cmbStatus.getSelectedIndex() == 2) {
                 ps1 = koneksi.prepareStatement("SELECT pr.nm_pemeriksaan, DATE_FORMAT(pr.tgl_permintaan,'%d-%m-%Y') tglminta, "
-                        + "pr.jam_permintaan jam, pr.status, pr.no_rawat, d.nm_dokter, pr.noorder, pr.no_kirim "
+                        + "pr.jam_permintaan jam, pr.status, pr.no_rawat, d.nm_dokter, pr.noorder, pr.no_kirim, "
+                        + "date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan, pr.tgl_pemeriksaan "
                         + "from permintaan_radiologi pr inner join dokter d on d.kd_dokter=pr.dokter_perujuk where "
                         + "pr.no_rawat='" + TNoRw.getText() + "' and pr.no_kirim like '%" + nomor + "%' order by pr.status, pr.tgl_permintaan desc, pr.jam_permintaan desc");
             } else {
                 ps1 = koneksi.prepareStatement("SELECT pr.nm_pemeriksaan, DATE_FORMAT(pr.tgl_permintaan,'%d-%m-%Y') tglminta, "
-                        + "pr.jam_permintaan jam, pr.status, pr.no_rawat, d.nm_dokter, pr.noorder, pr.no_kirim "
+                        + "pr.jam_permintaan jam, pr.status, pr.no_rawat, d.nm_dokter, pr.noorder, pr.no_kirim, "
+                        + "date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan, pr.tgl_pemeriksaan "
                         + "from permintaan_radiologi pr inner join dokter d on d.kd_dokter=pr.dokter_perujuk where "
                         + "pr.no_rawat='" + TNoRw.getText() + "' and pr.no_kirim like '%" + nomor + "%' and pr.status='" + cmbStatus.getSelectedItem() + "' "
                         + "order by pr.status, pr.tgl_permintaan desc, pr.jam_permintaan desc");
@@ -1260,12 +1264,14 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
                         rs1.getString("no_rawat"),
                         rs1.getString("nm_dokter"),
                         rs1.getString("noorder"),
-                        rs1.getString("no_kirim")
+                        rs1.getString("no_kirim"),
+                        rs1.getString("tglPemeriksaan"),
+                        rs1.getString("tgl_pemeriksaan")
                     });
                     x++;
                 }                
             } catch (Exception e) {
-                System.out.println("simrskhanza.DlgPermintaanRadiologi.tampilPermintaan() : " + e);
+                System.out.println("tampilPermintaan() : " + e);
             } finally {
                 if (rs1 != null) {
                     rs1.close();
@@ -1284,6 +1290,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         try {            
             ps2 = koneksi.prepareStatement("SELECT no_kirim, DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') tglminta, "
                     + "time_format(jam_permintaan,'%H:%i') jam, tgl_permintaan, jam_permintaan, status, "
+                    + "date_format(tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan, "
                     + "if(no_kirim='Menunggu','Masih Proses','Terkirim') stts_kirim from permintaan_radiologi where "
                     + "no_rawat='" + TNoRw.getText() + "' group by no_kirim "
                     + "order by tgl_permintaan desc, jam_permintaan desc");
@@ -1299,12 +1306,13 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
                         rs2.getString("tgl_permintaan"),
                         rs2.getString("jam_permintaan"),
                         rs2.getString("status"),
-                        rs2.getString("stts_kirim")
+                        rs2.getString("stts_kirim"),
+                        rs2.getString("tglPemeriksaan")
                     });
                     x++;
                 }                
             } catch (Exception e) {
-                System.out.println("simrskhanza.DlgPermintaanRadiologi.tampilNomor() : " + e);
+                System.out.println("tampilNomor() : " + e);
             } finally {
                 if (rs2 != null) {
                     rs2.close();
@@ -1329,6 +1337,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
             cekNORW = tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(), 5).toString();
             cekNOMINTA = tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(), 7).toString();
             TnmPemeriksaan.setText(tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(), 1).toString());
+            Valid.SetTgl(TtglPeriksa, tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(), 10).toString());
             TnmPemeriksaan.requestFocus();
         }
     }

@@ -8,26 +8,19 @@ import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.File;
-import java.io.FileInputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Properties;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -43,7 +36,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private Properties prop = new Properties();
     private PreparedStatement ps, psPasien, psLab, ps1;
     private ResultSet rs, rsPasien, rsLab, rs1;
     private DlgCariDokter dokter = new DlgCariDokter(null, false);
@@ -60,7 +52,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
 
         tabMode = new DefaultTableModel(null, new Object[]{
             "No.", "Nama Pemeriksaan Lab.", "Tgl. Permintaan", "Jam Permintaan", "Status",
-            "norawat", "kddokter", "No. Permintaan", "CITO", "No. Kirim"
+            "norawat", "kddokter", "No. Permintaan", "CITO", "No. Kirim", "Tgl. Pemeriksaan", "tgl_pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -72,7 +64,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         tbMintaPeriksa.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbMintaPeriksa.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < 12; i++) {
             TableColumn column = tbMintaPeriksa.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(35);
@@ -85,11 +77,9 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
             } else if (i == 4) {
                 column.setPreferredWidth(65);
             } else if (i == 5) {
-//                column.setPreferredWidth(70);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 6) {
-//                column.setPreferredWidth(70);
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             } else if (i == 7) {
@@ -98,6 +88,11 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                 column.setPreferredWidth(50);
             } else if (i == 9) {
                 column.setPreferredWidth(100);
+            } else if (i == 10) {
+                column.setPreferredWidth(100);
+            } else if (i == 11) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }
         }
         tbMintaPeriksa.setDefaultRenderer(Object.class, new WarnaTable());
@@ -135,9 +130,9 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         }
         tbMasterItem.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabMode2 = new DefaultTableModel(null, new Object[]{
+        tabMode2 = new DefaultTableModel(null, new String[]{
             "No.", "No. Kirim", "Tgl. Permintaan", "Jam Permintaan", "'tgl_permintaan",
-            "jam_permintaan", "status", "Status Kirim", "Pada Saat"
+            "jam_permintaan", "status", "Status Kirim", "Pada Saat", "Tgl. Pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -148,7 +143,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         tbNomor.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbNomor.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 10; i++) {
             TableColumn column = tbNomor.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(35);
@@ -171,6 +166,8 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
             } else if (i == 8) {
                 column.setPreferredWidth(70);
+            } else if (i == 9) {
+                column.setPreferredWidth(100);
             } 
         }
         tbNomor.setDefaultRenderer(Object.class, new WarnaTable());
@@ -272,6 +269,8 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         diagnos = new widget.TextArea();
         chkCito = new widget.CekBox();
         btnDokter = new widget.Button();
+        jLabel10 = new widget.Label();
+        TtglPeriksa = new widget.Tanggal();
         jPanel1 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         Scroll4 = new widget.ScrollPane();
@@ -291,11 +290,9 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         tbMasterItem = new widget.Table();
 
         TNoKirim.setEditable(false);
-        TNoKirim.setForeground(new java.awt.Color(0, 0, 0));
         TNoKirim.setName("TNoKirim"); // NOI18N
 
         noMinta.setEditable(false);
-        noMinta.setForeground(new java.awt.Color(0, 0, 0));
         noMinta.setName("noMinta"); // NOI18N
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -358,7 +355,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(55, 55));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
@@ -377,7 +373,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnSimpan);
 
-        BtnBaru.setForeground(new java.awt.Color(0, 0, 0));
         BtnBaru.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBaru.setMnemonic('B');
         BtnBaru.setText("Baru");
@@ -391,7 +386,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnBaru);
 
-        BtnGanti.setForeground(new java.awt.Color(0, 0, 0));
         BtnGanti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnGanti.setMnemonic('G');
         BtnGanti.setText("Ganti");
@@ -410,7 +404,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnGanti);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
@@ -424,7 +417,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -443,7 +435,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnKeluar);
 
-        BtnKirim.setForeground(new java.awt.Color(0, 0, 0));
         BtnKirim.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/34.png"))); // NOI18N
         BtnKirim.setMnemonic('T');
         BtnKirim.setText("Kirim Permintaan");
@@ -463,7 +454,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(28, 232));
+        PanelInput.setPreferredSize(new java.awt.Dimension(28, 260));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         FormInput.setName("FormInput"); // NOI18N
@@ -476,7 +467,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 198, 130, 23);
 
-        nmPemeriksaan.setForeground(new java.awt.Color(0, 0, 0));
         nmPemeriksaan.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         nmPemeriksaan.setHighlighter(null);
         nmPemeriksaan.setName("nmPemeriksaan"); // NOI18N
@@ -495,19 +485,16 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         jLabel5.setBounds(0, 10, 130, 23);
 
         noRW.setEditable(false);
-        noRW.setForeground(new java.awt.Color(0, 0, 0));
         noRW.setName("noRW"); // NOI18N
         FormInput.add(noRW);
         noRW.setBounds(130, 10, 130, 23);
 
         noRM.setEditable(false);
-        noRM.setForeground(new java.awt.Color(0, 0, 0));
         noRM.setName("noRM"); // NOI18N
         FormInput.add(noRM);
         noRM.setBounds(263, 10, 70, 23);
 
         nmPasien.setEditable(false);
-        nmPasien.setForeground(new java.awt.Color(0, 0, 0));
         nmPasien.setName("nmPasien"); // NOI18N
         FormInput.add(nmPasien);
         nmPasien.setBounds(337, 10, 420, 23);
@@ -519,7 +506,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         jLabel6.setBounds(0, 38, 130, 23);
 
         jk.setEditable(false);
-        jk.setForeground(new java.awt.Color(0, 0, 0));
         jk.setName("jk"); // NOI18N
         FormInput.add(jk);
         jk.setBounds(130, 38, 100, 23);
@@ -528,13 +514,12 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         jLabel7.setText("Umur : ");
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
-        jLabel7.setBounds(230, 38, 40, 23);
+        jLabel7.setBounds(230, 38, 55, 23);
 
         umur.setEditable(false);
-        umur.setForeground(new java.awt.Color(0, 0, 0));
         umur.setName("umur"); // NOI18N
         FormInput.add(umur);
-        umur.setBounds(272, 38, 60, 23);
+        umur.setBounds(287, 38, 60, 23);
 
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Diagnosa : ");
@@ -552,13 +537,12 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         unit.setText("unit");
         unit.setName("unit"); // NOI18N
         FormInput.add(unit);
-        unit.setBounds(330, 38, 130, 23);
+        unit.setBounds(350, 38, 140, 23);
 
         nmUnit.setEditable(false);
-        nmUnit.setForeground(new java.awt.Color(0, 0, 0));
         nmUnit.setName("nmUnit"); // NOI18N
         FormInput.add(nmUnit);
-        nmUnit.setBounds(467, 38, 290, 23);
+        nmUnit.setBounds(497, 38, 260, 23);
 
         jLabel13.setForeground(new java.awt.Color(0, 0, 0));
         jLabel13.setText("Nama Dokter Perujuk : ");
@@ -567,13 +551,11 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         jLabel13.setBounds(0, 170, 130, 23);
 
         drPerujuk.setEditable(false);
-        drPerujuk.setForeground(new java.awt.Color(0, 0, 0));
         drPerujuk.setName("drPerujuk"); // NOI18N
         FormInput.add(drPerujuk);
         drPerujuk.setBounds(130, 170, 630, 23);
 
         TAlamat.setEditable(false);
-        TAlamat.setForeground(new java.awt.Color(0, 0, 0));
         TAlamat.setName("TAlamat"); // NOI18N
         FormInput.add(TAlamat);
         TAlamat.setBounds(130, 66, 630, 23);
@@ -595,7 +577,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
 
         chkCito.setBackground(new java.awt.Color(242, 242, 242));
         chkCito.setBorder(null);
-        chkCito.setForeground(new java.awt.Color(0, 0, 0));
         chkCito.setText("CITO");
         chkCito.setBorderPainted(true);
         chkCito.setBorderPaintedFlat(true);
@@ -607,7 +588,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         FormInput.add(chkCito);
         chkCito.setBounds(767, 198, 60, 23);
 
-        btnDokter.setForeground(new java.awt.Color(0, 0, 0));
         btnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDokter.setMnemonic('2');
         btnDokter.setToolTipText("Alt+2");
@@ -619,6 +599,20 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         });
         FormInput.add(btnDokter);
         btnDokter.setBounds(762, 170, 28, 23);
+
+        jLabel10.setForeground(new java.awt.Color(0, 0, 204));
+        jLabel10.setText("Untuk Pemeriksaan Tgl. : ");
+        jLabel10.setName("jLabel10"); // NOI18N
+        FormInput.add(jLabel10);
+        jLabel10.setBounds(0, 226, 145, 23);
+
+        TtglPeriksa.setEditable(false);
+        TtglPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16-12-2026" }));
+        TtglPeriksa.setDisplayFormat("dd-MM-yyyy");
+        TtglPeriksa.setName("TtglPeriksa"); // NOI18N
+        TtglPeriksa.setPreferredSize(new java.awt.Dimension(95, 23));
+        FormInput.add(TtglPeriksa);
+        TtglPeriksa.setBounds(150, 226, 90, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -688,13 +682,11 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         jLabel9.setPreferredSize(new java.awt.Dimension(110, 23));
         panelisi6.add(jLabel9);
 
-        cmbStatus.setForeground(new java.awt.Color(0, 0, 0));
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "BELUM", "Diterima", "Semua" }));
         cmbStatus.setName("cmbStatus"); // NOI18N
         cmbStatus.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi6.add(cmbStatus);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari1.setMnemonic('5');
         BtnCari1.setText("Tampilkan Data");
@@ -735,7 +727,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         panelisi4.add(jLabel64);
         jLabel64.setBounds(5, 8, 150, 23);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(345, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -746,7 +737,6 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         panelisi4.add(TCari);
         TCari.setBounds(159, 8, 230, 23);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnCari.setMnemonic('C');
         BtnCari.setText("Cek");
@@ -811,9 +801,10 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                 cito = "tidak";
             }
             
-            if (Sequel.menyimpantf("permintaan_lab_raza", "?,?,?,?,?,?,?,?,?,?,?,?", "Permintaan Lab.", 12, new String[]{
+            if (Sequel.menyimpantf("permintaan_lab_raza", "?,?,?,?,?,?,?,?,?,?,?,?,?", "Permintaan Lab.", 13, new String[]{
                 noRW.getText(), Sequel.cariIsi("select date(now())"), Sequel.cariIsi("select time(now())"), kddokterFIX,
-                nmPemeriksaan.getText(), sttsRawat, noMinta.getText(), "BELUM", cito, nmUnit.getText(), "-", "Menunggu"
+                nmPemeriksaan.getText(), sttsRawat, noMinta.getText(), "BELUM", cito, nmUnit.getText(), "-", "Menunggu",
+                Valid.SetTgl(TtglPeriksa.getSelectedItem() + "")
             }) == true) {
                 
                 tampilNomor();
@@ -855,7 +846,9 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
             Sequel.mengedit("permintaan_lab_raza", "no_rawat='" + cekNORW + "' and no_minta='" + cekNOMINTA + "'",
                     "dokter_perujuk='" + kddokterFIX + "',"
                     + "nm_pemeriksaan='" + nmPemeriksaan.getText() + "',"
-                    + "status_rawat='" + sttsRawat + "',cito='" + cito + "'");
+                    + "status_rawat='" + sttsRawat + "',"
+                    + "cito='" + cito + "',"
+                    + "tgl_pemeriksaan='" + Valid.SetTgl(TtglPeriksa.getSelectedItem() + "") + "'");
 
             tampilNomor();
             tampil(nokirim);
@@ -973,6 +966,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         TCari.setText("");
         chkCito.setSelected(false);
         cmbStatus.setSelectedIndex(0);
+        TtglPeriksa.setDate(new Date());
         Valid.tabelKosong(tabMode);
         tampilNomor();
     }//GEN-LAST:event_BtnBaruActionPerformed
@@ -1008,6 +1002,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
         tampilNomor();
+        tampil("Menunggu");
     }//GEN-LAST:event_BtnCari1ActionPerformed
 
     private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari1KeyPressed
@@ -1157,12 +1152,14 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
     private widget.TextBox TAlamat;
     private widget.TextBox TCari;
     private widget.TextBox TNoKirim;
+    private widget.Tanggal TtglPeriksa;
     private widget.Button btnDokter;
     public widget.CekBox chkCito;
     private widget.ComboBox cmbStatus;
     private widget.TextArea diagnos;
     private widget.TextBox drPerujuk;
     private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel10;
     private widget.Label jLabel12;
     private widget.Label jLabel13;
     private widget.Label jLabel4;
@@ -1199,13 +1196,15 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         try {
             if (cmbStatus.getSelectedIndex() == 2) {
                 ps = koneksi.prepareStatement("SELECT p.nm_pemeriksaan, date_format(p.tgl_permintaan,'%d-%m-%Y') tglminta, p.jam_permintaan, "
-                        + "p.status_periksa, p.no_rawat, p.dokter_perujuk, d.nm_dokter, p.no_minta, p.cito, p.no_kirim FROM permintaan_lab_raza p "
+                        + "p.status_periksa, p.no_rawat, p.dokter_perujuk, d.nm_dokter, p.no_minta, p.cito, p.no_kirim, "
+                        + "date_format(p.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan, p.tgl_pemeriksaan FROM permintaan_lab_raza p "
                         + "inner join dokter d on d.kd_dokter=p.dokter_perujuk where "
                         + "p.no_rawat='" + noRW.getText() + "' and p.no_kirim like '%" + nomorKrm + "%' "
                         + "order by p.status_periksa, p.tgl_permintaan desc, p.jam_permintaan desc");
             } else {
                 ps = koneksi.prepareStatement("SELECT p.nm_pemeriksaan, date_format(p.tgl_permintaan,'%d-%m-%Y') tglminta, p.jam_permintaan, "
-                        + "p.status_periksa, p.no_rawat, p.dokter_perujuk, d.nm_dokter, p.no_minta, p.cito, p.no_kirim FROM permintaan_lab_raza p "
+                        + "p.status_periksa, p.no_rawat, p.dokter_perujuk, d.nm_dokter, p.no_minta, p.cito, p.no_kirim, "
+                        + "date_format(p.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan, p.tgl_pemeriksaan FROM permintaan_lab_raza p "
                         + "inner join dokter d on d.kd_dokter=p.dokter_perujuk where "
                         + "p.no_rawat='" + noRW.getText() + "' and p.no_kirim like '%" + nomorKrm + "%' and p.status_periksa='" + cmbStatus.getSelectedItem() + "' "
                         + "order by p.status_periksa, p.tgl_permintaan desc, p.jam_permintaan desc");
@@ -1224,13 +1223,14 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                         rs.getString("dokter_perujuk"),
                         rs.getString("no_minta"),
                         rs.getString("cito"),
-                        rs.getString("no_kirim")
+                        rs.getString("no_kirim"),
+                        rs.getString("tglPemeriksaan"),
+                        rs.getString("tgl_pemeriksaan")
                     });
                     x++;
                 }
-                this.setCursor(Cursor.getDefaultCursor());
             } catch (Exception e) {
-                System.out.println("simrskhanza.DlgPermintaanLabRAZA.tampil() : " + e);
+                System.out.println("tampil() : " + e);
             } finally {
                 if (rs != null) {
                     rs.close();
@@ -1308,6 +1308,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
             cito = tbMintaPeriksa.getValueAt(tbMintaPeriksa.getSelectedRow(), 8).toString();
             isPasien(noRW.getText());
             nmPemeriksaan.setText(tbMintaPeriksa.getValueAt(tbMintaPeriksa.getSelectedRow(), 1).toString());
+            Valid.SetTgl(TtglPeriksa, tbMintaPeriksa.getValueAt(tbMintaPeriksa.getSelectedRow(), 11).toString());
             nmPemeriksaan.requestFocus();
             
             if (cito.equals("ya")) {
@@ -1414,14 +1415,15 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
         try {            
             ps1 = koneksi.prepareStatement("SELECT no_kirim, DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') tglminta, "
                     + "time_format(jam_permintaan,'%H:%i') jam, tgl_permintaan, jam_permintaan, status_periksa, "
-                    + "if(no_kirim='Menunggu','Masih Proses','Terkirim') stts_kirim, if(status_rawat='Ralan','R. Jalan','R. Inap') rawat "
+                    + "if(no_kirim='Menunggu','Masih Proses','Terkirim') stts_kirim, if(status_rawat='Ralan','R. Jalan','R. Inap') rawat, "
+                    + "date_format(tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan "
                     + "from permintaan_lab_raza where no_rawat='" + noRW.getText() + "' group by no_kirim "
                     + "order by tgl_permintaan desc, jam_permintaan desc");
             try {
                 rs1 = ps1.executeQuery();
                 x = 1;
                 while (rs1.next()) {
-                    tabMode2.addRow(new Object[]{
+                    tabMode2.addRow(new String[]{
                         x + ".",
                         rs1.getString("no_kirim"),
                         rs1.getString("tglminta"),
@@ -1430,12 +1432,13 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                         rs1.getString("jam_permintaan"),
                         rs1.getString("status_periksa"),
                         rs1.getString("stts_kirim"),
-                        rs1.getString("rawat")
+                        rs1.getString("rawat"),
+                        rs1.getString("tglPemeriksaan")
                     });
                     x++;
                 }                
             } catch (Exception e) {
-                System.out.println("simrskhanza.DlgPermintaanLabRAZA.tampilNomor() : " + e);
+                System.out.println("tampilNomor() : " + e);
             } finally {
                 if (rs1 != null) {
                     rs1.close();
@@ -1499,7 +1502,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                     Valid.MyReport("rptPermintaanLabRZ.jasper", "report", "::[ Lembar Permintaan Pemeriksaan Laboratorium ]::",
                             "SELECT x.no_rawat, concat(p.no_rkm_medis,' (No. Kirim : ',x.no_kirim,')') no_rkm_medis, p.nm_pasien, IF(p.jk='L','Laki-laki','Perempuan') jk, CONCAT(rp.umurdaftar,' ',rp.sttsumur,'.') usia, "
                             + "CONCAT(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,', ',kb.nm_kab) alamat, DATE_FORMAT(x.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                            + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan FROM permintaan_lab_raza x "
+                            + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan, x.tgl_pemeriksaan FROM permintaan_lab_raza x "
                             + "INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis "
                             + "INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec "
                             + "INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE "
@@ -1528,7 +1531,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                         Valid.MyReport("rptPermintaanLabRZQr.jasper", "report", "::[ Lembar Permintaan Pemeriksaan Laboratorium ]::",
                                 "SELECT x.no_rawat, concat(p.no_rkm_medis,' (No. Kirim : ',x.no_kirim,')') no_rkm_medis, p.nm_pasien, IF(p.jk='L','Laki-laki','Perempuan') jk, CONCAT(rp.umurdaftar,' ',rp.sttsumur,'.') usia, "
                                 + "CONCAT(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,', ',kb.nm_kab) alamat, DATE_FORMAT(x.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                                + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan FROM permintaan_lab_raza x "
+                                + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan, x.tgl_pemeriksaan FROM permintaan_lab_raza x "
                                 + "INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis "
                                 + "INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec "
                                 + "INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE "
@@ -1557,7 +1560,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                     Valid.MyReport("rptPermintaanLabRZ.jasper", "report", "::[ Lembar Permintaan Pemeriksaan Laboratorium ]::",
                             "SELECT x.no_rawat, concat(p.no_rkm_medis,' (No. Kirim : ',x.no_kirim,')') no_rkm_medis, p.nm_pasien, IF(p.jk='L','Laki-laki','Perempuan') jk, CONCAT(rp.umurdaftar,' ',rp.sttsumur,'.') usia, "
                             + "CONCAT(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,', ',kb.nm_kab) alamat, DATE_FORMAT(x.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                            + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan FROM permintaan_lab_raza x "
+                            + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan, x.tgl_pemeriksaan FROM permintaan_lab_raza x "
                             + "INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis "
                             + "INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec "
                             + "INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE "
@@ -1585,7 +1588,7 @@ public class DlgPermintaanLabRAZA extends javax.swing.JDialog {
                         Valid.MyReport("rptPermintaanLabRZQr.jasper", "report", "::[ Lembar Permintaan Pemeriksaan Laboratorium ]::",
                                 "SELECT x.no_rawat, concat(p.no_rkm_medis,' (No. Kirim : ',x.no_kirim,')') no_rkm_medis, p.nm_pasien, IF(p.jk='L','Laki-laki','Perempuan') jk, CONCAT(rp.umurdaftar,' ',rp.sttsumur,'.') usia, "
                                 + "CONCAT(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,', ',kb.nm_kab) alamat, DATE_FORMAT(x.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                                + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan FROM permintaan_lab_raza x "
+                                + "date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan, x.tgl_pemeriksaan FROM permintaan_lab_raza x "
                                 + "INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis "
                                 + "INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec "
                                 + "INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE "

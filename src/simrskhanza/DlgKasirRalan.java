@@ -8393,7 +8393,12 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     }//GEN-LAST:event_MnDataKankerBtnPrintActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
+        
         akses.tRefreshAntrian.start();
         TabRawat.setSelectedIndex(0);
         BtnRME.setEnabled(false);
@@ -20776,7 +20781,12 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     }
     
     public void awalData() {
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
+        
         akses.tRefreshAntrian.start();
         TabRawat.setSelectedIndex(0);
         BtnRME.setEnabled(false);

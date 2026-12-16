@@ -5045,7 +5045,12 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }//GEN-LAST:event_BtnKeluar3KeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
+        
         tampilAwal();
     }//GEN-LAST:event_formWindowOpened
 
@@ -7079,7 +7084,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             sb.append("IFNULL(di.datang_sendiri,'-') AS datang_sendiri, ");
             sb.append("IFNULL(di.trauma, '-') AS trauma, IFNULL(di.non_trauma, '-') AS non_trauma, ");
             sb.append("IFNULL(di.tindakan_lanjut,'-') AS tindakan_lanjut, IFNULL(di.ket_igd, '-') AS ket_igd, r.umurdaftar, ");
-            sb.append("ifnull(di.kd_dokter_ranap,'-') kddokterinap, if(r.nip_petugas='Admin Utama','Admin Utama',ifnull(r.nip_petugas,'-')) nm_petugas ");
+            sb.append("ifnull(di.kd_dokter_ranap,'-') kddokterinap, if(r.nip_petugas='-','Admin Utama',ifnull(r.nip_petugas,'-')) nm_petugas ");
             sb.append("FROM reg_periksa r INNER JOIN pasien p ON r.no_rkm_medis = p.no_rkm_medis ");
             sb.append("INNER JOIN poliklinik pl ON pl.kd_poli = r.kd_poli INNER JOIN penjab pj ON r.kd_pj = pj.kd_pj ");
             sb.append("INNER JOIN dokter d ON r.kd_dokter = d.kd_dokter LEFT JOIN data_igd di ON r.no_rawat = di.no_rawat WHERE ");
@@ -7813,7 +7818,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             sb.append("IFNULL(di.datang_sendiri,'-') AS datang_sendiri, ");
             sb.append("IFNULL(di.trauma, '-') AS trauma, IFNULL(di.non_trauma, '-') AS non_trauma, ");
             sb.append("IFNULL(di.tindakan_lanjut,'-') AS tindakan_lanjut, IFNULL(di.ket_igd, '-') AS ket_igd, r.umurdaftar, ");
-            sb.append("ifnull(di.kd_dokter_ranap,'-') kddokterinap, if(r.nip_petugas='Admin Utama','Admin Utama',ifnull(pg.nama,'-')) nm_petugas ");
+            sb.append("ifnull(di.kd_dokter_ranap,'-') kddokterinap, if(r.nip_petugas='-','Admin Utama',ifnull(pg.nama,'-')) nm_petugas ");
             sb.append("FROM reg_periksa r INNER JOIN pasien p ON r.no_rkm_medis = p.no_rkm_medis ");
             sb.append("INNER JOIN poliklinik pl ON pl.kd_poli = r.kd_poli INNER JOIN penjab pj ON r.kd_pj = pj.kd_pj ");
             sb.append("INNER JOIN dokter d ON r.kd_dokter = d.kd_dokter LEFT JOIN data_igd di ON r.no_rawat = di.no_rawat ");

@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 09/12/2026 15:57:07
+ Date: 16/12/2026 16:18:33
 */
 
 SET NAMES utf8mb4;
@@ -299890,6 +299890,7 @@ CREATE TABLE `permintaan_lab_raza`  (
   `dari_unit` varchar(160) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
   `nip_penerima` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
   `no_kirim` varchar(15) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `tgl_pemeriksaan` date NOT NULL,
   PRIMARY KEY (`no_minta`) USING BTREE,
   INDEX `dokter_perujuk`(`dokter_perujuk` ASC) USING BTREE,
   INDEX `no_rawat`(`no_rawat` ASC) USING BTREE,
@@ -299916,6 +299917,7 @@ CREATE TABLE `permintaan_radiologi`  (
   `nm_pemeriksaan` varchar(150) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `nip_penerima` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
   `no_kirim` varchar(15) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `tgl_pemeriksaan` date NOT NULL,
   PRIMARY KEY (`noorder`) USING BTREE,
   INDEX `dokter_perujuk`(`dokter_perujuk` ASC) USING BTREE,
   INDEX `no_rawat`(`no_rawat` ASC) USING BTREE,
@@ -299926,9 +299928,9 @@ CREATE TABLE `permintaan_radiologi`  (
 -- ----------------------------
 -- Records of permintaan_radiologi
 -- ----------------------------
-INSERT INTO `permintaan_radiologi` VALUES ('PR202009180001', '2020/09/18/000077', '2020-09-18', '09:38:20', 'D0000032', 'Diterima', '-', '', '-', '');
-INSERT INTO `permintaan_radiologi` VALUES ('PR202009180002', '2020/09/18/000077', '2020-09-18', '09:38:20', 'D0000032', 'Diterima', '-', '', '-', '');
-INSERT INTO `permintaan_radiologi` VALUES ('PR202102030001', '2021/02/03/000052', '2021-02-03', '09:07:46', 'D0000019', 'Diterima', '-', '', '-', '');
+INSERT INTO `permintaan_radiologi` VALUES ('PR202009180001', '2020/09/18/000077', '2020-09-18', '09:38:20', 'D0000032', 'Diterima', '-', '', '-', '', '2020-09-18');
+INSERT INTO `permintaan_radiologi` VALUES ('PR202009180002', '2020/09/18/000077', '2020-09-18', '09:38:20', 'D0000032', 'Diterima', '-', '', '-', '', '2020-09-18');
+INSERT INTO `permintaan_radiologi` VALUES ('PR202102030001', '2021/02/03/000052', '2021-02-03', '09:07:46', 'D0000019', 'Diterima', '-', '', '-', '', '2021-02-03');
 
 -- ----------------------------
 -- Table structure for persalinan_dinkes

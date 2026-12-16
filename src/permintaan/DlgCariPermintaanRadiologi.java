@@ -49,7 +49,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         tabMode = new DefaultTableModel(null, new Object[]{
             "No. Kirim", "No. Rawat", "Pasien", "Tanggal", "Jam",
             "Kode Dokter", "Dokter Perujuk", "Status", "Poli/Ruangan", "Cara Bayar",
-            "Diterima Oleh", "no_kirim"
+            "Diterima Oleh", "no_kirim", "Tgl. Pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -61,7 +61,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         tbPermintaan.setPreferredScrollableViewportSize(new Dimension(800, 800));
         tbPermintaan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < 13; i++) {
             TableColumn column = tbPermintaan.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(100);
@@ -89,13 +89,15 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
             } else if (i == 11) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
+            } else if (i == 12) {
+                column.setPreferredWidth(100);
             }
         }
         tbPermintaan.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabMode2 = new DefaultTableModel(null, new Object[]{
             "No. Permintaan", "No. Rawat", "Nama Pemeriksaan", "Tgl. Permintaan",
-            "Jam", "Dokter Perujuk", "Status", "Diterima Oleh", "no_kirim"
+            "Jam", "Dokter Perujuk", "Status", "Diterima Oleh", "no_kirim", "Tgl. Pemeriksaan"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -107,7 +109,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         tbItem.setPreferredScrollableViewportSize(new Dimension(800, 800));
         tbItem.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < 10; i++) {
             TableColumn column = tbItem.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(100);
@@ -129,6 +131,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
             } else if (i == 8) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
+            } else if (i == 9) {
+                column.setPreferredWidth(100);
             }
         }
         tbItem.setDefaultRenderer(Object.class, new WarnaTable());
@@ -172,13 +176,18 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         MnBarcodePermintaan1 = new javax.swing.JMenuItem();
         MnCekNotif = new javax.swing.JMenuItem();
         Kd2 = new widget.TextBox();
+        buttonGroup1 = new javax.swing.ButtonGroup();
         internalFrame1 = new widget.InternalFrame();
         jPanel2 = new javax.swing.JPanel();
         panelGlass8 = new widget.panelisi();
-        label11 = new widget.Label();
+        R1 = new widget.RadioButton();
         Tgl1 = new widget.Tanggal();
         label18 = new widget.Label();
         Tgl2 = new widget.Tanggal();
+        R2 = new widget.RadioButton();
+        TglA = new widget.Tanggal();
+        label19 = new widget.Label();
+        TglB = new widget.Tanggal();
         label12 = new widget.Label();
         CmbPeriksa = new widget.ComboBox();
         label10 = new widget.Label();
@@ -305,13 +314,17 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
 
         panelGlass8.setName("panelGlass8"); // NOI18N
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 44));
-        panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
+        panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 9));
 
-        label11.setForeground(new java.awt.Color(0, 0, 0));
-        label11.setText("Tanggal :");
-        label11.setName("label11"); // NOI18N
-        label11.setPreferredSize(new java.awt.Dimension(55, 23));
-        panelGlass8.add(label11);
+        R1.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.pink));
+        buttonGroup1.add(R1);
+        R1.setSelected(true);
+        R1.setText("Tgl. Permintaan : ");
+        R1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        R1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        R1.setName("R1"); // NOI18N
+        R1.setPreferredSize(new java.awt.Dimension(120, 23));
+        panelGlass8.add(R1);
 
         Tgl1.setEditable(false);
         Tgl1.setDisplayFormat("dd-MM-yyyy");
@@ -342,13 +355,40 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(Tgl2);
 
+        R2.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.pink));
+        buttonGroup1.add(R2);
+        R2.setText("Tgl. Pemeriksaan : ");
+        R2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        R2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        R2.setName("R2"); // NOI18N
+        R2.setPreferredSize(new java.awt.Dimension(120, 23));
+        panelGlass8.add(R2);
+
+        TglA.setEditable(false);
+        TglA.setDisplayFormat("dd-MM-yyyy");
+        TglA.setName("TglA"); // NOI18N
+        TglA.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelGlass8.add(TglA);
+
+        label19.setForeground(new java.awt.Color(0, 0, 0));
+        label19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        label19.setText("s.d.");
+        label19.setName("label19"); // NOI18N
+        label19.setPreferredSize(new java.awt.Dimension(25, 23));
+        panelGlass8.add(label19);
+
+        TglB.setEditable(false);
+        TglB.setDisplayFormat("dd-MM-yyyy");
+        TglB.setName("TglB"); // NOI18N
+        TglB.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelGlass8.add(TglB);
+
         label12.setForeground(new java.awt.Color(0, 0, 0));
         label12.setText("Status Periksa :");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass8.add(label12);
 
-        CmbPeriksa.setForeground(new java.awt.Color(0, 0, 0));
         CmbPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Belum", "Diterima", "Semua" }));
         CmbPeriksa.setName("CmbPeriksa"); // NOI18N
         CmbPeriksa.setPreferredSize(new java.awt.Dimension(80, 23));
@@ -360,7 +400,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         label10.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass8.add(label10);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(160, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -370,7 +409,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelGlass8.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('5');
         BtnCari.setText("Tampilkan Data");
@@ -399,7 +437,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         LCount.setText("0");
         LCount.setName("LCount"); // NOI18N
-        LCount.setPreferredSize(new java.awt.Dimension(100, 23));
+        LCount.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass8.add(LCount);
 
         jPanel2.add(panelGlass8, java.awt.BorderLayout.CENTER);
@@ -408,7 +446,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         panelisi1.setPreferredSize(new java.awt.Dimension(100, 56));
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnPeriksa.setForeground(new java.awt.Color(0, 0, 0));
         BtnPeriksa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Radioactive.png"))); // NOI18N
         BtnPeriksa.setMnemonic('I');
         BtnPeriksa.setText("Periksa Radiologi");
@@ -422,7 +459,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelisi1.add(BtnPeriksa);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
@@ -441,7 +477,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelisi1.add(BtnHapus);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAll.setMnemonic('M');
         BtnAll.setText("Semua");
@@ -460,7 +495,6 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         });
         panelisi1.add(BtnAll);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -1043,18 +1077,23 @@ private void tbPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
     private javax.swing.JMenuItem MnPeriksaRadiologi;
     private javax.swing.JMenuItem MnVerifBelum;
     private javax.swing.JMenuItem MnVerifDiterima;
+    private widget.RadioButton R1;
+    private widget.RadioButton R2;
     public widget.TextBox TCari;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
+    private widget.Tanggal TglA;
+    private widget.Tanggal TglB;
+    private javax.swing.ButtonGroup buttonGroup1;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.Label jLabel10;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPopupMenu jPopupMenu1;
     private widget.Label label10;
-    private widget.Label label11;
     private widget.Label label12;
     private widget.Label label18;
+    private widget.Label label19;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelisi1;
     private widget.ScrollPane scrollPane1;
@@ -1067,58 +1106,120 @@ private void tbPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
         Valid.tabelKosong(tabMode);
         try {
             if (CmbPeriksa.getSelectedIndex() == 2) {
-                ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                        + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
-                        + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, pr.no_kirim "
-                        + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
-                        + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
-                        + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
-                        + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
-                        + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_permintaan, pr.jam_permintaan");
+                if (R1.isSelected() == true) {
+                    ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
+                            + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
+                            + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, "
+                            + "pr.no_kirim, date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan "
+                            + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
+                            + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
+                            + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_permintaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
+                            + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_permintaan, pr.jam_permintaan");
+                } else if (R2.isSelected() == true) {
+                    ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
+                            + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
+                            + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, "
+                            + "pr.no_kirim, date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan "
+                            + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
+                            + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
+                            + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
+                            + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_pemeriksaan");
+                }
             } else {
-                ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
-                        + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
-                        + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, pr.no_kirim "
-                        + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
-                        + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
-                        + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
-                        + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
-                        + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_permintaan, pr.jam_permintaan");
+                if (R1.isSelected() == true) {
+                    ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
+                            + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
+                            + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, "
+                            + "pr.no_kirim, date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan "
+                            + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
+                            + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
+                            + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_permintaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
+                            + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_permintaan, pr.jam_permintaan");
+                } else if (R2.isSelected() == true) {
+                    ps = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, p.no_rkm_medis, p.nm_pasien, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
+                            + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, pr.dokter_perujuk, "
+                            + "d.nm_dokter, pr.status, pr.dari_unit, pj.png_jawab, if(pr.status='Diterima',pg.nama,'-') nmPetugas, "
+                            + "pr.no_kirim, date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan "
+                            + "FROM permintaan_radiologi pr INNER JOIN reg_periksa rp ON rp.no_rawat = pr.no_rawat "
+                            + "INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis INNER JOIN dokter d ON d.kd_dokter = pr.dokter_perujuk "
+                            + "inner join penjab pj on pj.kd_pj=rp.kd_pj inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.noorder LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.no_rawat LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND rp.no_rkm_medis LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND p.nm_pasien LIKE ? OR "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND d.nm_dokter LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND pr.dari_unit LIKE ? or "
+                            + "pr.no_kirim<>'Menunggu' and pr.status='" + CmbPeriksa.getSelectedItem().toString() + "' and pr.tgl_pemeriksaan BETWEEN ? AND ? AND if(pr.status='Diterima',pg.nama,'-') LIKE ? "
+                            + "group by pr.no_kirim, pr.no_rawat ORDER BY pr.tgl_pemeriksaan");
+                }
             }
             try {
-                ps.setString(1, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(2, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(3, "%" + TCari.getText() + "%");
-                ps.setString(4, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(5, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(6, "%" + TCari.getText() + "%");
-                ps.setString(7, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(8, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(9, "%" + TCari.getText() + "%");
-                ps.setString(10, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(11, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(12, "%" + TCari.getText() + "%");
-                ps.setString(13, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(14, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(15, "%" + TCari.getText() + "%");
-                ps.setString(16, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(17, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(18, "%" + TCari.getText() + "%"); 
-                ps.setString(19, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
-                ps.setString(20, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
-                ps.setString(21, "%" + TCari.getText() + "%");
+                if (R1.isSelected() == true) {
+                    ps.setString(1, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(2, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(3, "%" + TCari.getText() + "%");
+                    ps.setString(4, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(5, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(6, "%" + TCari.getText() + "%");
+                    ps.setString(7, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(8, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(9, "%" + TCari.getText() + "%");
+                    ps.setString(10, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(11, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(12, "%" + TCari.getText() + "%");
+                    ps.setString(13, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(14, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(15, "%" + TCari.getText() + "%");
+                    ps.setString(16, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(17, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(18, "%" + TCari.getText() + "%");
+                    ps.setString(19, Valid.SetTgl(Tgl1.getSelectedItem() + ""));
+                    ps.setString(20, Valid.SetTgl(Tgl2.getSelectedItem() + ""));
+                    ps.setString(21, "%" + TCari.getText() + "%");
+                } else if (R2.isSelected() == true) {
+                    ps.setString(1, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(2, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(3, "%" + TCari.getText() + "%");
+                    ps.setString(4, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(5, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(6, "%" + TCari.getText() + "%");
+                    ps.setString(7, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(8, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(9, "%" + TCari.getText() + "%");
+                    ps.setString(10, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(11, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(12, "%" + TCari.getText() + "%");
+                    ps.setString(13, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(14, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(15, "%" + TCari.getText() + "%");
+                    ps.setString(16, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(17, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(18, "%" + TCari.getText() + "%");
+                    ps.setString(19, Valid.SetTgl(TglA.getSelectedItem() + ""));
+                    ps.setString(20, Valid.SetTgl(TglB.getSelectedItem() + ""));
+                    ps.setString(21, "%" + TCari.getText() + "%");
+                }
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     tabMode.addRow(new String[]{
@@ -1133,7 +1234,8 @@ private void tbPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                         rs.getString("dari_unit"),
                         rs.getString("png_jawab"),
                         rs.getString("nmPetugas"),
-                        rs.getString("no_kirim")
+                        rs.getString("no_kirim"),
+                        rs.getString("tglPemeriksaan")
                     });
                 }
             } catch (Exception e) {
@@ -1156,7 +1258,7 @@ private void tbPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
         try {
             ps1 = koneksi.prepareStatement("SELECT pr.noorder, pr.no_rawat, pr.nm_pemeriksaan, date_format(pr.tgl_permintaan,'%d-%m-%Y') tglMinta, "
                     + "IF(pr.jam_permintaan='00:00:00','',pr.jam_permintaan) jam_permintaan, d.nm_dokter, pr.status, "
-                    + "if(pr.status='Diterima',pg.nama,'-') nmPetugas, pr.no_kirim FROM permintaan_radiologi pr "
+                    + "if(pr.status='Diterima',pg.nama,'-') nmPetugas, pr.no_kirim, date_format(pr.tgl_pemeriksaan,'%d-%m-%Y') tglPemeriksaan FROM permintaan_radiologi pr "
                     + "INNER JOIN reg_periksa rp ON pr.no_rawat = rp.no_rawat INNER JOIN pasien p ON rp.no_rkm_medis = p.no_rkm_medis "
                     + "INNER JOIN dokter d ON pr.dokter_perujuk = d.kd_dokter inner join pegawai pg on pg.nik=pr.nip_penerima WHERE "
                     + "pr.tgl_permintaan between ? and ? and pr.no_kirim='" + nomorKrm + "' and pr.no_rawat like ? or "
@@ -1192,7 +1294,8 @@ private void tbPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                         rs1.getString("nm_dokter"),
                         rs1.getString("status"),
                         rs1.getString("nmPetugas"),
-                        rs1.getString("no_kirim")
+                        rs1.getString("no_kirim"),
+                        rs1.getString("tglPemeriksaan")
                     });
                 }
             } catch (Exception e) {

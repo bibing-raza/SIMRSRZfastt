@@ -7617,8 +7617,14 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
 //        tampilAwal();
 //        infoSEP();
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
         akses.tRefreshAntri.start();
+        
 //        tampilCekFinger();
     }//GEN-LAST:event_formWindowOpened
 
@@ -11354,7 +11360,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         try {
             sb.append("select rp.no_reg,rp.no_rawat,rp.tgl_registrasi,rp.jam_reg, rp.kir_kesehatan, rp.kd_dokter,d.nm_dokter,rp.no_rkm_medis,p.nm_pasien,p.jk, ");
             sb.append("concat(rp.umurdaftar,' ',rp.sttsumur)as umur,pl.nm_poli, rp.p_jawab,rp.almt_pj,rp.hubunganpj,rp.biaya_reg,rp.stts_daftar,pj.png_jawab, ");
-            sb.append("p.no_tlp,rp.stts, if(rp.nip_petugas='Admin Utama','Admin Utama',ifnull(pg.nama,'-')) nm_petugas, if(kb.no_rawat is not null,concat(kb.user,' (SIPO)'),'-') petugasSIPO, ");
+            sb.append("p.no_tlp,rp.stts, if(rp.nip_petugas='-','Admin Utama',ifnull(pg.nama,'-')) nm_petugas, if(kb.no_rawat is not null,concat(kb.user,' (SIPO)'),'-') petugasSIPO, ");
             sb.append("if(ap.no_rawat is not null,'YA','TIDAK') cekAntrianKhusus, CASE WHEN rk.no_rawat IS NOT NULL THEN rk.no_sep ");
             sb.append("WHEN io.no_rawat IS NOT NULL THEN io.no_sep ");
             sb.append("WHEN bs.no_rawat IS NOT NULL THEN bs.no_sep ELSE '-' END noSEP, if(rk.no_rawat is not null,'YA','TIDAK') regKonsul from reg_periksa rp ");
@@ -13021,7 +13027,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             sb.append("select rp.no_reg,rp.no_rawat,rp.tgl_registrasi,rp.jam_reg, rp.kir_kesehatan, ");
             sb.append("rp.kd_dokter,d.nm_dokter,rp.no_rkm_medis,p.nm_pasien,p.jk,concat(rp.umurdaftar,' ',rp.sttsumur)as umur,pl.nm_poli, ");
             sb.append("rp.p_jawab,rp.almt_pj,rp.hubunganpj,rp.biaya_reg,rp.stts_daftar,pj.png_jawab,p.no_tlp,rp.stts, ");
-            sb.append("if(rp.nip_petugas='Admin Utama','Admin Utama',ifnull(rp.nip_petugas,'-')) nm_petugas, if(ap.no_rawat is not null,'YA','TIDAK') cekAntrianKhusus, ");
+            sb.append("if(rp.nip_petugas='-','Admin Utama',ifnull(rp.nip_petugas,'-')) nm_petugas, if(ap.no_rawat is not null,'YA','TIDAK') cekAntrianKhusus, ");
             sb.append("CASE WHEN rk.no_rawat IS NOT NULL THEN rk.no_sep ");
             sb.append("WHEN io.no_rawat IS NOT NULL THEN io.no_sep ");
             sb.append("WHEN bs.no_rawat IS NOT NULL THEN bs.no_sep ELSE '-' END noSEP, if(rk.no_rawat is not null,'YA','TIDAK') regKonsul from reg_periksa rp ");
@@ -14841,7 +14847,12 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }
     
     public void awalData() {
-        nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        if (akses.getadmin() == true) {
+            nipPetugas = "-";
+        } else {
+            nipPetugas = Sequel.cariIsi("select nip from petugas where user_id='" + akses.getkode() + "'");
+        }
+        
         akses.tRefreshAntri.start();
     }
 }

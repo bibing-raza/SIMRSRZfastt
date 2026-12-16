@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="503" leftMargin="56" rightMargin="36" topMargin="36" bottomMargin="20" uuid="52ec9c22-3c6c-40e4-bd5e-49ef32bdbe2c">
-	<property name="ireport.zoom" value="1.6528925619834718"/>
+	<property name="ireport.zoom" value="2.000000000000001"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="kamar" class="java.lang.String"/>
@@ -17,7 +17,7 @@
 	<queryString>
 		<![CDATA[SELECT x.no_rawat, p.no_rkm_medis, p.nm_pasien, IF(p.jk='L','Laki-laki','Perempuan') jk, CONCAT(rp.umurdaftar,' ',rp.sttsumur,'.') usia, 
 CONCAT(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,', ',kb.nm_kab) alamat, DATE_FORMAT(x.tgl_permintaan,'%d-%m-%Y') tglMinta, 
-date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan FROM permintaan_lab_raza x INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat
+date_format(x.jam_permintaan,'%H:%i') jam_permintaan, d.nm_dokter, x.nm_pemeriksaan, x.tgl_pemeriksaan FROM permintaan_lab_raza x INNER JOIN reg_periksa rp on rp.no_rawat=x.no_rawat
 INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel
 INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab
 INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27/000002']]>
@@ -46,6 +46,9 @@ INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<field name="nm_pemeriksaan" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_pemeriksaan" class="java.sql.Date">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
 	<title>
@@ -105,7 +108,7 @@ INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27
 				<text><![CDATA[No.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="37" y="137" width="466" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="3cdf7a1f-fa26-4bdb-9ae6-333702222263"/>
+				<reportElement mode="Transparent" x="37" y="137" width="357" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="3cdf7a1f-fa26-4bdb-9ae6-333702222263"/>
 				<textElement textAlignment="Left" verticalAlignment="Top">
 					<font fontName="Tahoma" size="9" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -366,6 +369,20 @@ INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27
 				</textElement>
 				<text><![CDATA[Diagnosa]]></text>
 			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="396" y="137" width="105" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="da10f8b4-f331-4641-b351-3b36f520e9f7"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Tahoma" size="9" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Tgl. Pemeriksaan]]></text>
+			</staticText>
+			<line>
+				<reportElement x="395" y="137" width="1" height="13" uuid="8c99eca7-f6a1-4ff5-8003-41cb12b9acc1"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 		</band>
 	</pageHeader>
 	<detail>
@@ -395,7 +412,7 @@ INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27
 				</graphicElement>
 			</line>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="37" y="0" width="466" height="15" uuid="db32d47c-90e9-4006-bb05-72a5d7678793"/>
+				<reportElement x="37" y="0" width="357" height="15" uuid="db32d47c-90e9-4006-bb05-72a5d7678793"/>
 				<textElement>
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
@@ -403,12 +420,25 @@ INNER JOIN dokter d on d.kd_dokter=x.dokter_perujuk WHERE x.no_rawat='2021/01/27
 				<textFieldExpression><![CDATA[$F{nm_pemeriksaan}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="14" y="0" width="20" height="14" uuid="5d133cf9-4767-497f-8f3c-499087738d44"/>
+				<reportElement x="14" y="0" width="19" height="14" uuid="5d133cf9-4767-497f-8f3c-499087738d44"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement stretchType="RelativeToTallestObject" x="395" y="0" width="1" height="14" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="9382c6dd-f964-4f5a-a9bd-cf3e73b3cfef"/>
+				<graphicElement>
+					<pen lineWidth="0.75" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="396" y="0" width="105" height="15" uuid="14b18f7d-197d-4406-8be9-a3e04bd54511"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tgl_pemeriksaan}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
