@@ -143,7 +143,8 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
             "No. Rawat",
             "Status Cetak SEP",
             "Antrian Khusus",
-            "Kunj. Konsul"
+            "Kunj. Konsul",
+            "Petugas Pendaftar"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -160,7 +161,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Object.class, java.lang.Object.class
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
             };
 
             @Override
@@ -173,7 +174,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         tbBoking.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbBoking.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < 21; i++) {
             TableColumn column = tbBoking.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(120);
@@ -218,6 +219,8 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                 column.setPreferredWidth(90);
             } else if (i == 19) {
                 column.setPreferredWidth(75);
+            } else if (i == 20) {
+                column.setPreferredWidth(170);
             }
         }
         tbBoking.setDefaultRenderer(Object.class, new WarnaTable());
@@ -4859,12 +4862,13 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     "select br.kd_booking,DATE_FORMAT(br.tanggal_booking,'%d-%m-%Y') tgl_boking,br.no_rkm_medis, p.nm_pasien,br.tanggal_periksa,pj.png_jawab,pl.nm_poli, "
                     + "d.nm_dokter,br.no_reg,concat(p.alamat,', ',kl.nm_kel,', ',kc.nm_kec,',',kb.nm_kab) alamat, "
                     + "br.status_booking, br.data_dari, br.kd_poli, br.kd_dokter, br.kd_pj, br.no_telp_pemesan, br.no_rawat, "
-                    + "if(br.kd_pj='B01',ks.status_cetak_sep,'Tidak ada SEP') sep_bpjs, br.antrian_khusus, if(rk.no_rawat is not null,'YA','TIDAK') regKonsul "
-                    + "from booking_registrasi br inner join pasien p on p.no_rkm_medis=br.no_rkm_medis inner join dokter d on d.kd_dokter=br.kd_dokter "
-                    + "inner join poliklinik pl on pl.kd_poli=br.kd_poli INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel "
+                    + "if(br.kd_pj='B01',ks.status_cetak_sep,'Tidak ada SEP') sep_bpjs, br.antrian_khusus, if(rk.no_rawat is not null,'YA','TIDAK') regKonsul, "
+                    + "if(pg.nik is null,'-',pg.nama) nmPetugas from booking_registrasi br inner join pasien p on p.no_rkm_medis=br.no_rkm_medis "
+                    + "inner join dokter d on d.kd_dokter=br.kd_dokter inner join poliklinik pl on pl.kd_poli=br.kd_poli INNER JOIN kelurahan kl on kl.kd_kel=p.kd_kel "
                     + "INNER JOIN kecamatan kc on kc.kd_kec=p.kd_kec INNER JOIN kabupaten kb on kb.kd_kab=p.kd_kab "
                     + "INNER JOIN penjab pj on pj.kd_pj=br.kd_pj left join kelengkapan_booking_sep_bpjs ks on ks.kd_booking=br.kd_booking "
-                    + "left join reg_konsul_internal rk on rk.no_rawat=br.kd_booking and rk.asal_registrasi='sipo' where "
+                    + "left join reg_konsul_internal rk on rk.no_rawat=br.kd_booking and rk.asal_registrasi='sipo' "
+                    + "left join pegawai pg on pg.nik=br.nip_petugas where "
                     + status + " and br.no_rkm_medis like ? or "
                     + status + " and p.nm_pasien like ? or "
                     + status + " and pl.nm_poli like ? or "
@@ -4914,7 +4918,8 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs.getString("no_rawat"),
                         rs.getString("sep_bpjs"),
                         rs.getString("antrian_khusus"),
-                        rs.getString("regKonsul")
+                        rs.getString("regKonsul"),
+                        rs.getString("nmPetugas")
                     });
                 }
             } catch (Exception e) {

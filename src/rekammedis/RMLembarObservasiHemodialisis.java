@@ -41,8 +41,8 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private PreparedStatement ps, ps1, ps2;
-    private ResultSet rs, rs1, rs2;
+    private PreparedStatement ps, ps1, ps2, ps3;
+    private ResultSet rs, rs1, rs2, rs3;
     private int i = 0, x = 0;
     private double totIntak = 0, totOtput = 0;
     private DlgCariPetugas petugas;
@@ -469,6 +469,7 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         jLabel79 = new widget.Label();
         BtnTotal = new widget.Button();
         jLabel80 = new widget.Label();
+        chkCopy = new widget.CekBox();
         internalFrame2 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObservasi = new widget.Table();
@@ -1455,6 +1456,26 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         FormInput.add(jLabel80);
         jLabel80.setBounds(620, 122, 78, 23);
 
+        chkCopy.setBackground(new java.awt.Color(255, 255, 250));
+        chkCopy.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
+        chkCopy.setForeground(new java.awt.Color(0, 0, 204));
+        chkCopy.setText("Copy Data Dari Asesmen & Observasi");
+        chkCopy.setBorderPainted(true);
+        chkCopy.setBorderPaintedFlat(true);
+        chkCopy.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        chkCopy.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkCopy.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        chkCopy.setName("chkCopy"); // NOI18N
+        chkCopy.setOpaque(false);
+        chkCopy.setPreferredSize(new java.awt.Dimension(175, 23));
+        chkCopy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkCopyActionPerformed(evt);
+            }
+        });
+        FormInput.add(chkCopy);
+        chkCopy.setBounds(180, 122, 250, 23);
+
         scrollInput.setViewportView(FormInput);
 
         panelGlass12.add(scrollInput);
@@ -1635,7 +1656,7 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass10.add(jLabel19);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1648,7 +1669,7 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass10.add(jLabel21);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2479,6 +2500,38 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnTotalActionPerformed
 
+    private void chkCopyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCopyActionPerformed
+        if (chkCopy.isSelected() == true) {
+            if (Sequel.cariInteger("select count(-1) from asesmen_ulang_hemodialisis where no_rawat='" + TNoRw.getText() + "'") == 0) {
+                JOptionPane.showMessageDialog(rootPane, "Maaf, data rekam medis pada Assesmen & Observasi Pasien Dengan Hemodialisis belum ada disimpan untuk pasien ini.");
+                chkCopy.setSelected(false);
+            } else {
+                copyData();
+            }
+        } else {
+            THd.setText("");
+            Tkt.setText("");
+            chkMasalahAkses.setSelected(false);
+            chkPerdarahan.setSelected(false);
+            chkFirst.setSelected(false);
+            chkAlergi.setSelected(false);
+            chkKramOtot.setSelected(false);
+            chkHiperkalemia.setSelected(false);
+            chkHipertensi.setSelected(false);
+            chkHipotensi.setSelected(false);
+            chkNyeriDada.setSelected(false);
+            chkAritmia.setSelected(false);
+            chkGatalGatal.setSelected(false);
+            chkDemam.setSelected(false);
+            chkMenggigil.setSelected(false);
+            Tdp.setText("");
+            Tobat.setText("");
+            TcatatanMedis.setText("");
+            nipDokter = "-";
+            TnmDokter.setText("-");
+        }
+    }//GEN-LAST:event_chkCopyActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2549,6 +2602,7 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
     private javax.swing.JDialog WindowIntraHD;
     public widget.CekBox chkAlergi;
     public widget.CekBox chkAritmia;
+    public widget.CekBox chkCopy;
     public widget.CekBox chkDemam;
     public widget.CekBox chkFirst;
     public widget.CekBox chkGatalGatal;
@@ -2763,6 +2817,7 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
         nipDokter = "-";
         TnmDokter.setText("-");
         chkSaya.setSelected(false);
+        chkCopy.setSelected(false);
     }
 
     private void getData() {
@@ -3328,6 +3383,108 @@ public class RMLembarObservasiHemodialisis extends javax.swing.JDialog {
                 namaKolom + " pada " + posisi + " berisi \"" + teks
                 + "\". Masukkan angka seperti 100 atau 12.5."
         );
+    }
+    
+    private void copyData() {
+        try {
+            ps3 = koneksi.prepareStatement("select * from asesmen_ulang_hemodialisis where no_rawat='" + TNoRw.getText() + "'");
+            try {                
+                rs3 = ps3.executeQuery();
+                while (rs3.next()) {
+                    THd.setText(rs3.getString("evaluasi_hd"));
+                    Tkt.setText(rs3.getString("evaluasi_kt"));
+                    
+                    if (rs3.getString("masalah_akses").equals("ya")) {
+                        chkMasalahAkses.setSelected(true);
+                    } else {
+                        chkMasalahAkses.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("perdarahan").equals("ya")) {
+                        chkPerdarahan.setSelected(true);
+                    } else {
+                        chkPerdarahan.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("first").equals("ya")) {
+                        chkFirst.setSelected(true);
+                    } else {
+                        chkFirst.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("kram").equals("ya")) {
+                        chkKramOtot.setSelected(true);
+                    } else {
+                        chkKramOtot.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("hiperkalemia").equals("ya")) {
+                        chkHiperkalemia.setSelected(true);
+                    } else {
+                        chkHiperkalemia.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("hipertensi").equals("ya")) {
+                        chkHipertensi.setSelected(true);
+                    } else {
+                        chkHipertensi.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("hipotensi").equals("ya")) {
+                        chkHipotensi.setSelected(true);
+                    } else {
+                        chkHipotensi.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("nyeri_dada").equals("ya")) {
+                        chkNyeriDada.setSelected(true);
+                    } else {
+                        chkNyeriDada.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("aritmia").equals("ya")) {
+                        chkAritmia.setSelected(true);
+                    } else {
+                        chkAritmia.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("gatal_gatal").equals("ya")) {
+                        chkGatalGatal.setSelected(true);
+                    } else {
+                        chkGatalGatal.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("demam").equals("ya")) {
+                        chkDemam.setSelected(true);
+                    } else {
+                        chkDemam.setSelected(false);
+                    }
+                    
+                    if (rs3.getString("menggigil").equals("ya")) {
+                        chkMenggigil.setSelected(true);
+                    } else {
+                        chkMenggigil.setSelected(false);
+                    }
+                    
+                    Tdp.setText(rs3.getString("discharge_planing"));
+                    Tobat.setText(rs3.getString("obat"));
+                    TcatatanMedis.setText(rs3.getString("catatan_medis"));
+                    nipDokter = rs3.getString("nip_dokter2");
+                    TnmDokter.setText(Sequel.cariIsi("select nama from pegawai where nik='" + rs3.getString("nip_dokter2") + "'"));
+                }
+            } catch (Exception e) {
+                System.out.println("copyData() : " + e);
+            } finally {
+                if (rs3 != null) {
+                    rs3.close();
+                }
+                if (ps3 != null) {
+                    ps3.close();
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Notifikasi : " + e);
+        }
     }
 
     public void awalData() {

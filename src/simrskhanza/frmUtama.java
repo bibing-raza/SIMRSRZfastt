@@ -162,9 +162,11 @@ import bridging.SatuSehatKirimMedicationDispense;
 import bridging.SatuSehatKirimObservationTTV;
 import bridging.SatuSehatKirimProcedure;
 import bridging.SatuSehatKirimVaksin;
+import bridging.SatuSehatMapingLaboratorium;
 import bridging.SatuSehatMapingLokasi;
 import bridging.SatuSehatMapingObatAlkes;
 import bridging.SatuSehatMapingOrganisasi;
+import bridging.SatuSehatMapingRadiologi;
 import bridging.SatuSehatMapingVaksin;
 import bridging.SatuSehatReferensiPasien;
 import bridging.SatuSehatReferensiPraktisi;
@@ -617,6 +619,8 @@ public class frmUtama extends javax.swing.JFrame {
         btnPeriksaRadiologi = new widget.ButtonBig();
         btnDashboardeResepRalan = new widget.ButtonBig();
         btnDaftarPermintaanResep = new widget.ButtonBig();
+        btnMapingRadiologiSatuSehat = new widget.ButtonBig();
+        btnMapingLaboratoriumSatuSehat = new widget.ButtonBig();
         tanggal = new widget.Tanggal();
         btnDataPenjualan = new widget.ButtonBig();
         btnInputPenjualan = new widget.ButtonBig();
@@ -747,7 +751,6 @@ public class frmUtama extends javax.swing.JFrame {
         jLabel6.setBounds(120, 5, 135, 145);
 
         BtnLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/lock.png"))); // NOI18N
-        BtnLogin.setMnemonic('Z');
         BtnLogin.setText("Log-in");
         BtnLogin.setToolTipText("Alt+Z");
         BtnLogin.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -761,7 +764,6 @@ public class frmUtama extends javax.swing.JFrame {
         BtnLogin.setBounds(12, 125, 105, 32);
 
         BtnCancel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnCancel.setMnemonic('Y');
         BtnCancel.setText("Batal");
         BtnCancel.setToolTipText("Alt+Y");
         BtnCancel.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -803,7 +805,6 @@ public class frmUtama extends javax.swing.JFrame {
         jLabel9.setBounds(0, 30, 125, 23);
 
         BtnClosePass.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnClosePass.setMnemonic('2');
         BtnClosePass.setText("Tutup");
         BtnClosePass.setToolTipText("Alt+2");
         BtnClosePass.setName("BtnClosePass"); // NOI18N
@@ -821,7 +822,6 @@ public class frmUtama extends javax.swing.JFrame {
         BtnClosePass.setBounds(230, 130, 100, 30);
 
         BtnSimpanPass.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpanPass.setMnemonic('1');
         BtnSimpanPass.setText("Simpan");
         BtnSimpanPass.setToolTipText("Alt+1");
         BtnSimpanPass.setName("BtnSimpanPass"); // NOI18N
@@ -926,7 +926,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         ChkInput.setBorder(null);
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
-        ChkInput.setMnemonic('C');
         ChkInput.setSelected(true);
         ChkInput.setText("Cari Menu");
         ChkInput.setToolTipText("Alt+C");
@@ -950,7 +949,6 @@ public class frmUtama extends javax.swing.JFrame {
         panelisi2.add(ChkInput);
 
         button1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        button1.setMnemonic('K');
         button1.setText("Keluar");
         button1.setToolTipText("Alt+K");
         button1.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -3575,6 +3573,32 @@ public class frmUtama extends javax.swing.JFrame {
         });
         Panelmenu.add(btnDaftarPermintaanResep);
 
+        btnMapingRadiologiSatuSehat.setForeground(new java.awt.Color(0, 0, 0));
+        btnMapingRadiologiSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png"))); // NOI18N
+        btnMapingRadiologiSatuSehat.setText("Mapping Radiologi Satu Sehat");
+        btnMapingRadiologiSatuSehat.setIconTextGap(0);
+        btnMapingRadiologiSatuSehat.setName("btnMapingRadiologiSatuSehat"); // NOI18N
+        btnMapingRadiologiSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMapingRadiologiSatuSehat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMapingRadiologiSatuSehatActionPerformed(evt);
+            }
+        });
+        Panelmenu.add(btnMapingRadiologiSatuSehat);
+
+        btnMapingLaboratoriumSatuSehat.setForeground(new java.awt.Color(0, 0, 0));
+        btnMapingLaboratoriumSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png"))); // NOI18N
+        btnMapingLaboratoriumSatuSehat.setText("Mapping Laboratorium Satu Sehat");
+        btnMapingLaboratoriumSatuSehat.setIconTextGap(0);
+        btnMapingLaboratoriumSatuSehat.setName("btnMapingLaboratoriumSatuSehat"); // NOI18N
+        btnMapingLaboratoriumSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMapingLaboratoriumSatuSehat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMapingLaboratoriumSatuSehatActionPerformed(evt);
+            }
+        });
+        Panelmenu.add(btnMapingLaboratoriumSatuSehat);
+
         scrollPane2.setViewportView(Panelmenu);
 
         panelMenu.add(scrollPane2, java.awt.BorderLayout.CENTER);
@@ -3583,7 +3607,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06/11/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -3657,7 +3681,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnMenu.setForeground(new java.awt.Color(0, 0, 0));
         BtnMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/menu.png"))); // NOI18N
-        BtnMenu.setMnemonic('M');
         BtnMenu.setText("Menu");
         BtnMenu.setToolTipText("Alt+M");
         BtnMenu.setEnabled(false);
@@ -3677,7 +3700,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         btnGantiPassword.setForeground(new java.awt.Color(0, 0, 0));
         btnGantiPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/loginorg.png"))); // NOI18N
-        btnGantiPassword.setMnemonic('G');
         btnGantiPassword.setText("Ganti Password");
         btnGantiPassword.setToolTipText("Alt+G");
         btnGantiPassword.setEnabled(false);
@@ -3705,7 +3727,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnToolReg.setForeground(new java.awt.Color(0, 0, 0));
         BtnToolReg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientFile.png"))); // NOI18N
-        BtnToolReg.setMnemonic('R');
         BtnToolReg.setText("Registrasi");
         BtnToolReg.setToolTipText("Alt+R");
         BtnToolReg.setEnabled(false);
@@ -3725,7 +3746,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         btnToolIGD.setForeground(new java.awt.Color(0, 0, 0));
         btnToolIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Doctor.png"))); // NOI18N
-        btnToolIGD.setMnemonic('D');
         btnToolIGD.setText("IGD/UGD");
         btnToolIGD.setToolTipText("Alt+D");
         btnToolIGD.setEnabled(false);
@@ -3753,7 +3773,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         btnBridgingEklaim.setForeground(new java.awt.Color(0, 0, 0));
         btnBridgingEklaim.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inacbg_eklaim_kecil.png"))); // NOI18N
-        btnBridgingEklaim.setMnemonic('E');
         btnBridgingEklaim.setText("Eklaim INACBG");
         btnBridgingEklaim.setToolTipText("Alt+E");
         btnBridgingEklaim.setEnabled(false);
@@ -3773,7 +3792,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         btnToolLab.setForeground(new java.awt.Color(0, 0, 0));
         btnToolLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/addressbook-edit24.png"))); // NOI18N
-        btnToolLab.setMnemonic('O');
         btnToolLab.setText("Laboratorium");
         btnToolLab.setToolTipText("Alt+O");
         btnToolLab.setEnabled(false);
@@ -3793,7 +3811,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         btnToolRad.setForeground(new java.awt.Color(0, 0, 0));
         btnToolRad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Surgeon.png"))); // NOI18N
-        btnToolRad.setMnemonic('A');
         btnToolRad.setText("Radiologi");
         btnToolRad.setToolTipText("Alt+A");
         btnToolRad.setEnabled(false);
@@ -3813,7 +3830,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnToolJualObat.setForeground(new java.awt.Color(0, 0, 0));
         BtnToolJualObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/shopping-cart-insert24.png"))); // NOI18N
-        BtnToolJualObat.setMnemonic('j');
         BtnToolJualObat.setText("Penjualan");
         BtnToolJualObat.setToolTipText("Alt+J");
         BtnToolJualObat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -3832,7 +3848,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnDasboard.setForeground(new java.awt.Color(0, 0, 0));
         BtnDasboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Pills.png"))); // NOI18N
-        BtnDasboard.setMnemonic('S');
         BtnDasboard.setText("Dashboard e-Resep");
         BtnDasboard.setToolTipText("Alt+S");
         BtnDasboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -3859,7 +3874,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnToolKamnap.setForeground(new java.awt.Color(0, 0, 0));
         BtnToolKamnap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/home24.png"))); // NOI18N
-        BtnToolKamnap.setMnemonic('P');
         BtnToolKamnap.setText("Rawat Inap");
         BtnToolKamnap.setToolTipText("Alt+P");
         BtnToolKamnap.setEnabled(false);
@@ -3879,7 +3893,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnToolKasir.setForeground(new java.awt.Color(0, 0, 0));
         BtnToolKasir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/addressbook-edit24.png"))); // NOI18N
-        BtnToolKasir.setMnemonic('W');
         BtnToolKasir.setText("Rawat Jalan");
         BtnToolKasir.setToolTipText("Alt+W");
         BtnToolKasir.setEnabled(false);
@@ -3907,7 +3920,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnLog.setForeground(new java.awt.Color(0, 0, 0));
         BtnLog.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/login2.png"))); // NOI18N
-        BtnLog.setMnemonic('L');
         BtnLog.setText("Log In");
         BtnLog.setToolTipText("Alt+L");
         BtnLog.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -3926,7 +3938,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         BtnClose.setForeground(new java.awt.Color(0, 0, 0));
         BtnClose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Delete.png"))); // NOI18N
-        BtnClose.setMnemonic('U');
         BtnClose.setText("Keluar");
         BtnClose.setToolTipText("Alt+U");
         BtnClose.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -4169,7 +4180,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         jMenu1.setBackground(new java.awt.Color(20, 0, 20));
         jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/barralan.png"))); // NOI18N
-        jMenu1.setMnemonic('I');
         jMenu1.setText("Informasi");
         jMenu1.setToolTipText("Alt+I");
         jMenu1.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -4240,7 +4250,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         jMenu2.setBackground(new java.awt.Color(20, 0, 20));
         jMenu2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/search_page.png"))); // NOI18N
-        jMenu2.setMnemonic('I');
         jMenu2.setText("Tarif Penunjang Medis");
         jMenu2.setToolTipText("Alt+I");
         jMenu2.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -4287,7 +4296,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         jMenu3.setBackground(new java.awt.Color(20, 0, 20));
         jMenu3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/search_page.png"))); // NOI18N
-        jMenu3.setMnemonic('I');
         jMenu3.setText("Tarif Pelayanan Kesehatan");
         jMenu3.setToolTipText("Alt+I");
         jMenu3.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -4358,7 +4366,6 @@ public class frmUtama extends javax.swing.JFrame {
 
         jMenu4.setBackground(new java.awt.Color(20, 0, 20));
         jMenu4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
-        jMenu4.setMnemonic('T');
         jMenu4.setText("Tentang Program");
         jMenu4.setToolTipText("Alt+T");
         jMenu4.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -7550,6 +7557,28 @@ private void BtnSimpanPassKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:e
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_btnDaftarPermintaanResepActionPerformed
 
+    private void btnMapingRadiologiSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMapingRadiologiSatuSehatActionPerformed
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingRadiologi aplikasi = new SatuSehatMapingRadiologi(this, false);
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_btnMapingRadiologiSatuSehatActionPerformed
+
+    private void btnMapingLaboratoriumSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMapingLaboratoriumSatuSehatActionPerformed
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingLaboratorium aplikasi = new SatuSehatMapingLaboratorium(this, false);
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_btnMapingLaboratoriumSatuSehatActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -7720,9 +7749,11 @@ private void BtnSimpanPassKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:e
     private widget.ButtonBig btnLaporanIndikatorMutu;
     private widget.ButtonBig btnListSaranaRujukanBPJS;
     private widget.ButtonBig btnListSpesialistikRujukanBPJS;
+    private widget.ButtonBig btnMapingLaboratoriumSatuSehat;
     private widget.ButtonBig btnMapingLokasiSatuSehat;
     private widget.ButtonBig btnMapingObatSatuSehat;
     private widget.ButtonBig btnMapingOrganisasiSatuSehat;
+    private widget.ButtonBig btnMapingRadiologiSatuSehat;
     private widget.ButtonBig btnMapingVaksinSatuSehat;
     private widget.ButtonBig btnMasterCaraBayar;
     private widget.ButtonBig btnMasterDiagnosaGizi;
@@ -8214,6 +8245,16 @@ private void BtnSimpanPassKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:e
             
             if (akses.getstok_obat_pasien() == true) {
                 Panelmenu.add(btnMapingObatSatuSehat);
+                jmlmenu++;
+            }
+            
+            if (akses.getperiksa_radiologi() == true) {
+                Panelmenu.add(btnMapingRadiologiSatuSehat);
+                jmlmenu++;
+            }
+            
+            if (akses.getperiksa_lab() == true) {
+                Panelmenu.add(btnMapingLaboratoriumSatuSehat);
                 jmlmenu++;
             }
             
@@ -9051,6 +9092,16 @@ private void BtnSimpanPassKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:e
         
         if (akses.getstok_obat_pasien() == true) {
             Panelmenu.add(btnMapingObatSatuSehat);
+            jmlmenu++;
+        }
+        
+        if (akses.getperiksa_radiologi() == true) {
+            Panelmenu.add(btnMapingRadiologiSatuSehat);
+            jmlmenu++;
+        }
+        
+        if (akses.getperiksa_lab() == true) {
+            Panelmenu.add(btnMapingLaboratoriumSatuSehat);
             jmlmenu++;
         }
         
@@ -10058,6 +10109,20 @@ private void BtnSimpanPassKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:e
         if (akses.getstok_obat_pasien()== true) {
             if (btnMapingObatSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
                 Panelmenu.add(btnMapingObatSatuSehat);
+                jmlmenu++;
+            }
+        }
+        
+        if (akses.getperiksa_radiologi()== true) {
+            if (btnMapingRadiologiSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
+                Panelmenu.add(btnMapingRadiologiSatuSehat);
+                jmlmenu++;
+            }
+        }
+        
+        if (akses.getperiksa_lab()== true) {
+            if (btnMapingLaboratoriumSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
+                Panelmenu.add(btnMapingLaboratoriumSatuSehat);
                 jmlmenu++;
             }
         }
