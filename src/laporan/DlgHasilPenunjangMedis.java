@@ -1,6 +1,5 @@
 package laporan;
 import fungsi.WarnaTable;
-import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -9,24 +8,16 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
-import java.io.FileInputStream;
 import java.net.InetAddress;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Properties;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.event.DocumentEvent;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -34,6 +25,8 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import permintaan.DlgPermintaanLabRAZA;
+import permintaan.DlgPermintaanRadiologi;
 
 /**
  *
@@ -44,7 +37,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private Properties prop = new Properties();
     private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, ps7, psPrev;
     private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rsPrev;
     private int i = 0, x = 0, cekRujukan = 0;
@@ -470,6 +462,10 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         MnHapusSemua = new javax.swing.JMenuItem();
         jPopupMenu2 = new javax.swing.JPopupMenu();
         MnHapusPemeriksaanLab = new javax.swing.JMenuItem();
+        jPopupMenu3 = new javax.swing.JPopupMenu();
+        MnPermintaanRadiologi = new javax.swing.JMenuItem();
+        jPopupMenu4 = new javax.swing.JPopupMenu();
+        MnPermintaanLab = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         TabPemeriksaan = new javax.swing.JTabbedPane();
         internalFrame20 = new widget.InternalFrame();
@@ -583,6 +579,34 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         jPopupMenu2.add(MnHapusPemeriksaanLab);
 
+        jPopupMenu3.setName("jPopupMenu3"); // NOI18N
+
+        MnPermintaanRadiologi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPermintaanRadiologi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPermintaanRadiologi.setText("Permintaan Pemeriksaan Radiologi");
+        MnPermintaanRadiologi.setName("MnPermintaanRadiologi"); // NOI18N
+        MnPermintaanRadiologi.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnPermintaanRadiologi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnPermintaanRadiologiActionPerformed(evt);
+            }
+        });
+        jPopupMenu3.add(MnPermintaanRadiologi);
+
+        jPopupMenu4.setName("jPopupMenu4"); // NOI18N
+
+        MnPermintaanLab.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPermintaanLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPermintaanLab.setText("Permintaan Pemeriksaan Lab.");
+        MnPermintaanLab.setName("MnPermintaanLab"); // NOI18N
+        MnPermintaanLab.setPreferredSize(new java.awt.Dimension(200, 26));
+        MnPermintaanLab.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnPermintaanLabActionPerformed(evt);
+            }
+        });
+        jPopupMenu4.add(MnPermintaanLab);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
@@ -659,7 +683,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -675,13 +698,11 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel7.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel7);
 
-        cmbHlm.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm.setName("cmbHlm"); // NOI18N
         cmbHlm.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(cmbHlm);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('6');
         BtnCari.setText("Tampilkan Data");
@@ -727,6 +748,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         Scroll.setOpaque(true);
 
         tbHasil.setToolTipText("Silahkan conteng item hasil pemeriksaan yang akan di copy");
+        tbHasil.setComponentPopupMenu(jPopupMenu4);
         tbHasil.setName("tbHasil"); // NOI18N
         tbHasil.getTableHeader().setReorderingAllowed(false);
         tbHasil.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -757,6 +779,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
 
         LoadHTML2.setBorder(null);
         LoadHTML2.setForeground(new java.awt.Color(0, 0, 0));
+        LoadHTML2.setComponentPopupMenu(jPopupMenu4);
         LoadHTML2.setName("LoadHTML2"); // NOI18N
         Scroll7.setViewportView(LoadHTML2);
 
@@ -768,7 +791,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(55, 55));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 9));
 
-        BtnConteng.setForeground(new java.awt.Color(0, 0, 0));
         BtnConteng.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnConteng.setMnemonic('G');
         BtnConteng.setText("Conteng Semua");
@@ -782,7 +804,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnConteng);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnHapus.setMnemonic('M');
         BtnHapus.setText("Hapus Conteng");
@@ -796,7 +817,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnCopy.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopy.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopy.setMnemonic('U');
         BtnCopy.setText("Copy Hasil");
@@ -810,7 +830,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnCopy);
 
-        BtnPrinLab.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrinLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PrinterSettings.png"))); // NOI18N
         BtnPrinLab.setMnemonic('P');
         BtnPrinLab.setText("Print Hasil Lab.");
@@ -824,7 +843,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnPrinLab);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -861,6 +879,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         Scroll6.setName("Scroll6"); // NOI18N
         Scroll6.setOpaque(true);
 
+        tbPA.setComponentPopupMenu(jPopupMenu4);
         tbPA.setName("tbPA"); // NOI18N
         tbPA.getTableHeader().setReorderingAllowed(false);
         tbPA.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -887,7 +906,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel12.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass17.add(jLabel12);
 
-        TCari2.setForeground(new java.awt.Color(0, 0, 0));
         TCari2.setName("TCari2"); // NOI18N
         TCari2.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -903,13 +921,11 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass17.add(jLabel13);
 
-        cmbHlm2.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm2.setName("cmbHlm2"); // NOI18N
         cmbHlm2.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass17.add(cmbHlm2);
 
-        BtnCari2.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari2.setMnemonic('6');
         BtnCari2.setText("Tampilkan Data");
@@ -940,6 +956,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
 
         LoadHTML1.setBorder(null);
         LoadHTML1.setForeground(new java.awt.Color(0, 0, 0));
+        LoadHTML1.setComponentPopupMenu(jPopupMenu4);
         LoadHTML1.setName("LoadHTML1"); // NOI18N
         Scroll5.setViewportView(LoadHTML1);
 
@@ -960,13 +977,11 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel11.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass15.add(jLabel11);
 
-        cmbPilihCetak.setForeground(new java.awt.Color(0, 0, 0));
         cmbPilihCetak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TTE (QR Code)", "TTD Basah" }));
         cmbPilihCetak.setName("cmbPilihCetak"); // NOI18N
         cmbPilihCetak.setPreferredSize(new java.awt.Dimension(105, 23));
         panelGlass15.add(cmbPilihCetak);
 
-        BtnPrinLab1.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrinLab1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PrinterSettings.png"))); // NOI18N
         BtnPrinLab1.setMnemonic('P');
         BtnPrinLab1.setText("Print Hasil Lab. PA");
@@ -980,7 +995,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass15.add(BtnPrinLab1);
 
-        BtnKeluar2.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar2.setMnemonic('K');
         BtnKeluar2.setText("Keluar");
@@ -1011,6 +1025,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         HasilPeriksa.setEditable(false);
         HasilPeriksa.setColumns(20);
         HasilPeriksa.setRows(5);
+        HasilPeriksa.setComponentPopupMenu(jPopupMenu3);
         HasilPeriksa.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         HasilPeriksa.setName("HasilPeriksa"); // NOI18N
         Scroll2.setViewportView(HasilPeriksa);
@@ -1026,7 +1041,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         panelGlass10.setPreferredSize(new java.awt.Dimension(55, 55));
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 9));
 
-        BtnCopy1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopy1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopy1.setMnemonic('U');
         BtnCopy1.setText("Copy Hasil");
@@ -1046,13 +1060,11 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel10.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass10.add(jLabel10);
 
-        cmbCetak.setForeground(new java.awt.Color(0, 0, 0));
         cmbCetak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Biasa", "Dengan QRCode" }));
         cmbCetak.setName("cmbCetak"); // NOI18N
         cmbCetak.setPreferredSize(new java.awt.Dimension(117, 23));
         panelGlass10.add(cmbCetak);
 
-        BtnPrinRadiologi.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrinRadiologi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PrinterSettings.png"))); // NOI18N
         BtnPrinRadiologi.setMnemonic('P');
         BtnPrinRadiologi.setText("Print Expertise");
@@ -1066,7 +1078,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnPrinRadiologi);
 
-        BtnKeluar1.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar1.setMnemonic('K');
         BtnKeluar1.setText("Keluar");
@@ -1101,6 +1112,7 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         Scroll3.setName("Scroll3"); // NOI18N
         Scroll3.setOpaque(true);
 
+        tbRadiologi.setComponentPopupMenu(jPopupMenu3);
         tbRadiologi.setName("tbRadiologi"); // NOI18N
         tbRadiologi.getTableHeader().setReorderingAllowed(false);
         tbRadiologi.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1139,7 +1151,6 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel8.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass11.add(jLabel8);
 
-        TCari1.setForeground(new java.awt.Color(0, 0, 0));
         TCari1.setName("TCari1"); // NOI18N
         TCari1.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari1.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1155,13 +1166,11 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         jLabel9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel9);
 
-        cmbHlm1.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm1.setName("cmbHlm1"); // NOI18N
         cmbHlm1.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass11.add(cmbHlm1);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari1.setMnemonic('6');
         BtnCari1.setText("Tampilkan Data");
@@ -1849,6 +1858,39 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TabLabMouseClicked
 
+    private void MnPermintaanRadiologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanRadiologiActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        DlgPermintaanRadiologi dlgro = new DlgPermintaanRadiologi(null, false);
+        dlgro.setSize(978, internalFrame1.getHeight() - 40);
+        dlgro.setLocationRelativeTo(internalFrame1);
+        dlgro.emptTeks();
+        dlgro.isCek();
+        if (Sequel.cariIsi("select status_lanjut from reg_periksa where no_rawat='" + norawat + "'").equals("Ralan")) {
+            dlgro.setNoRm(norawat, Sequel.cariIsi("select pl.nm_poli from reg_periksa rp inner join poliklinik pl on pl.kd_poli=rp.kd_poli "
+                    + "where rp.no_rawat='" + norawat + "'"));
+        } else {
+            dlgro.setNoRm(norawat, Sequel.cariIsi("SELECT b.nm_bangsal from kamar_inap ki INNER JOIN kamar k ON k.kd_kamar=ki.kd_kamar "
+                    + "INNER JOIN bangsal b on b.kd_bangsal=k.kd_bangsal WHERE ki.stts_pulang IN ('-','Pindah Kamar') and ki.no_rawat='" + norawat + "' "
+                    + "ORDER BY ki.tgl_keluar DESC, ki.jam_keluar DESC LIMIT 1"));
+        }
+        dlgro.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnPermintaanRadiologiActionPerformed
+
+    private void MnPermintaanLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanLabActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        DlgPermintaanLabRAZA lab = new DlgPermintaanLabRAZA(null, false);
+        lab.setSize(978, internalFrame1.getHeight() - 40);
+        lab.setLocationRelativeTo(internalFrame1);
+        lab.isPasien(norawat);
+        lab.nmPemeriksaan.setText("");
+        lab.nmPemeriksaan.requestFocus();
+        lab.isCek();
+        lab.tampilItemLab();
+        lab.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnPermintaanLabActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1887,6 +1929,8 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
     private javax.swing.JMenuItem MnHapusDipilih;
     private javax.swing.JMenuItem MnHapusPemeriksaanLab;
     private javax.swing.JMenuItem MnHapusSemua;
+    private javax.swing.JMenuItem MnPermintaanLab;
+    private javax.swing.JMenuItem MnPermintaanRadiologi;
     private javax.swing.JPanel PanelInput;
     private javax.swing.JPanel PanelInput1;
     private javax.swing.JPanel PanelInput2;
@@ -1927,6 +1971,8 @@ public class DlgHasilPenunjangMedis extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JPopupMenu jPopupMenu2;
+    private javax.swing.JPopupMenu jPopupMenu3;
+    private javax.swing.JPopupMenu jPopupMenu4;
     private widget.panelisi panelGlass10;
     private widget.panelisi panelGlass11;
     private widget.panelisi panelGlass12;

@@ -25,6 +25,7 @@ import rekammedis.RMAsesmenAwalKebidanan1;
 import rekammedis.RMAsesmenAwalMedisHemodialisis;
 import rekammedis.RMAsesmenKeperawatanAnakRanap;
 import rekammedis.RMAsesmenKeperawatanDewasaRanap;
+import rekammedis.RMAsesmenKeperawatanHemodialisis;
 import rekammedis.RMAsesmenKeperawatanPerinatologi;
 import rekammedis.RMAsesmenKeperawatanPerioperatif;
 import rekammedis.RMAsesmenMedikAnakRanap;
@@ -253,6 +254,7 @@ public class PanelMenuUtamaB extends javax.swing.JDialog {
         BtnAsesmenObservasiHD = new widget.ButtonBig();
         BtnAsesmenAwalMedisHD = new widget.ButtonBig();
         BtnObservasiHemodialisis = new widget.ButtonBig();
+        BtnAsesmenAwalKeperawatanHD = new widget.ButtonBig();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1620,6 +1622,19 @@ public class PanelMenuUtamaB extends javax.swing.JDialog {
             }
         });
         FormMenu.add(BtnObservasiHemodialisis);
+
+        BtnAsesmenAwalKeperawatanHD.setForeground(new java.awt.Color(0, 0, 0));
+        BtnAsesmenAwalKeperawatanHD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/medical_record.png"))); // NOI18N
+        BtnAsesmenAwalKeperawatanHD.setText("<html><div style=\"text-align: center;\">Assesmen Awal Keperawatan<br>Pasien Hemodialisis</div></html>");
+        BtnAsesmenAwalKeperawatanHD.setIconTextGap(0);
+        BtnAsesmenAwalKeperawatanHD.setName("BtnAsesmenAwalKeperawatanHD"); // NOI18N
+        BtnAsesmenAwalKeperawatanHD.setPreferredSize(new java.awt.Dimension(200, 105));
+        BtnAsesmenAwalKeperawatanHD.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAsesmenAwalKeperawatanHDActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnAsesmenAwalKeperawatanHD);
 
         scrollMenu.setViewportView(FormMenu);
 
@@ -3255,11 +3270,28 @@ public class PanelMenuUtamaB extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnObservasiHemodialisisActionPerformed
 
+    private void BtnAsesmenAwalKeperawatanHDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAsesmenAwalKeperawatanHDActionPerformed
+        try {
+            setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMAsesmenKeperawatanHemodialisis form = new RMAsesmenKeperawatanHemodialisis(formUtama, false);
+            form.emptTeks();
+            form.isCek();
+            form.awalData();
+            formUtama.tampilkanDialogDiPanelUtama(form);
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Gagal membuka form " + BtnAsesmenAwalKeperawatanHD.getText() + ".\n" + e.getMessage());
+        } finally {
+            setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_BtnAsesmenAwalKeperawatanHDActionPerformed
+
     /**
     * @param args the command line arguments
     */    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.ButtonBig BtnAsesmenAwalKeperawatanHD;
     private widget.ButtonBig BtnAsesmenAwalMedisHD;
     private widget.ButtonBig BtnAsesmenMedikKebidanan;
     private widget.ButtonBig BtnAsesmenObservasiHD;
@@ -3848,13 +3880,18 @@ public class PanelMenuUtamaB extends javax.swing.JDialog {
             jmlmenu++;
         }
         
-        if (akses.gethemodialisa() && BtnAsesmenObservasiHD.getText().toLowerCase().trim().contains(cari)) {
-            FormMenu.add(BtnAsesmenObservasiHD);
+        if (akses.gethemodialisa() && BtnAsesmenAwalMedisHD.getText().toLowerCase().trim().contains(cari)) {
+            FormMenu.add(BtnAsesmenAwalMedisHD);
             jmlmenu++;
         }
         
-        if (akses.gethemodialisa() && BtnAsesmenAwalMedisHD.getText().toLowerCase().trim().contains(cari)) {
-            FormMenu.add(BtnAsesmenAwalMedisHD);
+        if (akses.gethemodialisa() && BtnAsesmenAwalKeperawatanHD.getText().toLowerCase().trim().contains(cari)) {
+            FormMenu.add(BtnAsesmenAwalKeperawatanHD);
+            jmlmenu++;
+        }
+        
+        if (akses.gethemodialisa() && BtnAsesmenObservasiHD.getText().toLowerCase().trim().contains(cari)) {
+            FormMenu.add(BtnAsesmenObservasiHD);
             jmlmenu++;
         }
         
@@ -4373,12 +4410,17 @@ public class PanelMenuUtamaB extends javax.swing.JDialog {
         }
         
         if (akses.gethemodialisa()== true) {
-            FormMenu.add(BtnAsesmenObservasiHD);
+            FormMenu.add(BtnAsesmenAwalMedisHD);
             jmlmenu++;
         }
         
         if (akses.gethemodialisa()== true) {
-            FormMenu.add(BtnAsesmenAwalMedisHD);
+            FormMenu.add(BtnAsesmenAwalKeperawatanHD);
+            jmlmenu++;
+        }
+        
+        if (akses.gethemodialisa()== true) {
+            FormMenu.add(BtnAsesmenObservasiHD);
             jmlmenu++;
         }
         

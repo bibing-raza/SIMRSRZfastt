@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 18/12/2026 17:30:48
+ Date: 20/12/2026 23:32:44
 */
 
 SET NAMES utf8mb4;
@@ -1163,7 +1163,7 @@ CREATE TABLE `asesmen_awal_keperawatan_hemodialisis`  (
   `indep_kontrol_bak` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `indep_ambulasi` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `indep_transfer` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `kesimpulan_index_barthel` varchar(200) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `keterangan_index` enum('-','0 (Tidak Mandiri)','5 (Kadang - kadang Mandiri)','10 (Mandiri)') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `cek_tgl_gizi` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `tgl_gizi` date NULL DEFAULT NULL,
   `mst` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,

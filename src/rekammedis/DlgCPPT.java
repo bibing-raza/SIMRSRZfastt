@@ -53,6 +53,8 @@ import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
 import laporan.DlgHasilPenunjangMedis;
 import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
+import permintaan.DlgPermintaanLabRAZA;
+import permintaan.DlgPermintaanRadiologi;
 import simrskhanza.DlgCariDiet;
 import simrskhanza.DlgCariDokter;
 import simrskhanza.DlgCariJumlahPemberianDiet;
@@ -1154,6 +1156,8 @@ public class DlgCPPT extends javax.swing.JDialog {
         MnInputDataKebidanan = new javax.swing.JMenuItem();
         MnLihatDataKebidanan = new javax.swing.JMenuItem();
         MnPemberianObat = new javax.swing.JMenuItem();
+        MnPermintaanLab = new javax.swing.JMenuItem();
+        MnPermintaanRadiologi = new javax.swing.JMenuItem();
         jPopupMenu2 = new javax.swing.JPopupMenu();
         MnCeklisFarmasi = new javax.swing.JMenuItem();
         MnPemberianDiet = new javax.swing.JMenuItem();
@@ -2188,6 +2192,36 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         jPopupMenu1.add(MnRMGawatDarurat);
 
+        MnPermintaanLab.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPermintaanLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPermintaanLab.setText("Permintaan Pemeriksaan Lab.");
+        MnPermintaanLab.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPermintaanLab.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPermintaanLab.setIconTextGap(5);
+        MnPermintaanLab.setName("MnPermintaanLab"); // NOI18N
+        MnPermintaanLab.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnPermintaanLab.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnPermintaanLabActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnPermintaanLab);
+
+        MnPermintaanRadiologi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPermintaanRadiologi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPermintaanRadiologi.setText("Permintaan Pemeriksaan Radiologi");
+        MnPermintaanRadiologi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPermintaanRadiologi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPermintaanRadiologi.setIconTextGap(5);
+        MnPermintaanRadiologi.setName("MnPermintaanRadiologi"); // NOI18N
+        MnPermintaanRadiologi.setPreferredSize(new java.awt.Dimension(230, 26));
+        MnPermintaanRadiologi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnPermintaanRadiologiActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnPermintaanRadiologi);
+
         jPopupMenu2.setName("jPopupMenu2"); // NOI18N
 
         MnCeklisFarmasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -2756,10 +2790,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelisi4.add(jLabel66);
 
         DTPCariA.setEditable(false);
-        DTPCariA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCariA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCariA.setDisplayFormat("dd-MM-yyyy");
         DTPCariA.setName("DTPCariA"); // NOI18N
-        DTPCariA.setOpaque(false);
         DTPCariA.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(DTPCariA);
 
@@ -2771,10 +2804,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelisi4.add(jLabel67);
 
         DTPCariB.setEditable(false);
-        DTPCariB.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCariB.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCariB.setDisplayFormat("dd-MM-yyyy");
         DTPCariB.setName("DTPCariB"); // NOI18N
-        DTPCariB.setOpaque(false);
         DTPCariB.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(DTPCariB);
 
@@ -2785,7 +2817,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel36.setRequestFocusEnabled(false);
         panelisi4.add(jLabel36);
 
-        TCari1.setForeground(new java.awt.Color(0, 0, 0));
         TCari1.setName("TCari1"); // NOI18N
         TCari1.setPreferredSize(new java.awt.Dimension(200, 23));
         TCari1.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2795,7 +2826,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelisi4.add(TCari1);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari1.setMnemonic('1');
         BtnCari1.setText("Tampilkan Data");
@@ -2814,7 +2844,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelisi4.add(BtnCari1);
 
-        BtnCopas.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopas.setMnemonic('U');
         BtnCopas.setText("Copy & Paste");
@@ -2828,7 +2857,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelisi4.add(BtnCopas);
 
-        BtnCloseIn1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn1.setMnemonic('U');
         BtnCloseIn1.setText("Tutup");
@@ -2866,7 +2894,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame27.add(jLabel42);
         jLabel42.setBounds(0, 10, 90, 23);
 
-        cmbJnsCppt.setForeground(new java.awt.Color(0, 0, 0));
         cmbJnsCppt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Inap", "IGD", "Ponek", "Semua" }));
         cmbJnsCppt.setName("cmbJnsCppt"); // NOI18N
         cmbJnsCppt.addActionListener(new java.awt.event.ActionListener() {
@@ -2883,17 +2910,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame27.add(jLabel47);
         jLabel47.setBounds(190, 10, 90, 23);
 
-        cmbSiftPetugas.setForeground(new java.awt.Color(0, 0, 0));
         cmbSiftPetugas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3", "Semua" }));
         cmbSiftPetugas.setName("cmbSiftPetugas"); // NOI18N
         internalFrame27.add(cmbSiftPetugas);
         cmbSiftPetugas.setBounds(287, 10, 65, 23);
 
         tglA.setEditable(false);
-        tglA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tglA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tglA.setDisplayFormat("dd-MM-yyyy");
         tglA.setName("tglA"); // NOI18N
-        tglA.setOpaque(false);
         tglA.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame27.add(tglA);
         tglA.setBounds(195, 38, 90, 23);
@@ -2906,15 +2931,13 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel49.setBounds(288, 38, 30, 23);
 
         tglB.setEditable(false);
-        tglB.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tglB.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tglB.setDisplayFormat("dd-MM-yyyy");
         tglB.setName("tglB"); // NOI18N
-        tglB.setOpaque(false);
         tglB.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame27.add(tglB);
         tglB.setBounds(322, 38, 90, 23);
 
-        cmbTanggal.setForeground(new java.awt.Color(0, 0, 0));
         cmbTanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Periode", "Per Tanggal" }));
         cmbTanggal.setName("cmbTanggal"); // NOI18N
         cmbTanggal.addActionListener(new java.awt.event.ActionListener() {
@@ -2957,13 +2980,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel65.setPreferredSize(new java.awt.Dimension(120, 23));
         internalFrame28.add(jLabel65);
 
-        cmbPilihCetak.setForeground(new java.awt.Color(0, 0, 0));
         cmbPilihCetak.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TTE (QR Code)", "TTD Basah" }));
         cmbPilihCetak.setName("cmbPilihCetak"); // NOI18N
         cmbPilihCetak.setPreferredSize(new java.awt.Dimension(105, 23));
         internalFrame28.add(cmbPilihCetak);
 
-        BtnCetakCPPT.setForeground(new java.awt.Color(0, 0, 0));
         BtnCetakCPPT.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PrinterSettings.png"))); // NOI18N
         BtnCetakCPPT.setMnemonic('U');
         BtnCetakCPPT.setText("Cetak CPPT");
@@ -2977,7 +2998,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame28.add(BtnCetakCPPT);
 
-        BtnCloseIn6.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn6.setMnemonic('U');
         BtnCloseIn6.setText("Tutup");
@@ -3005,7 +3025,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame11.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame11.setLayout(null);
 
-        BtnCloseIn7.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn7.setMnemonic('U');
         BtnCloseIn7.setText("Tutup");
@@ -3019,7 +3038,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame11.add(BtnCloseIn7);
         BtnCloseIn7.setBounds(150, 120, 90, 30);
 
-        BtnSimpanCeklis.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpanCeklis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpanCeklis.setMnemonic('U');
         BtnSimpanCeklis.setText("Simpan");
@@ -3035,7 +3053,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkDapatObat.setBackground(new java.awt.Color(255, 255, 250));
         ChkDapatObat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkDapatObat.setForeground(new java.awt.Color(0, 0, 0));
         ChkDapatObat.setText("Dapat Obat ");
         ChkDapatObat.setBorderPainted(true);
         ChkDapatObat.setBorderPaintedFlat(true);
@@ -3048,7 +3065,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkObatSesuai.setBackground(new java.awt.Color(255, 255, 250));
         ChkObatSesuai.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkObatSesuai.setForeground(new java.awt.Color(0, 0, 0));
         ChkObatSesuai.setText("Obat Sesuai");
         ChkObatSesuai.setBorderPainted(true);
         ChkObatSesuai.setBorderPaintedFlat(true);
@@ -3061,7 +3077,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkObatEfektif.setBackground(new java.awt.Color(255, 255, 250));
         ChkObatEfektif.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkObatEfektif.setForeground(new java.awt.Color(0, 0, 0));
         ChkObatEfektif.setText("Obat Efektif");
         ChkObatEfektif.setBorderPainted(true);
         ChkObatEfektif.setBorderPaintedFlat(true);
@@ -3074,7 +3089,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkObatAman.setBackground(new java.awt.Color(255, 255, 250));
         ChkObatAman.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkObatAman.setForeground(new java.awt.Color(0, 0, 0));
         ChkObatAman.setText("Obat Aman");
         ChkObatAman.setBorderPainted(true);
         ChkObatAman.setBorderPaintedFlat(true);
@@ -3087,7 +3101,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkSemua.setBackground(new java.awt.Color(255, 255, 250));
         ChkSemua.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkSemua.setForeground(new java.awt.Color(0, 0, 0));
         ChkSemua.setText("Conteng Semua");
         ChkSemua.setBorderPainted(true);
         ChkSemua.setBorderPaintedFlat(true);
@@ -3120,7 +3133,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame15.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame15.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        BtnPilihDiet.setForeground(new java.awt.Color(0, 0, 0));
         BtnPilihDiet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPilihDiet.setMnemonic('P');
         BtnPilihDiet.setText("Pilihan Diet");
@@ -3136,7 +3148,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame15.add(BtnPilihDiet);
 
-        BtnHapusPilihan.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPilihan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusPilihan.setMnemonic('H');
         BtnHapusPilihan.setText("Hapus Dipilih");
@@ -3152,7 +3163,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame15.add(BtnHapusPilihan);
 
-        BtnGanti.setForeground(new java.awt.Color(0, 0, 0));
         BtnGanti.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnGanti.setMnemonic('G');
         BtnGanti.setText("Ganti Dipilih");
@@ -3202,7 +3212,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame16.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame16.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        BtnSimpan1.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan1.setMnemonic('S');
         BtnSimpan1.setText("Simpan");
@@ -3221,7 +3230,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame16.add(BtnSimpan1);
 
-        BtnBatal1.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBatal1.setMnemonic('B');
         BtnBatal1.setText("Baru");
@@ -3240,7 +3248,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame16.add(BtnBatal1);
 
-        BtnKeluar1.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar1.setMnemonic('K');
         BtnKeluar1.setText("Keluar");
@@ -3267,7 +3274,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         cekWaktu.setBackground(new java.awt.Color(242, 242, 242));
         cekWaktu.setBorder(null);
-        cekWaktu.setForeground(new java.awt.Color(0, 0, 0));
         cekWaktu.setText("Semua Waktu Diet");
         cekWaktu.setBorderPainted(true);
         cekWaktu.setBorderPaintedFlat(true);
@@ -3296,7 +3302,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         cekDietPagi.setBackground(new java.awt.Color(242, 242, 242));
         cekDietPagi.setBorder(null);
-        cekDietPagi.setForeground(new java.awt.Color(0, 0, 0));
         cekDietPagi.setText("Diet Pagi");
         cekDietPagi.setBorderPainted(true);
         cekDietPagi.setBorderPaintedFlat(true);
@@ -3310,7 +3315,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         cekDietSiang.setBackground(new java.awt.Color(242, 242, 242));
         cekDietSiang.setBorder(null);
-        cekDietSiang.setForeground(new java.awt.Color(0, 0, 0));
         cekDietSiang.setText("Diet Siang");
         cekDietSiang.setBorderPainted(true);
         cekDietSiang.setBorderPaintedFlat(true);
@@ -3324,7 +3328,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         cekDietSore.setBackground(new java.awt.Color(242, 242, 242));
         cekDietSore.setBorder(null);
-        cekDietSore.setForeground(new java.awt.Color(0, 0, 0));
         cekDietSore.setText("Diet Sore");
         cekDietSore.setBorderPainted(true);
         cekDietSore.setBorderPaintedFlat(true);
@@ -3338,7 +3341,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         cekKemasan.setBackground(new java.awt.Color(242, 242, 242));
         cekKemasan.setBorder(null);
-        cekKemasan.setForeground(new java.awt.Color(0, 0, 0));
         cekKemasan.setText("Disajikan Seperti Biasa");
         cekKemasan.setBorderPainted(true);
         cekKemasan.setBorderPaintedFlat(true);
@@ -3368,10 +3370,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel29.setBounds(0, 40, 80, 23);
 
         DTPTgl.setEditable(false);
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
-        DTPTgl.setOpaque(false);
         DTPTgl.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 DTPTglKeyPressed(evt);
@@ -3401,13 +3402,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         nmdiet.setEditable(false);
-        nmdiet.setForeground(new java.awt.Color(0, 0, 0));
         nmdiet.setName("nmdiet"); // NOI18N
         panelGlass7.add(nmdiet);
         nmdiet.setBounds(197, 10, 200, 23);
 
         kddiet.setEditable(false);
-        kddiet.setForeground(new java.awt.Color(0, 0, 0));
         kddiet.setName("kddiet"); // NOI18N
         panelGlass7.add(kddiet);
         kddiet.setBounds(113, 10, 80, 23);
@@ -3419,7 +3418,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel46.setBounds(0, 37, 110, 23);
 
         jnsMakanan.setEditable(false);
-        jnsMakanan.setForeground(new java.awt.Color(0, 0, 0));
         jnsMakanan.setName("jnsMakanan"); // NOI18N
         panelGlass7.add(jnsMakanan);
         jnsMakanan.setBounds(113, 37, 283, 23);
@@ -3431,25 +3429,21 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel48.setBounds(0, 64, 110, 23);
 
         kdberi.setEditable(false);
-        kdberi.setForeground(new java.awt.Color(0, 0, 0));
         kdberi.setName("kdberi"); // NOI18N
         panelGlass7.add(kdberi);
         kdberi.setBounds(113, 64, 80, 23);
 
         jumlahBeri.setEditable(false);
-        jumlahBeri.setForeground(new java.awt.Color(0, 0, 0));
         jumlahBeri.setName("jumlahBeri"); // NOI18N
         panelGlass7.add(jumlahBeri);
         jumlahBeri.setBounds(197, 64, 130, 23);
 
-        cmbSatuan.setForeground(new java.awt.Color(0, 0, 0));
         cmbSatuan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-" }));
         cmbSatuan.setName("cmbSatuan"); // NOI18N
         cmbSatuan.setPreferredSize(new java.awt.Dimension(105, 23));
         panelGlass7.add(cmbSatuan);
         cmbSatuan.setBounds(332, 64, 65, 23);
 
-        btnDiet.setForeground(new java.awt.Color(0, 0, 0));
         btnDiet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiet.setMnemonic('X');
         btnDiet.setToolTipText("Alt+X");
@@ -3462,7 +3456,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass7.add(btnDiet);
         btnDiet.setBounds(400, 10, 28, 23);
 
-        btnJumlahBeri.setForeground(new java.awt.Color(0, 0, 0));
         btnJumlahBeri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnJumlahBeri.setMnemonic('X');
         btnJumlahBeri.setToolTipText("Alt+X");
@@ -3487,7 +3480,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass11.setPreferredSize(new java.awt.Dimension(44, 48));
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 9, 5));
 
-        BtnSimpan2.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan2.setMnemonic('S');
         BtnSimpan2.setText("Simpan");
@@ -3501,7 +3493,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass11.add(BtnSimpan2);
 
-        BtnEdit1.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnEdit1.setMnemonic('G');
         BtnEdit1.setText("Ganti");
@@ -3520,7 +3511,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass11.add(BtnEdit1);
 
-        BtnCloseIn3.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn3.setMnemonic('U');
         BtnCloseIn3.setText("Tutup");
@@ -3566,10 +3556,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel30.setPreferredSize(new java.awt.Dimension(60, 23));
         internalFrame17.add(jLabel30);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
-        DTPCari3.setOpaque(false);
         DTPCari3.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame17.add(DTPCari3);
 
@@ -3580,10 +3569,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel31.setPreferredSize(new java.awt.Dimension(23, 23));
         internalFrame17.add(jLabel31);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
-        DTPCari4.setOpaque(false);
         DTPCari4.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame17.add(DTPCari4);
 
@@ -3593,7 +3581,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel32.setPreferredSize(new java.awt.Dimension(60, 23));
         internalFrame17.add(jLabel32);
 
-        TCari2.setForeground(new java.awt.Color(0, 0, 0));
         TCari2.setName("TCari2"); // NOI18N
         TCari2.setPreferredSize(new java.awt.Dimension(250, 23));
         TCari2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3603,7 +3590,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame17.add(TCari2);
 
-        BtnCari2.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari2.setMnemonic('1');
         BtnCari2.setText("Tampilkan Data");
@@ -3622,7 +3608,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame17.add(BtnCari2);
 
-        BtnAll1.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAll1.setMnemonic('2');
         BtnAll1.setText("Semua Data");
@@ -3662,7 +3647,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame19.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame19.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 7, 9));
 
-        BtnHapusSampah.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusSampah.setMnemonic('U');
         BtnHapusSampah.setText("Hapus");
@@ -3676,7 +3660,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame19.add(BtnHapusSampah);
 
-        BtnRestor.setForeground(new java.awt.Color(0, 0, 0));
         BtnRestor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnRestor.setMnemonic('U');
         BtnRestor.setText("Restore");
@@ -3690,7 +3673,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame19.add(BtnRestor);
 
-        BtnCloseIn10.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn10.setMnemonic('U');
         BtnCloseIn10.setText("Tutup");
@@ -3776,10 +3758,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel43.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass12.add(jLabel43);
 
-        tgl1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tgl1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tgl1.setDisplayFormat("dd-MM-yyyy");
         tgl1.setName("tgl1"); // NOI18N
-        tgl1.setOpaque(false);
         tgl1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass12.add(tgl1);
 
@@ -3790,14 +3771,12 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel44.setPreferredSize(new java.awt.Dimension(25, 23));
         panelGlass12.add(jLabel44);
 
-        tgl2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tgl2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tgl2.setDisplayFormat("dd-MM-yyyy");
         tgl2.setName("tgl2"); // NOI18N
-        tgl2.setOpaque(false);
         tgl2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass12.add(tgl2);
 
-        BtnCari3.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari3.setMnemonic('2');
         BtnCari3.setText("Tampilkan Data");
@@ -3821,13 +3800,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel45.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass12.add(jLabel45);
 
-        cmbTujuanPaste.setForeground(new java.awt.Color(0, 0, 0));
         cmbTujuanPaste.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Hasil Pemeriksaan", "Instruksi Nakes" }));
         cmbTujuanPaste.setName("cmbTujuanPaste"); // NOI18N
         cmbTujuanPaste.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass12.add(cmbTujuanPaste);
 
-        BtnCopas1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopas1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopas1.setMnemonic('U');
         BtnCopas1.setText("Copy & Paste");
@@ -3841,7 +3818,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass12.add(BtnCopas1);
 
-        BtnCloseIn4.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn4.setMnemonic('U');
         BtnCloseIn4.setText("Tutup");
@@ -3887,7 +3863,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel52.setPreferredSize(new java.awt.Dimension(60, 23));
         internalFrame34.add(jLabel52);
 
-        TCari5.setForeground(new java.awt.Color(0, 0, 0));
         TCari5.setName("TCari5"); // NOI18N
         TCari5.setPreferredSize(new java.awt.Dimension(250, 23));
         TCari5.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3897,7 +3872,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame34.add(TCari5);
 
-        BtnCari7.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari7.setMnemonic('1');
         BtnCari7.setText("Tampilkan Data");
@@ -3939,7 +3913,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkDokumen1.setBackground(new java.awt.Color(255, 255, 250));
         ChkDokumen1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkDokumen1.setForeground(new java.awt.Color(0, 0, 0));
         ChkDokumen1.setText("Semua Dokumen Penunjang Medis");
         ChkDokumen1.setBorderPainted(true);
         ChkDokumen1.setBorderPaintedFlat(true);
@@ -3955,7 +3928,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame35.add(ChkDokumen1);
 
-        BtnHapusFile.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusFile.setMnemonic('D');
         BtnHapusFile.setText("Setuju Dihapus");
@@ -3969,7 +3941,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame35.add(BtnHapusFile);
 
-        BtnKeluar2.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar2.setMnemonic('K');
         BtnKeluar2.setText("Keluar");
@@ -4014,7 +3985,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame37.setWarnaBawah(new java.awt.Color(240, 245, 235));
         internalFrame37.setLayout(null);
 
-        BtnCloseIn9.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn9.setMnemonic('U');
         BtnCloseIn9.setText("Tutup");
@@ -4028,7 +3998,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame37.add(BtnCloseIn9);
         BtnCloseIn9.setBounds(410, 30, 100, 30);
 
-        BtnSimpan7.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan7.setMnemonic('S');
         BtnSimpan7.setText("Simpan");
@@ -4048,7 +4017,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame37.add(jLabel69);
         jLabel69.setBounds(0, 32, 150, 23);
 
-        cmbRM.setForeground(new java.awt.Color(0, 0, 0));
         cmbRM.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "FISIOTERAPI", "OKUPASI TERAPI", "TERAPI WICARA" }));
         cmbRM.setName("cmbRM"); // NOI18N
         internalFrame37.add(cmbRM);
@@ -4066,7 +4034,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame38.setWarnaBawah(new java.awt.Color(245, 250, 240));
         internalFrame38.setLayout(null);
 
-        BtnCloseIn11.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
         BtnCloseIn11.setMnemonic('U');
         BtnCloseIn11.setText("Tutup");
@@ -4080,7 +4047,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame38.add(BtnCloseIn11);
         BtnCloseIn11.setBounds(480, 60, 100, 30);
 
-        BtnSimpan6.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan6.setMnemonic('S');
         BtnSimpan6.setText("Simpan");
@@ -4101,18 +4067,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel60.setBounds(0, 32, 77, 23);
 
         kddpjp1.setEditable(false);
-        kddpjp1.setForeground(new java.awt.Color(0, 0, 0));
         kddpjp1.setName("kddpjp1"); // NOI18N
         internalFrame38.add(kddpjp1);
         kddpjp1.setBounds(81, 32, 100, 23);
 
         nmdpjp1.setEditable(false);
-        nmdpjp1.setForeground(new java.awt.Color(0, 0, 0));
         nmdpjp1.setName("nmdpjp1"); // NOI18N
         internalFrame38.add(nmdpjp1);
         nmdpjp1.setBounds(183, 32, 380, 23);
 
-        btnDPJP.setForeground(new java.awt.Color(0, 0, 0));
         btnDPJP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDPJP.setMnemonic('7');
         btnDPJP.setToolTipText("ALt+7");
@@ -4128,7 +4091,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         WindowDPJPranap.getContentPane().add(internalFrame38, java.awt.BorderLayout.CENTER);
 
         TKd.setEditable(false);
-        TKd.setForeground(new java.awt.Color(0, 0, 0));
         TKd.setName("TKd"); // NOI18N
 
         TabTindakanPencegahan.setBackground(new java.awt.Color(255, 255, 254));
@@ -4292,29 +4254,25 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(jLabel8);
         jLabel8.setBounds(0, 38, 180, 23);
 
-        tglCppt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tglCppt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tglCppt.setDisplayFormat("dd-MM-yyyy");
         tglCppt.setName("tglCppt"); // NOI18N
-        tglCppt.setOpaque(false);
         tglCppt.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame7.add(tglCppt);
         tglCppt.setBounds(185, 38, 90, 23);
 
         TNoRw.setEditable(false);
-        TNoRw.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw.setName("TNoRw"); // NOI18N
         internalFrame7.add(TNoRw);
         TNoRw.setBounds(185, 10, 122, 23);
 
         TNoRm.setEditable(false);
-        TNoRm.setForeground(new java.awt.Color(0, 0, 0));
         TNoRm.setName("TNoRm"); // NOI18N
         internalFrame7.add(TNoRm);
         TNoRm.setBounds(312, 10, 70, 23);
 
         ChkJam.setBackground(new java.awt.Color(255, 255, 250));
         ChkJam.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkJam.setForeground(new java.awt.Color(0, 0, 0));
         ChkJam.setText("Jam CPPT :");
         ChkJam.setBorderPainted(true);
         ChkJam.setBorderPaintedFlat(true);
@@ -4331,7 +4289,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(ChkJam);
         ChkJam.setBounds(275, 38, 90, 23);
 
-        cmbJam.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam.setName("cmbJam"); // NOI18N
         cmbJam.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4342,7 +4299,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(cmbJam);
         cmbJam.setBounds(371, 38, 45, 23);
 
-        cmbMnt.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt.setName("cmbMnt"); // NOI18N
         cmbMnt.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4353,7 +4309,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(cmbMnt);
         cmbMnt.setBounds(422, 38, 45, 23);
 
-        cmbDtk.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk.setName("cmbDtk"); // NOI18N
         cmbDtk.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4370,7 +4325,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(jLabel24);
         jLabel24.setBounds(525, 38, 80, 23);
 
-        cmbSift.setForeground(new java.awt.Color(0, 0, 0));
         cmbSift.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3" }));
         cmbSift.setName("cmbSift"); // NOI18N
         cmbSift.addActionListener(new java.awt.event.ActionListener() {
@@ -4382,7 +4336,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         cmbSift.setBounds(612, 38, 40, 23);
 
         TPasien.setEditable(false);
-        TPasien.setForeground(new java.awt.Color(0, 0, 0));
         TPasien.setName("TPasien"); // NOI18N
         internalFrame7.add(TPasien);
         TPasien.setBounds(386, 10, 407, 23);
@@ -4393,7 +4346,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame7.add(jLabel34);
         jLabel34.setBounds(655, 38, 50, 23);
 
-        cmbSoap.setForeground(new java.awt.Color(0, 0, 0));
         cmbSoap.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Pilihan 1", "Pilihan 2" }));
         cmbSoap.setName("cmbSoap"); // NOI18N
         cmbSoap.addActionListener(new java.awt.event.ActionListener() {
@@ -4472,7 +4424,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(scrollPane3);
         scrollPane3.setBounds(185, 295, 630, 182);
 
-        BtnHasil.setForeground(new java.awt.Color(0, 0, 0));
         BtnHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnHasil.setMnemonic('2');
         BtnHasil.setText("Template");
@@ -4487,7 +4438,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(BtnHasil);
         BtnHasil.setBounds(825, 10, 100, 23);
 
-        BtnInstruksi.setForeground(new java.awt.Color(0, 0, 0));
         BtnInstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnInstruksi.setMnemonic('2');
         BtnInstruksi.setText("Template");
@@ -4502,7 +4452,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(BtnInstruksi);
         BtnInstruksi.setBounds(825, 295, 100, 23);
 
-        BtnUlangiHasil.setForeground(new java.awt.Color(0, 0, 0));
         BtnUlangiHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnUlangiHasil.setMnemonic('2');
         BtnUlangiHasil.setText("Ulangi");
@@ -4517,7 +4466,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(BtnUlangiHasil);
         BtnUlangiHasil.setBounds(825, 40, 100, 23);
 
-        BtnUlangiInstruksi.setForeground(new java.awt.Color(0, 0, 0));
         BtnUlangiInstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnUlangiInstruksi.setMnemonic('2');
         BtnUlangiInstruksi.setText("Ulangi");
@@ -4532,7 +4480,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(BtnUlangiInstruksi);
         BtnUlangiInstruksi.setBounds(825, 325, 100, 23);
 
-        BtnPasteHasil.setForeground(new java.awt.Color(0, 0, 0));
         BtnPasteHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnPasteHasil.setMnemonic('L');
         BtnPasteHasil.setText("Paste");
@@ -4547,7 +4494,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame4.add(BtnPasteHasil);
         BtnPasteHasil.setBounds(825, 70, 100, 23);
 
-        BtnPasteInstruksi.setForeground(new java.awt.Color(0, 0, 0));
         BtnPasteInstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnPasteInstruksi.setMnemonic('L');
         BtnPasteInstruksi.setText("Paste");
@@ -4681,18 +4627,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel3.setBounds(0, 8, 180, 23);
 
         kddpjp.setEditable(false);
-        kddpjp.setForeground(new java.awt.Color(0, 0, 0));
         kddpjp.setName("kddpjp"); // NOI18N
         internalFrame20.add(kddpjp);
         kddpjp.setBounds(186, 8, 130, 23);
 
         nmdpjp.setEditable(false);
-        nmdpjp.setForeground(new java.awt.Color(0, 0, 0));
         nmdpjp.setName("nmdpjp"); // NOI18N
         internalFrame20.add(nmdpjp);
         nmdpjp.setBounds(320, 8, 360, 23);
 
-        BtnDPJP.setForeground(new java.awt.Color(0, 0, 0));
         BtnDPJP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDPJP.setMnemonic('1');
         BtnDPJP.setToolTipText("Alt+1");
@@ -4705,7 +4648,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnDPJP);
         BtnDPJP.setBounds(684, 8, 28, 23);
 
-        BtnHapusDPJP.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusDPJP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusDPJP.setToolTipText("Hapus DPJP Utama");
         BtnHapusDPJP.setName("BtnHapusDPJP"); // NOI18N
@@ -4718,7 +4660,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnHapusDPJP);
         BtnHapusDPJP.setBounds(721, 8, 28, 23);
 
-        BtnHapusKonsulen.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusKonsulen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusKonsulen.setToolTipText("Hapus DPJP Konsulen");
         BtnHapusKonsulen.setName("BtnHapusKonsulen"); // NOI18N
@@ -4731,7 +4672,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnHapusKonsulen);
         BtnHapusKonsulen.setBounds(721, 36, 28, 23);
 
-        BtnDPJPLain.setForeground(new java.awt.Color(0, 0, 0));
         BtnDPJPLain.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDPJPLain.setMnemonic('1');
         BtnDPJPLain.setToolTipText("Alt+1");
@@ -4745,7 +4685,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         BtnDPJPLain.setBounds(684, 36, 28, 23);
 
         nmDPJPlainya.setEditable(false);
-        nmDPJPlainya.setForeground(new java.awt.Color(0, 0, 0));
         nmDPJPlainya.setName("nmDPJPlainya"); // NOI18N
         internalFrame20.add(nmDPJPlainya);
         nmDPJPlainya.setBounds(370, 36, 310, 23);
@@ -4756,7 +4695,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(jLabel18);
         jLabel18.setBounds(274, 36, 90, 23);
 
-        cmbBagian.setForeground(new java.awt.Color(0, 0, 0));
         cmbBagian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Dokter IGD", "DPJP (K)", "PPA", "DPJP", "DPJP Raber" }));
         cmbBagian.setName("cmbBagian"); // NOI18N
         cmbBagian.addActionListener(new java.awt.event.ActionListener() {
@@ -4779,7 +4717,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(jLabel4);
         jLabel4.setBounds(0, 64, 180, 23);
 
-        cmbPPA.setForeground(new java.awt.Color(0, 0, 0));
         cmbPPA.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Perawat", "Bidan", "Apoteker", "Nutrisionis", "Fisioterapis", "Dokter IRNA", "DPJP", "DPJP Raber" }));
         cmbPPA.setName("cmbPPA"); // NOI18N
         cmbPPA.addActionListener(new java.awt.event.ActionListener() {
@@ -4797,12 +4734,10 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel16.setBounds(280, 64, 70, 23);
 
         nmppa.setEditable(false);
-        nmppa.setForeground(new java.awt.Color(0, 0, 0));
         nmppa.setName("nmppa"); // NOI18N
         internalFrame20.add(nmppa);
         nmppa.setBounds(355, 64, 325, 23);
 
-        BtnPPA.setForeground(new java.awt.Color(0, 0, 0));
         BtnPPA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPPA.setMnemonic('1');
         BtnPPA.setToolTipText("Alt+1");
@@ -4815,7 +4750,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnPPA);
         BtnPPA.setBounds(684, 64, 28, 23);
 
-        BtnHapusPPA.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPPA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusPPA.setToolTipText("Hapus Nama PPA");
         BtnHapusPPA.setName("BtnHapusPPA"); // NOI18N
@@ -4830,7 +4764,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkSamaPPA.setBackground(new java.awt.Color(255, 255, 250));
         ChkSamaPPA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkSamaPPA.setForeground(new java.awt.Color(0, 0, 0));
         ChkSamaPPA.setText("Sama Dengan Petugas PPA");
         ChkSamaPPA.setBorderPainted(true);
         ChkSamaPPA.setBorderPaintedFlat(true);
@@ -4847,7 +4780,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(ChkSamaPPA);
         ChkSamaPPA.setBounds(520, 92, 160, 23);
 
-        cmbDtk1.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk1.setName("cmbDtk1"); // NOI18N
         cmbDtk1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4858,7 +4790,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(cmbDtk1);
         cmbDtk1.setBounds(458, 92, 45, 23);
 
-        cmbMnt1.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt1.setName("cmbMnt1"); // NOI18N
         cmbMnt1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4869,7 +4800,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(cmbMnt1);
         cmbMnt1.setBounds(406, 92, 45, 23);
 
-        cmbJam1.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam1.setName("cmbJam1"); // NOI18N
         cmbJam1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4886,7 +4816,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(jLabel20);
         jLabel20.setBounds(250, 92, 100, 23);
 
-        cmbSertim.setForeground(new java.awt.Color(0, 0, 0));
         cmbSertim.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Ya", "Tidak" }));
         cmbSertim.setName("cmbSertim"); // NOI18N
         cmbSertim.addActionListener(new java.awt.event.ActionListener() {
@@ -4910,18 +4839,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel22.setBounds(0, 120, 180, 23);
 
         nipSerah.setEditable(false);
-        nipSerah.setForeground(new java.awt.Color(0, 0, 0));
         nipSerah.setName("nipSerah"); // NOI18N
         internalFrame20.add(nipSerah);
         nipSerah.setBounds(186, 120, 130, 23);
 
         nmSerah.setEditable(false);
-        nmSerah.setForeground(new java.awt.Color(0, 0, 0));
         nmSerah.setName("nmSerah"); // NOI18N
         internalFrame20.add(nmSerah);
         nmSerah.setBounds(320, 120, 360, 23);
 
-        BtnSerah.setForeground(new java.awt.Color(0, 0, 0));
         BtnSerah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnSerah.setMnemonic('1');
         BtnSerah.setToolTipText("Alt+1");
@@ -4934,7 +4860,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnSerah);
         BtnSerah.setBounds(684, 120, 28, 23);
 
-        BtnHapusSerah.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusSerah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusSerah.setToolTipText("Hapus Nama Petugas Yang Menyerahkan");
         BtnHapusSerah.setName("BtnHapusSerah"); // NOI18N
@@ -4947,7 +4872,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnHapusSerah);
         BtnHapusSerah.setBounds(721, 120, 28, 23);
 
-        BtnHapusTerima.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusTerima.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusTerima.setToolTipText("Hapus Nama Petugas Yang Menerima");
         BtnHapusTerima.setName("BtnHapusTerima"); // NOI18N
@@ -4960,7 +4884,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame20.add(BtnHapusTerima);
         BtnHapusTerima.setBounds(721, 148, 28, 23);
 
-        BtnTerima.setForeground(new java.awt.Color(0, 0, 0));
         BtnTerima.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnTerima.setMnemonic('1');
         BtnTerima.setToolTipText("Alt+1");
@@ -4974,13 +4897,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         BtnTerima.setBounds(684, 148, 28, 23);
 
         nmTerima.setEditable(false);
-        nmTerima.setForeground(new java.awt.Color(0, 0, 0));
         nmTerima.setName("nmTerima"); // NOI18N
         internalFrame20.add(nmTerima);
         nmTerima.setBounds(320, 148, 360, 23);
 
         nipTerima.setEditable(false);
-        nipTerima.setForeground(new java.awt.Color(0, 0, 0));
         nipTerima.setName("nipTerima"); // NOI18N
         internalFrame20.add(nipTerima);
         nipTerima.setBounds(186, 148, 130, 23);
@@ -4992,7 +4913,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel23.setBounds(0, 148, 180, 23);
 
         chkDpjp.setBackground(new java.awt.Color(242, 242, 242));
-        chkDpjp.setForeground(new java.awt.Color(0, 0, 0));
         chkDpjp.setText("Saya Sendiri");
         chkDpjp.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkDpjp.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -5034,10 +4954,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel35.setBounds(0, 8, 120, 23);
 
         tglLapor.setEditable(false);
-        tglLapor.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tglLapor.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tglLapor.setDisplayFormat("dd-MM-yyyy");
         tglLapor.setName("tglLapor"); // NOI18N
-        tglLapor.setOpaque(false);
         tglLapor.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame23.add(tglLapor);
         tglLapor.setBounds(127, 8, 90, 23);
@@ -5048,7 +4967,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(jLabel37);
         jLabel37.setBounds(218, 8, 100, 23);
 
-        cmbJam2.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam2.setName("cmbJam2"); // NOI18N
         cmbJam2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5059,7 +4977,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(cmbJam2);
         cmbJam2.setBounds(325, 8, 45, 23);
 
-        cmbMnt2.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt2.setName("cmbMnt2"); // NOI18N
         cmbMnt2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5070,7 +4987,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(cmbMnt2);
         cmbMnt2.setBounds(376, 8, 45, 23);
 
-        cmbDtk2.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk2.setName("cmbDtk2"); // NOI18N
         cmbDtk2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5088,10 +5004,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel38.setBounds(0, 36, 120, 23);
 
         tglVerifikasi.setEditable(false);
-        tglVerifikasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        tglVerifikasi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         tglVerifikasi.setDisplayFormat("dd-MM-yyyy");
         tglVerifikasi.setName("tglVerifikasi"); // NOI18N
-        tglVerifikasi.setOpaque(false);
         tglVerifikasi.setPreferredSize(new java.awt.Dimension(90, 23));
         internalFrame23.add(tglVerifikasi);
         tglVerifikasi.setBounds(127, 36, 90, 23);
@@ -5102,7 +5017,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(jLabel39);
         jLabel39.setBounds(218, 36, 100, 23);
 
-        cmbJam3.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam3.setName("cmbJam3"); // NOI18N
         cmbJam3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5113,7 +5027,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(cmbJam3);
         cmbJam3.setBounds(325, 36, 45, 23);
 
-        cmbMnt3.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt3.setName("cmbMnt3"); // NOI18N
         cmbMnt3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5124,7 +5037,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(cmbMnt3);
         cmbMnt3.setBounds(376, 36, 45, 23);
 
-        cmbDtk3.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk3.setName("cmbDtk3"); // NOI18N
         cmbDtk3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -5142,18 +5054,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel40.setBounds(0, 64, 120, 23);
 
         nipPetugasKonfir.setEditable(false);
-        nipPetugasKonfir.setForeground(new java.awt.Color(0, 0, 0));
         nipPetugasKonfir.setName("nipPetugasKonfir"); // NOI18N
         internalFrame23.add(nipPetugasKonfir);
         nipPetugasKonfir.setBounds(127, 64, 130, 23);
 
         nmPetugasKonfir.setEditable(false);
-        nmPetugasKonfir.setForeground(new java.awt.Color(0, 0, 0));
         nmPetugasKonfir.setName("nmPetugasKonfir"); // NOI18N
         internalFrame23.add(nmPetugasKonfir);
         nmPetugasKonfir.setBounds(260, 64, 360, 23);
 
-        BtnPetugasKonfir.setForeground(new java.awt.Color(0, 0, 0));
         BtnPetugasKonfir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPetugasKonfir.setMnemonic('1');
         BtnPetugasKonfir.setToolTipText("Alt+1");
@@ -5166,7 +5075,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(BtnPetugasKonfir);
         BtnPetugasKonfir.setBounds(620, 64, 28, 23);
 
-        BtnHapusPetugasKonfir.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPetugasKonfir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusPetugasKonfir.setToolTipText("Hapus Nama Petugas Yang Menyerahkan");
         BtnHapusPetugasKonfir.setName("BtnHapusPetugasKonfir"); // NOI18N
@@ -5186,18 +5094,15 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel41.setBounds(0, 92, 120, 23);
 
         nipKonfirDpjp.setEditable(false);
-        nipKonfirDpjp.setForeground(new java.awt.Color(0, 0, 0));
         nipKonfirDpjp.setName("nipKonfirDpjp"); // NOI18N
         internalFrame23.add(nipKonfirDpjp);
         nipKonfirDpjp.setBounds(127, 92, 130, 23);
 
         nmKonfirDpjp.setEditable(false);
-        nmKonfirDpjp.setForeground(new java.awt.Color(0, 0, 0));
         nmKonfirDpjp.setName("nmKonfirDpjp"); // NOI18N
         internalFrame23.add(nmKonfirDpjp);
         nmKonfirDpjp.setBounds(260, 92, 360, 23);
 
-        BtnKonfirDpjp.setForeground(new java.awt.Color(0, 0, 0));
         BtnKonfirDpjp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKonfirDpjp.setMnemonic('1');
         BtnKonfirDpjp.setToolTipText("Alt+1");
@@ -5210,7 +5115,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame23.add(BtnKonfirDpjp);
         BtnKonfirDpjp.setBounds(620, 92, 28, 23);
 
-        BtnHapusKonfirDpjp.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusKonfirDpjp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusKonfirDpjp.setToolTipText("Hapus Nama Petugas Yang Menyerahkan");
         BtnHapusKonfirDpjp.setName("BtnHapusKonfirDpjp"); // NOI18N
@@ -5232,7 +5136,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         internalFrame24.setPreferredSize(new java.awt.Dimension(0, 44));
         internalFrame24.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 9, 9));
 
-        BtnSimpan3.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan3.setMnemonic('S');
         BtnSimpan3.setText("Simpan Konf.");
@@ -5247,7 +5150,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame24.add(BtnSimpan3);
 
-        BtnBatal2.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBatal2.setMnemonic('B');
         BtnBatal2.setText("Konf. Baru");
@@ -5262,7 +5164,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame24.add(BtnBatal2);
 
-        BtnHapus1.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus1.setMnemonic('H');
         BtnHapus1.setText("Hapus Konf.");
@@ -5277,7 +5178,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame24.add(BtnHapus1);
 
-        BtnEdit2.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnEdit2.setMnemonic('G');
         BtnEdit2.setText("Ganti Konf.");
@@ -5292,7 +5192,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         internalFrame24.add(BtnEdit2);
 
-        BtnLihatKon.setForeground(new java.awt.Color(0, 0, 0));
         BtnLihatKon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnLihatKon.setMnemonic('G');
         BtnLihatKon.setText("Lihat Konf.");
@@ -5355,7 +5254,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 47));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
@@ -5369,7 +5267,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnSimpan);
 
-        BtnBatal.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
         BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
@@ -5383,7 +5280,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnBatal);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
@@ -5397,7 +5293,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnEdit.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
@@ -5411,7 +5306,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnEdit);
 
-        BtnPrint.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
@@ -5425,7 +5319,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnPrint);
 
-        BtnNotepad2.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad2.setMnemonic('N');
         BtnNotepad2.setText("Notepad");
@@ -5439,7 +5332,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnNotepad2);
 
-        BtnResep.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep.setMnemonic('R');
         BtnResep.setText("Resep Obat");
@@ -5453,7 +5345,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnResep);
 
-        BtnResume.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume.setMnemonic('P');
         BtnResume.setText("Ringkasan Pulang / Resume");
@@ -5467,7 +5358,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnResume);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -5549,10 +5439,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass10.add(jLabel19);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass10.add(DTPCari1);
 
@@ -5563,10 +5452,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass10.add(jLabel21);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass10.add(DTPCari2);
 
@@ -5576,7 +5464,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel15);
 
-        cmbRawat.setForeground(new java.awt.Color(0, 0, 0));
         cmbRawat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "R. Jalan", "R. Inap", "Semua" }));
         cmbRawat.setName("cmbRawat"); // NOI18N
         cmbRawat.setPreferredSize(new java.awt.Dimension(77, 23));
@@ -5593,7 +5480,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(45, 23));
         panelGlass10.add(jLabel25);
 
-        cmbSiftCppt.setForeground(new java.awt.Color(0, 0, 0));
         cmbSiftCppt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3", "Semua" }));
         cmbSiftCppt.setName("cmbSiftCppt"); // NOI18N
         cmbSiftCppt.setPreferredSize(new java.awt.Dimension(65, 23));
@@ -5605,7 +5491,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel6);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(250, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -5615,7 +5500,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass10.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari.setMnemonic('1');
         BtnCari.setText("Tampilkan Data");
@@ -5634,7 +5518,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass10.add(BtnCari);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAll.setMnemonic('2');
         BtnAll.setText("Semua Data");
@@ -5672,7 +5555,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass24.setPreferredSize(new java.awt.Dimension(44, 47));
         panelGlass24.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnNotepad.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad.setMnemonic('N');
         BtnNotepad.setText("Notepad");
@@ -5686,7 +5568,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass24.add(BtnNotepad);
 
-        BtnHapus4.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus4.setMnemonic('H');
         BtnHapus4.setText("Hapus");
@@ -5700,7 +5581,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass24.add(BtnHapus4);
 
-        BtnPrint1.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint1.setMnemonic('T');
         BtnPrint1.setText("Cetak");
@@ -5714,7 +5594,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass24.add(BtnPrint1);
 
-        BtnResep1.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep1.setMnemonic('R');
         BtnResep1.setText("Resep Obat");
@@ -5728,7 +5607,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass24.add(BtnResep1);
 
-        BtnResume1.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume1.setMnemonic('P');
         BtnResume1.setText("Ringkasan Pulang / Resume");
@@ -5742,7 +5620,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass24.add(BtnResume1);
 
-        BtnKeluar3.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar3.setMnemonic('K');
         BtnKeluar3.setText("Keluar");
@@ -5777,26 +5654,22 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass13.add(jLabel14);
 
         TNoRw1.setEditable(false);
-        TNoRw1.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw1.setName("TNoRw1"); // NOI18N
         TNoRw1.setPreferredSize(new java.awt.Dimension(122, 24));
         panelGlass13.add(TNoRw1);
 
         TNoRm1.setEditable(false);
-        TNoRm1.setForeground(new java.awt.Color(0, 0, 0));
         TNoRm1.setName("TNoRm1"); // NOI18N
         TNoRm1.setPreferredSize(new java.awt.Dimension(70, 24));
         panelGlass13.add(TNoRm1);
 
         TPasien1.setEditable(false);
-        TPasien1.setForeground(new java.awt.Color(0, 0, 0));
         TPasien1.setName("TPasien1"); // NOI18N
         TPasien1.setPreferredSize(new java.awt.Dimension(407, 24));
         panelGlass13.add(TPasien1);
 
         chkTampilkanQr.setBackground(new java.awt.Color(255, 255, 250));
         chkTampilkanQr.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        chkTampilkanQr.setForeground(new java.awt.Color(0, 0, 0));
         chkTampilkanQr.setText("Verifikasi CPPT Ditampilkan Dengan TTE Qrcode");
         chkTampilkanQr.setBorderPainted(true);
         chkTampilkanQr.setBorderPaintedFlat(true);
@@ -5864,7 +5737,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass25.setPreferredSize(new java.awt.Dimension(44, 47));
         panelGlass25.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnNotepad1.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad1.setMnemonic('N');
         BtnNotepad1.setText("Notepad");
@@ -5878,7 +5750,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass25.add(BtnNotepad1);
 
-        BtnPrint2.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint2.setMnemonic('T');
         BtnPrint2.setText("Cetak");
@@ -5892,7 +5763,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass25.add(BtnPrint2);
 
-        BtnResep2.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep2.setMnemonic('R');
         BtnResep2.setText("Resep Obat");
@@ -5906,7 +5776,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass25.add(BtnResep2);
 
-        BtnResume2.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume2.setMnemonic('P');
         BtnResume2.setText("Ringkasan Pulang / Resume");
@@ -5920,7 +5789,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass25.add(BtnResume2);
 
-        BtnKeluar4.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar4.setMnemonic('K');
         BtnKeluar4.setText("Keluar");
@@ -5994,7 +5862,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel53.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel53);
 
-        TCari3.setForeground(new java.awt.Color(0, 0, 0));
         TCari3.setName("TCari3"); // NOI18N
         TCari3.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari3.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -6010,13 +5877,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel54.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel54);
 
-        cmbHlm.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm.setName("cmbHlm"); // NOI18N
         cmbHlm.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(cmbHlm);
 
-        BtnCari4.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari4.setMnemonic('6');
         BtnCari4.setText("Tampilkan Data");
@@ -6098,7 +5963,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass16.setPreferredSize(new java.awt.Dimension(55, 47));
         panelGlass16.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnConteng.setForeground(new java.awt.Color(0, 0, 0));
         BtnConteng.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
         BtnConteng.setMnemonic('G');
         BtnConteng.setText("Conteng Semua");
@@ -6112,7 +5976,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnConteng);
 
-        BtnHapus2.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapus2.setMnemonic('M');
         BtnHapus2.setText("Hapus Conteng");
@@ -6126,7 +5989,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnHapus2);
 
-        BtnCopy.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopy.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopy.setMnemonic('U');
         BtnCopy.setText("Copy Hasil");
@@ -6140,7 +6002,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnCopy);
 
-        BtnUlangiCopyLab.setForeground(new java.awt.Color(0, 0, 0));
         BtnUlangiCopyLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnUlangiCopyLab.setMnemonic('U');
         BtnUlangiCopyLab.setText("Ulangi Copy Hasil");
@@ -6154,7 +6015,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnUlangiCopyLab);
 
-        BtnNotepad3.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad3.setMnemonic('N');
         BtnNotepad3.setText("Notepad");
@@ -6168,7 +6028,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnNotepad3);
 
-        BtnResep3.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep3.setMnemonic('R');
         BtnResep3.setText("Resep Obat");
@@ -6182,7 +6041,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnResep3);
 
-        BtnResume3.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume3.setMnemonic('P');
         BtnResume3.setText("Ringkasan Pulang / Resume");
@@ -6196,7 +6054,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass16.add(BtnResume3);
 
-        BtnKeluar5.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar5.setMnemonic('K');
         BtnKeluar5.setText("Keluar");
@@ -6270,7 +6127,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel55.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass17.add(jLabel55);
 
-        TCari4.setForeground(new java.awt.Color(0, 0, 0));
         TCari4.setName("TCari4"); // NOI18N
         TCari4.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari4.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -6286,13 +6142,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel56.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass17.add(jLabel56);
 
-        cmbHlm1.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm1.setName("cmbHlm1"); // NOI18N
         cmbHlm1.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass17.add(cmbHlm1);
 
-        BtnCari5.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari5.setMnemonic('6');
         BtnCari5.setText("Tampilkan Data");
@@ -6332,7 +6186,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass14.setPreferredSize(new java.awt.Dimension(55, 47));
         panelGlass14.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnCopy1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopy1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
         BtnCopy1.setMnemonic('U');
         BtnCopy1.setText("Copy Hasil");
@@ -6346,7 +6199,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass14.add(BtnCopy1);
 
-        BtnUlangiCopyRad.setForeground(new java.awt.Color(0, 0, 0));
         BtnUlangiCopyRad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnUlangiCopyRad.setMnemonic('U');
         BtnUlangiCopyRad.setText("Ulangi Copy Hasil");
@@ -6360,7 +6212,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass14.add(BtnUlangiCopyRad);
 
-        BtnNotepad4.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad4.setMnemonic('N');
         BtnNotepad4.setText("Notepad");
@@ -6374,7 +6225,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass14.add(BtnNotepad4);
 
-        BtnResep4.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep4.setMnemonic('R');
         BtnResep4.setText("Resep Obat");
@@ -6388,7 +6238,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass14.add(BtnResep4);
 
-        BtnResume4.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume4.setMnemonic('P');
         BtnResume4.setText("Ringkasan Pulang / Resume");
@@ -6402,7 +6251,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass14.add(BtnResume4);
 
-        BtnKeluar6.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar6.setMnemonic('K');
         BtnKeluar6.setText("Keluar");
@@ -6435,19 +6283,16 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass30.add(jLabel62);
 
         TNoRw3.setEditable(false);
-        TNoRw3.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw3.setName("TNoRw3"); // NOI18N
         TNoRw3.setPreferredSize(new java.awt.Dimension(122, 24));
         panelGlass30.add(TNoRw3);
 
         TNoRm3.setEditable(false);
-        TNoRm3.setForeground(new java.awt.Color(0, 0, 0));
         TNoRm3.setName("TNoRm3"); // NOI18N
         TNoRm3.setPreferredSize(new java.awt.Dimension(70, 24));
         panelGlass30.add(TNoRm3);
 
         TPasien3.setEditable(false);
-        TPasien3.setForeground(new java.awt.Color(0, 0, 0));
         TPasien3.setName("TPasien3"); // NOI18N
         TPasien3.setPreferredSize(new java.awt.Dimension(407, 24));
         panelGlass30.add(TPasien3);
@@ -6472,7 +6317,6 @@ public class DlgCPPT extends javax.swing.JDialog {
 
         ChkDokumen.setBackground(new java.awt.Color(255, 255, 250));
         ChkDokumen.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkDokumen.setForeground(new java.awt.Color(0, 0, 0));
         ChkDokumen.setText("Semua Dokumen Penunjang Medis");
         ChkDokumen.setBorderPainted(true);
         ChkDokumen.setBorderPaintedFlat(true);
@@ -6488,7 +6332,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(ChkDokumen);
 
-        BtnUpload.setForeground(new java.awt.Color(0, 0, 0));
         BtnUpload.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/34.png"))); // NOI18N
         BtnUpload.setMnemonic('U');
         BtnUpload.setText("Upload Dokumen");
@@ -6502,7 +6345,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnUpload);
 
-        BtnHapus3.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapus3.setMnemonic('H');
         BtnHapus3.setText("Hapus Dokumen");
@@ -6516,7 +6358,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnHapus3);
 
-        BtnCari6.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari6.setMnemonic('1');
         BtnCari6.setText("Tampilkan Data");
@@ -6535,7 +6376,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnCari6);
 
-        BtnNotepad5.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad5.setMnemonic('N');
         BtnNotepad5.setText("Notepad");
@@ -6549,7 +6389,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnNotepad5);
 
-        BtnResep5.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep5.setMnemonic('R');
         BtnResep5.setText("Resep Obat");
@@ -6563,7 +6402,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnResep5);
 
-        BtnResume5.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume5.setMnemonic('P');
         BtnResume5.setText("Ringkasan Pulang / Resume");
@@ -6577,7 +6415,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass18.add(BtnResume5);
 
-        BtnKeluar7.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar7.setMnemonic('K');
         BtnKeluar7.setText("Keluar");
@@ -6653,19 +6490,16 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass29.add(jLabel61);
 
         TNoRw2.setEditable(false);
-        TNoRw2.setForeground(new java.awt.Color(0, 0, 0));
         TNoRw2.setName("TNoRw2"); // NOI18N
         TNoRw2.setPreferredSize(new java.awt.Dimension(122, 24));
         panelGlass29.add(TNoRw2);
 
         TNoRm2.setEditable(false);
-        TNoRm2.setForeground(new java.awt.Color(0, 0, 0));
         TNoRm2.setName("TNoRm2"); // NOI18N
         TNoRm2.setPreferredSize(new java.awt.Dimension(70, 24));
         panelGlass29.add(TNoRm2);
 
         TPasien2.setEditable(false);
-        TPasien2.setForeground(new java.awt.Color(0, 0, 0));
         TPasien2.setName("TPasien2"); // NOI18N
         TPasien2.setPreferredSize(new java.awt.Dimension(407, 24));
         panelGlass29.add(TPasien2);
@@ -6692,7 +6526,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass26.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         ChkTanggal.setBorder(null);
-        ChkTanggal.setForeground(new java.awt.Color(0, 0, 0));
         ChkTanggal.setText("Tgl.Rawat :");
         ChkTanggal.setBorderPainted(true);
         ChkTanggal.setBorderPaintedFlat(true);
@@ -6713,10 +6546,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass26.add(ChkTanggal);
 
-        DTPCari5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari5.setDisplayFormat("dd-MM-yyyy");
         DTPCari5.setName("DTPCari5"); // NOI18N
-        DTPCari5.setOpaque(false);
         DTPCari5.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass26.add(DTPCari5);
 
@@ -6727,10 +6559,9 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel59.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass26.add(jLabel59);
 
-        DTPCari6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-10-2026" }));
+        DTPCari6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari6.setDisplayFormat("dd-MM-yyyy");
         DTPCari6.setName("DTPCari6"); // NOI18N
-        DTPCari6.setOpaque(false);
         DTPCari6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass26.add(DTPCari6);
 
@@ -6741,20 +6572,17 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass26.add(jLabel75);
 
         kdpoli.setEditable(false);
-        kdpoli.setForeground(new java.awt.Color(0, 0, 0));
         kdpoli.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         kdpoli.setName("kdpoli"); // NOI18N
         kdpoli.setPreferredSize(new java.awt.Dimension(55, 24));
         panelGlass26.add(kdpoli);
 
         TPoli.setEditable(false);
-        TPoli.setForeground(new java.awt.Color(0, 0, 0));
         TPoli.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         TPoli.setName("TPoli"); // NOI18N
         TPoli.setPreferredSize(new java.awt.Dimension(280, 24));
         panelGlass26.add(TPoli);
 
-        BtnUnit.setForeground(new java.awt.Color(0, 0, 0));
         BtnUnit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/download24.png"))); // NOI18N
         BtnUnit.setMnemonic('4');
         BtnUnit.setToolTipText("ALt+4");
@@ -6767,7 +6595,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass26.add(BtnUnit);
 
-        BtnHapusPoli.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPoli.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnHapusPoli.setToolTipText("Kosongkan Poliklinik Yang Telah Dipilih");
         BtnHapusPoli.setName("BtnHapusPoli"); // NOI18N
@@ -6780,7 +6607,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass26.add(BtnHapusPoli);
 
         ChkLihat.setBorder(null);
-        ChkLihat.setForeground(new java.awt.Color(0, 0, 0));
         ChkLihat.setText("Lihat Riwayat Perawatan : ");
         ChkLihat.setBorderPainted(true);
         ChkLihat.setBorderPaintedFlat(true);
@@ -6796,7 +6622,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass26.add(ChkLihat);
 
-        cmbBulan.setForeground(new java.awt.Color(0, 0, 0));
         cmbBulan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" }));
         cmbBulan.setName("cmbBulan"); // NOI18N
         cmbBulan.setPreferredSize(new java.awt.Dimension(45, 23));
@@ -6814,7 +6639,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel58.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass26.add(jLabel58);
 
-        BtnCari8.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari8.setMnemonic('6');
         BtnCari8.setText("Tampilkan Data");
@@ -6834,7 +6658,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass28.setPreferredSize(new java.awt.Dimension(44, 47));
         panelGlass28.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnNotepad6.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad6.setMnemonic('N');
         BtnNotepad6.setText("Notepad");
@@ -6848,7 +6671,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass28.add(BtnNotepad6);
 
-        BtnResep6.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep6.setMnemonic('R');
         BtnResep6.setText("Resep Obat");
@@ -6862,7 +6684,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass28.add(BtnResep6);
 
-        BtnResume6.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume6.setMnemonic('P');
         BtnResume6.setText("Ringkasan Pulang / Resume");
@@ -6876,7 +6697,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass28.add(BtnResume6);
 
-        BtnKeluar8.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar8.setMnemonic('K');
         BtnKeluar8.setText("Keluar");
@@ -6913,7 +6733,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         panelGlass34.setPreferredSize(new java.awt.Dimension(55, 47));
         panelGlass34.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnNotepad7.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         BtnNotepad7.setMnemonic('N');
         BtnNotepad7.setText("Notepad");
@@ -6927,7 +6746,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass34.add(BtnNotepad7);
 
-        BtnResep7.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
         BtnResep7.setMnemonic('R');
         BtnResep7.setText("Resep Obat");
@@ -6941,7 +6759,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass34.add(BtnResep7);
 
-        BtnResume7.setForeground(new java.awt.Color(0, 0, 0));
         BtnResume7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientData.png"))); // NOI18N
         BtnResume7.setMnemonic('P');
         BtnResume7.setText("Ringkasan Pulang / Resume");
@@ -6955,7 +6772,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         });
         panelGlass34.add(BtnResume7);
 
-        BtnKeluar9.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar9.setMnemonic('K');
         BtnKeluar9.setText("Keluar");
@@ -7011,7 +6827,6 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel63.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass33.add(jLabel63);
 
-        TCari6.setForeground(new java.awt.Color(0, 0, 0));
         TCari6.setName("TCari6"); // NOI18N
         TCari6.setPreferredSize(new java.awt.Dimension(190, 23));
         TCari6.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -7027,13 +6842,11 @@ public class DlgCPPT extends javax.swing.JDialog {
         jLabel64.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass33.add(jLabel64);
 
-        cmbHlm2.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" }));
         cmbHlm2.setName("cmbHlm2"); // NOI18N
         cmbHlm2.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass33.add(cmbHlm2);
 
-        BtnCari9.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari9.setMnemonic('6');
         BtnCari9.setText("Tampilkan Data");
@@ -10720,6 +10533,45 @@ public class DlgCPPT extends javax.swing.JDialog {
         verifikasiCpptAuto();
     }//GEN-LAST:event_MnVerifikasiCpptActionPerformed
 
+    private void MnPermintaanLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanLabActionPerformed
+        if (TNoRw.getText().trim().equals("")) {
+            JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan mengklik datanya pada tabel.");
+        } else {
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            DlgPermintaanLabRAZA lab = new DlgPermintaanLabRAZA(null, false);
+            lab.setSize(978, internalFrame1.getHeight() - 40);
+            lab.setLocationRelativeTo(internalFrame1);
+            lab.isPasien(TNoRw.getText());
+            lab.nmPemeriksaan.setText("");
+            lab.nmPemeriksaan.requestFocus();
+            lab.isCek();
+            lab.tampilItemLab();
+            lab.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_MnPermintaanLabActionPerformed
+
+    private void MnPermintaanRadiologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanRadiologiActionPerformed
+        if (TNoRw.getText().trim().equals("")) {
+            JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan mengklik data pada tabel.");
+        } else {
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            DlgPermintaanRadiologi dlgro = new DlgPermintaanRadiologi(null, false);
+            dlgro.setSize(978, internalFrame1.getHeight() - 40);
+            dlgro.setLocationRelativeTo(internalFrame1);
+            dlgro.emptTeks();
+            dlgro.isCek();
+            if (Sequel.cariIsi("select status_lanjut from reg_periksa where no_rawat='" + TNoRw.getText() + "'").equals("Ralan")) {
+                dlgro.setNoRm(TNoRw.getText(), Sequel.cariIsi("select pl.nm_poli from reg_periksa rp inner join poliklinik pl on pl.kd_poli=rp.kd_poli "
+                        + "where rp.no_rawat='" + TNoRw.getText() + "'"));
+            } else {
+                dlgro.setNoRm(TNoRw.getText(), ruangRawat);
+            }
+            dlgro.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_MnPermintaanRadiologiActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -10939,6 +10791,8 @@ public class DlgCPPT extends javax.swing.JDialog {
     private javax.swing.JMenuItem MnPemantauanDewasa;
     private javax.swing.JMenuItem MnPemberianDiet;
     private javax.swing.JMenuItem MnPemberianObat;
+    private javax.swing.JMenuItem MnPermintaanLab;
+    private javax.swing.JMenuItem MnPermintaanRadiologi;
     private javax.swing.JMenu MnRMGawatDarurat;
     private javax.swing.JMenuItem MnRehabMedik;
     private javax.swing.JMenuItem MnTemplateA;

@@ -854,6 +854,48 @@
             </MenuItem>
           </SubComponents>
         </Menu>
+        <MenuItem class="javax.swing.JMenuItem" name="MnPermintaanLab">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Tahoma" size="11" style="0"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/picture/category.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Permintaan Pemeriksaan Lab."/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="horizontalTextPosition" type="int" value="4"/>
+            <Property name="iconTextGap" type="int" value="5"/>
+            <Property name="name" type="java.lang.String" value="MnPermintaanLab" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[230, 26]"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnPermintaanLabActionPerformed"/>
+          </Events>
+        </MenuItem>
+        <MenuItem class="javax.swing.JMenuItem" name="MnPermintaanRadiologi">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Tahoma" size="11" style="0"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/picture/category.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Permintaan Pemeriksaan Radiologi"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="horizontalTextPosition" type="int" value="4"/>
+            <Property name="iconTextGap" type="int" value="5"/>
+            <Property name="name" type="java.lang.String" value="MnPermintaanRadiologi" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[230, 26]"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnPermintaanRadiologiActionPerformed"/>
+          </Events>
+        </MenuItem>
       </SubComponents>
     </Container>
     <Container class="javax.swing.JPopupMenu" name="jPopupMenu2">
@@ -1806,12 +1848,11 @@
                     <Property name="editable" type="boolean" value="false"/>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="DTPCariA" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[90, 23]"/>
                     </Property>
@@ -1835,12 +1876,11 @@
                     <Property name="editable" type="boolean" value="false"/>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="DTPCariB" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[90, 23]"/>
                     </Property>
@@ -1861,9 +1901,6 @@
                 </Component>
                 <Component class="widget.TextBox" name="TCari1">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="TCari1" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[200, 23]"/>
@@ -1875,9 +1912,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCari1">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/accept.png"/>
                     </Property>
@@ -1896,9 +1930,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCopas">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/paste.png"/>
                     </Property>
@@ -1916,9 +1947,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCloseIn1">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/cross.png"/>
                     </Property>
@@ -2010,9 +2038,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbJnsCppt">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="4">
                         <StringItem index="0" value="Rawat Inap"/>
@@ -2048,9 +2073,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbSiftPetugas">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="5">
                         <StringItem index="0" value="-"/>
@@ -2073,12 +2095,11 @@
                     <Property name="editable" type="boolean" value="false"/>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="tglA" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[90, 23]"/>
                     </Property>
@@ -2109,12 +2130,11 @@
                     <Property name="editable" type="boolean" value="false"/>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="tglB" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[90, 23]"/>
                     </Property>
@@ -2127,9 +2147,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbTanggal">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="3">
                         <StringItem index="0" value=" "/>
@@ -2229,9 +2246,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbPilihCetak">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="2">
                         <StringItem index="0" value="TTE (QR Code)"/>
@@ -2246,9 +2260,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCetakCPPT">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/PrinterSettings.png"/>
                     </Property>
@@ -2266,9 +2277,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCloseIn6">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/cross.png"/>
                     </Property>
@@ -2331,9 +2339,6 @@
           <SubComponents>
             <Component class="widget.Button" name="BtnCloseIn7">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/cross.png"/>
                 </Property>
@@ -2353,9 +2358,6 @@
             </Component>
             <Component class="widget.Button" name="BtnSimpanCeklis">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/save-16x16.png"/>
                 </Property>
@@ -2384,9 +2386,6 @@
                       <Color PropertyName="color" blue="fa" green="ff" red="ff" type="rgb"/>
                     </LineBorder>
                   </Border>
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Dapat Obat "/>
                 <Property name="borderPainted" type="boolean" value="true"/>
@@ -2419,9 +2418,6 @@
                     </LineBorder>
                   </Border>
                 </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="text" type="java.lang.String" value="Obat Sesuai"/>
                 <Property name="borderPainted" type="boolean" value="true"/>
                 <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -2452,9 +2448,6 @@
                       <Color PropertyName="color" blue="fa" green="ff" red="ff" type="rgb"/>
                     </LineBorder>
                   </Border>
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Obat Efektif"/>
                 <Property name="borderPainted" type="boolean" value="true"/>
@@ -2487,9 +2480,6 @@
                     </LineBorder>
                   </Border>
                 </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="text" type="java.lang.String" value="Obat Aman"/>
                 <Property name="borderPainted" type="boolean" value="true"/>
                 <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -2520,9 +2510,6 @@
                       <Color PropertyName="color" blue="fa" green="ff" red="ff" type="rgb"/>
                     </LineBorder>
                   </Border>
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Conteng Semua"/>
                 <Property name="borderPainted" type="boolean" value="true"/>
@@ -2609,9 +2596,6 @@
               <SubComponents>
                 <Component class="widget.Button" name="BtnPilihDiet">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/190.png"/>
                     </Property>
@@ -2633,9 +2617,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnHapusPilihan">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/stop_f2.png"/>
                     </Property>
@@ -2657,9 +2638,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnGanti">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/inventaris.png"/>
                     </Property>
@@ -2757,9 +2735,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnSimpan1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/save-16x16.png"/>
                         </Property>
@@ -2778,9 +2753,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnBatal1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Cancel-2-16x16.png"/>
                         </Property>
@@ -2799,9 +2771,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -2845,9 +2814,6 @@
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
                         </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Semua Waktu Diet"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
                         <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -2881,9 +2847,6 @@
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
                         </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Diet Pagi"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
                         <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -2908,9 +2871,6 @@
                         </Property>
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
-                        </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Diet Siang"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
@@ -2937,9 +2897,6 @@
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
                         </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Diet Sore"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
                         <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -2964,9 +2921,6 @@
                         </Property>
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
-                        </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Disajikan Seperti Biasa"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
@@ -3021,12 +2975,11 @@
                         <Property name="editable" type="boolean" value="false"/>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="1">
-                            <StringItem index="0" value="05-11-2026"/>
+                            <StringItem index="0" value="21-12-2026"/>
                           </StringArray>
                         </Property>
                         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                         <Property name="name" type="java.lang.String" value="DTPTgl" noResource="true"/>
-                        <Property name="opaque" type="boolean" value="false"/>
                       </Properties>
                       <Events>
                         <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="DTPTglKeyPressed"/>
@@ -3102,9 +3055,6 @@
                 <Component class="widget.TextBox" name="nmdiet">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="nmdiet" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -3116,9 +3066,6 @@
                 <Component class="widget.TextBox" name="kddiet">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="kddiet" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -3144,9 +3091,6 @@
                 <Component class="widget.TextBox" name="jnsMakanan">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="jnsMakanan" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -3172,9 +3116,6 @@
                 <Component class="widget.TextBox" name="kdberi">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="kdberi" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -3186,9 +3127,6 @@
                 <Component class="widget.TextBox" name="jumlahBeri">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="name" type="java.lang.String" value="jumlahBeri" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -3199,9 +3137,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbSatuan">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
                         <StringItem index="0" value="-"/>
@@ -3220,9 +3155,6 @@
                 </Component>
                 <Component class="widget.Button" name="btnDiet">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/190.png"/>
                     </Property>
@@ -3241,9 +3173,6 @@
                 </Component>
                 <Component class="widget.Button" name="btnJumlahBeri">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/190.png"/>
                     </Property>
@@ -3296,9 +3225,6 @@
               <SubComponents>
                 <Component class="widget.Button" name="BtnSimpan2">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/save-16x16.png"/>
                     </Property>
@@ -3316,9 +3242,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnEdit1">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/inventaris.png"/>
                     </Property>
@@ -3337,9 +3260,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCloseIn3">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/cross.png"/>
                     </Property>
@@ -3460,12 +3380,11 @@
                       <Properties>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="1">
-                            <StringItem index="0" value="05-11-2026"/>
+                            <StringItem index="0" value="21-12-2026"/>
                           </StringArray>
                         </Property>
                         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                         <Property name="name" type="java.lang.String" value="DTPCari3" noResource="true"/>
-                        <Property name="opaque" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[90, 23]"/>
                         </Property>
@@ -3488,12 +3407,11 @@
                       <Properties>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="1">
-                            <StringItem index="0" value="05-11-2026"/>
+                            <StringItem index="0" value="21-12-2026"/>
                           </StringArray>
                         </Property>
                         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                         <Property name="name" type="java.lang.String" value="DTPCari4" noResource="true"/>
-                        <Property name="opaque" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[90, 23]"/>
                         </Property>
@@ -3513,9 +3431,6 @@
                     </Component>
                     <Component class="widget.TextBox" name="TCari2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TCari2" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[250, 23]"/>
@@ -3527,9 +3442,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnCari2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/accept.png"/>
                         </Property>
@@ -3548,9 +3460,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnAll1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Search-16x16.png"/>
                         </Property>
@@ -3621,9 +3530,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnHapusSampah">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/stop_f2.png"/>
                         </Property>
@@ -3641,9 +3547,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnRestor">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/42a.png"/>
                         </Property>
@@ -3661,9 +3564,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnCloseIn10">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/cross.png"/>
                         </Property>
@@ -3868,12 +3768,11 @@
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="tgl1" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[95, 23]"/>
                     </Property>
@@ -3896,12 +3795,11 @@
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="05-11-2026"/>
+                        <StringItem index="0" value="21-12-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                     <Property name="name" type="java.lang.String" value="tgl2" noResource="true"/>
-                    <Property name="opaque" type="boolean" value="false"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[95, 23]"/>
                     </Property>
@@ -3909,9 +3807,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCari3">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/accept.png"/>
                     </Property>
@@ -3941,9 +3836,6 @@
                 </Component>
                 <Component class="widget.ComboBox" name="cmbTujuanPaste">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="3">
                         <StringItem index="0" value="-"/>
@@ -3959,9 +3851,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCopas1">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/paste.png"/>
                     </Property>
@@ -3979,9 +3868,6 @@
                 </Component>
                 <Component class="widget.Button" name="BtnCloseIn4">
                   <Properties>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="0" green="0" red="0" type="rgb"/>
-                    </Property>
                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/picture/cross.png"/>
                     </Property>
@@ -4100,9 +3986,6 @@
                     </Component>
                     <Component class="widget.TextBox" name="TCari5">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TCari5" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[250, 23]"/>
@@ -4114,9 +3997,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnCari7">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/accept.png"/>
                         </Property>
@@ -4197,9 +4077,6 @@
                             </LineBorder>
                           </Border>
                         </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Semua Dokumen Penunjang Medis"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
                         <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -4220,9 +4097,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnHapusFile">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/stop_f2.png"/>
                         </Property>
@@ -4240,9 +4114,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -4332,9 +4203,6 @@
           <SubComponents>
             <Component class="widget.Button" name="BtnCloseIn9">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/cross.png"/>
                 </Property>
@@ -4354,9 +4222,6 @@
             </Component>
             <Component class="widget.Button" name="BtnSimpan7">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/save-16x16.png"/>
                 </Property>
@@ -4390,9 +4255,6 @@
             </Component>
             <Component class="widget.ComboBox" name="cmbRM">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                   <StringArray count="4">
                     <StringItem index="0" value="-"/>
@@ -4454,9 +4316,6 @@
           <SubComponents>
             <Component class="widget.Button" name="BtnCloseIn11">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/cross.png"/>
                 </Property>
@@ -4476,9 +4335,6 @@
             </Component>
             <Component class="widget.Button" name="BtnSimpan6">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/save-16x16.png"/>
                 </Property>
@@ -4513,9 +4369,6 @@
             <Component class="widget.TextBox" name="kddpjp1">
               <Properties>
                 <Property name="editable" type="boolean" value="false"/>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="name" type="java.lang.String" value="kddpjp1" noResource="true"/>
               </Properties>
               <Constraints>
@@ -4527,9 +4380,6 @@
             <Component class="widget.TextBox" name="nmdpjp1">
               <Properties>
                 <Property name="editable" type="boolean" value="false"/>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="name" type="java.lang.String" value="nmdpjp1" noResource="true"/>
               </Properties>
               <Constraints>
@@ -4540,9 +4390,6 @@
             </Component>
             <Component class="widget.Button" name="btnDPJP">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/picture/190.png"/>
                 </Property>
@@ -4566,9 +4413,6 @@
     <Component class="widget.TextBox" name="TKd">
       <Properties>
         <Property name="editable" type="boolean" value="false"/>
-        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="0" green="0" red="0" type="rgb"/>
-        </Property>
         <Property name="name" type="java.lang.String" value="TKd" noResource="true"/>
       </Properties>
     </Component>
@@ -5055,12 +4899,11 @@
                               <Properties>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="1">
-                                    <StringItem index="0" value="05-11-2026"/>
+                                    <StringItem index="0" value="21-12-2026"/>
                                   </StringArray>
                                 </Property>
                                 <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                                 <Property name="name" type="java.lang.String" value="tglCppt" noResource="true"/>
-                                <Property name="opaque" type="boolean" value="false"/>
                                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                   <Dimension value="[90, 23]"/>
                                 </Property>
@@ -5074,9 +4917,6 @@
                             <Component class="widget.TextBox" name="TNoRw">
                               <Properties>
                                 <Property name="editable" type="boolean" value="false"/>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="name" type="java.lang.String" value="TNoRw" noResource="true"/>
                               </Properties>
                               <Constraints>
@@ -5088,9 +4928,6 @@
                             <Component class="widget.TextBox" name="TNoRm">
                               <Properties>
                                 <Property name="editable" type="boolean" value="false"/>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="name" type="java.lang.String" value="TNoRm" noResource="true"/>
                               </Properties>
                               <Constraints>
@@ -5110,9 +4947,6 @@
                                       <Color PropertyName="color" blue="fa" green="ff" red="ff" type="rgb"/>
                                     </LineBorder>
                                   </Border>
-                                </Property>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
                                 </Property>
                                 <Property name="text" type="java.lang.String" value="Jam CPPT :"/>
                                 <Property name="borderPainted" type="boolean" value="true"/>
@@ -5139,9 +4973,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbJam">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="24">
                                     <StringItem index="0" value="00"/>
@@ -5183,9 +5014,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbMnt">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="60">
                                     <StringItem index="0" value="00"/>
@@ -5263,9 +5091,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbDtk">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="60">
                                     <StringItem index="0" value="00"/>
@@ -5357,9 +5182,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbSift">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="4">
                                     <StringItem index="0" value="-"/>
@@ -5382,9 +5204,6 @@
                             <Component class="widget.TextBox" name="TPasien">
                               <Properties>
                                 <Property name="editable" type="boolean" value="false"/>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="name" type="java.lang.String" value="TPasien" noResource="true"/>
                               </Properties>
                               <Constraints>
@@ -5409,9 +5228,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbSoap">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="2">
                                     <StringItem index="0" value="Pilihan 1"/>
@@ -5601,9 +5417,6 @@
                                     </Container>
                                     <Component class="widget.Button" name="BtnHasil">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/190.png"/>
                                         </Property>
@@ -5626,9 +5439,6 @@
                                     </Component>
                                     <Component class="widget.Button" name="BtnInstruksi">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/190.png"/>
                                         </Property>
@@ -5651,9 +5461,6 @@
                                     </Component>
                                     <Component class="widget.Button" name="BtnUlangiHasil">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/42a.png"/>
                                         </Property>
@@ -5676,9 +5483,6 @@
                                     </Component>
                                     <Component class="widget.Button" name="BtnUlangiInstruksi">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/42a.png"/>
                                         </Property>
@@ -5701,9 +5505,6 @@
                                     </Component>
                                     <Component class="widget.Button" name="BtnPasteHasil">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/paste.png"/>
                                         </Property>
@@ -5726,9 +5527,6 @@
                                     </Component>
                                     <Component class="widget.Button" name="BtnPasteInstruksi">
                                       <Properties>
-                                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                          <Color blue="0" green="0" red="0" type="rgb"/>
-                                        </Property>
                                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                           <Image iconType="3" name="/picture/paste.png"/>
                                         </Property>
@@ -6029,9 +5827,6 @@
                                         <Component class="widget.TextBox" name="kddpjp">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="kddpjp" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6043,9 +5838,6 @@
                                         <Component class="widget.TextBox" name="nmdpjp">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nmdpjp" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6056,9 +5848,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnDPJP">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/190.png"/>
                                             </Property>
@@ -6077,9 +5866,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnHapusDPJP">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/exit.png"/>
                                             </Property>
@@ -6100,9 +5886,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnHapusKonsulen">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/exit.png"/>
                                             </Property>
@@ -6123,9 +5906,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnDPJPLain">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/190.png"/>
                                             </Property>
@@ -6145,9 +5925,6 @@
                                         <Component class="widget.TextBox" name="nmDPJPlainya">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nmDPJPlainya" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6172,9 +5949,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbBagian">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="6">
                                                 <StringItem index="0" value="-"/>
@@ -6226,9 +6000,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbPPA">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="9">
                                                 <StringItem index="0" value="-"/>
@@ -6270,9 +6041,6 @@
                                         <Component class="widget.TextBox" name="nmppa">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nmppa" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6283,9 +6051,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnPPA">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/190.png"/>
                                             </Property>
@@ -6304,9 +6069,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnHapusPPA">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/exit.png"/>
                                             </Property>
@@ -6337,9 +6099,6 @@
                                                 </LineBorder>
                                               </Border>
                                             </Property>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="text" type="java.lang.String" value="Sama Dengan Petugas PPA"/>
                                             <Property name="borderPainted" type="boolean" value="true"/>
                                             <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -6365,9 +6124,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbDtk1">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="60">
                                                 <StringItem index="0" value="00"/>
@@ -6445,9 +6201,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbMnt1">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="60">
                                                 <StringItem index="0" value="00"/>
@@ -6525,9 +6278,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbJam1">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="24">
                                                 <StringItem index="0" value="00"/>
@@ -6583,9 +6333,6 @@
                                         </Component>
                                         <Component class="widget.ComboBox" name="cmbSertim">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                               <StringArray count="3">
                                                 <StringItem index="0" value="-"/>
@@ -6635,9 +6382,6 @@
                                         <Component class="widget.TextBox" name="nipSerah">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nipSerah" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6649,9 +6393,6 @@
                                         <Component class="widget.TextBox" name="nmSerah">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nmSerah" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6662,9 +6403,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnSerah">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/190.png"/>
                                             </Property>
@@ -6683,9 +6421,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnHapusSerah">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/exit.png"/>
                                             </Property>
@@ -6706,9 +6441,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnHapusTerima">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/exit.png"/>
                                             </Property>
@@ -6729,9 +6461,6 @@
                                         </Component>
                                         <Component class="widget.Button" name="BtnTerima">
                                           <Properties>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                               <Image iconType="3" name="/picture/190.png"/>
                                             </Property>
@@ -6751,9 +6480,6 @@
                                         <Component class="widget.TextBox" name="nmTerima">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nmTerima" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6765,9 +6491,6 @@
                                         <Component class="widget.TextBox" name="nipTerima">
                                           <Properties>
                                             <Property name="editable" type="boolean" value="false"/>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
-                                            </Property>
                                             <Property name="name" type="java.lang.String" value="nipTerima" noResource="true"/>
                                           </Properties>
                                           <Constraints>
@@ -6794,9 +6517,6 @@
                                           <Properties>
                                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                               <Color blue="f2" green="f2" red="f2" type="rgb"/>
-                                            </Property>
-                                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                              <Color blue="0" green="0" red="0" type="rgb"/>
                                             </Property>
                                             <Property name="text" type="java.lang.String" value="Saya Sendiri"/>
                                             <Property name="horizontalAlignment" type="int" value="2"/>
@@ -6898,12 +6618,11 @@
                                                     <Property name="editable" type="boolean" value="false"/>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="1">
-                                                        <StringItem index="0" value="05-11-2026"/>
+                                                        <StringItem index="0" value="21-12-2026"/>
                                                       </StringArray>
                                                     </Property>
                                                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                                                     <Property name="name" type="java.lang.String" value="tglLapor" noResource="true"/>
-                                                    <Property name="opaque" type="boolean" value="false"/>
                                                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                                       <Dimension value="[90, 23]"/>
                                                     </Property>
@@ -6930,9 +6649,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbJam2">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="24">
                                                         <StringItem index="0" value="00"/>
@@ -6974,9 +6690,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbMnt2">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="60">
                                                         <StringItem index="0" value="00"/>
@@ -7054,9 +6767,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbDtk2">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="60">
                                                         <StringItem index="0" value="00"/>
@@ -7151,12 +6861,11 @@
                                                     <Property name="editable" type="boolean" value="false"/>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="1">
-                                                        <StringItem index="0" value="05-11-2026"/>
+                                                        <StringItem index="0" value="21-12-2026"/>
                                                       </StringArray>
                                                     </Property>
                                                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                                                     <Property name="name" type="java.lang.String" value="tglVerifikasi" noResource="true"/>
-                                                    <Property name="opaque" type="boolean" value="false"/>
                                                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                                       <Dimension value="[90, 23]"/>
                                                     </Property>
@@ -7183,9 +6892,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbJam3">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="24">
                                                         <StringItem index="0" value="00"/>
@@ -7227,9 +6933,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbMnt3">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="60">
                                                         <StringItem index="0" value="00"/>
@@ -7307,9 +7010,6 @@
                                                 </Component>
                                                 <Component class="widget.ComboBox" name="cmbDtk3">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                                       <StringArray count="60">
                                                         <StringItem index="0" value="00"/>
@@ -7402,9 +7102,6 @@
                                                 <Component class="widget.TextBox" name="nipPetugasKonfir">
                                                   <Properties>
                                                     <Property name="editable" type="boolean" value="false"/>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="name" type="java.lang.String" value="nipPetugasKonfir" noResource="true"/>
                                                   </Properties>
                                                   <Constraints>
@@ -7416,9 +7113,6 @@
                                                 <Component class="widget.TextBox" name="nmPetugasKonfir">
                                                   <Properties>
                                                     <Property name="editable" type="boolean" value="false"/>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="name" type="java.lang.String" value="nmPetugasKonfir" noResource="true"/>
                                                   </Properties>
                                                   <Constraints>
@@ -7429,9 +7123,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnPetugasKonfir">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/190.png"/>
                                                     </Property>
@@ -7450,9 +7141,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnHapusPetugasKonfir">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/exit.png"/>
                                                     </Property>
@@ -7488,9 +7176,6 @@
                                                 <Component class="widget.TextBox" name="nipKonfirDpjp">
                                                   <Properties>
                                                     <Property name="editable" type="boolean" value="false"/>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="name" type="java.lang.String" value="nipKonfirDpjp" noResource="true"/>
                                                   </Properties>
                                                   <Constraints>
@@ -7502,9 +7187,6 @@
                                                 <Component class="widget.TextBox" name="nmKonfirDpjp">
                                                   <Properties>
                                                     <Property name="editable" type="boolean" value="false"/>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="name" type="java.lang.String" value="nmKonfirDpjp" noResource="true"/>
                                                   </Properties>
                                                   <Constraints>
@@ -7515,9 +7197,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnKonfirDpjp">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/190.png"/>
                                                     </Property>
@@ -7536,9 +7215,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnHapusKonfirDpjp">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/exit.png"/>
                                                     </Property>
@@ -7587,9 +7263,6 @@
                                               <SubComponents>
                                                 <Component class="widget.Button" name="BtnSimpan3">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/save-16x16.png"/>
                                                     </Property>
@@ -7610,9 +7283,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnBatal2">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/Cancel-2-16x16.png"/>
                                                     </Property>
@@ -7633,9 +7303,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnHapus1">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/stop_f2.png"/>
                                                     </Property>
@@ -7656,9 +7323,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnEdit2">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/inventaris.png"/>
                                                     </Property>
@@ -7679,9 +7343,6 @@
                                                 </Component>
                                                 <Component class="widget.Button" name="BtnLihatKon">
                                                   <Properties>
-                                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                                    </Property>
                                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                                       <Image iconType="3" name="/picture/Search-16x16.png"/>
                                                     </Property>
@@ -7769,9 +7430,6 @@
                               <SubComponents>
                                 <Component class="widget.Button" name="BtnSimpan">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/save-16x16.png"/>
                                     </Property>
@@ -7789,9 +7447,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnBatal">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/Cancel-2-16x16.png"/>
                                     </Property>
@@ -7809,9 +7464,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnHapus">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/stop_f2.png"/>
                                     </Property>
@@ -7829,9 +7481,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnEdit">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/inventaris.png"/>
                                     </Property>
@@ -7849,9 +7498,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnPrint">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/b_print.png"/>
                                     </Property>
@@ -7869,9 +7515,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnNotepad2">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/category.png"/>
                                     </Property>
@@ -7889,9 +7532,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnResep">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/Vial-Pills.png"/>
                                     </Property>
@@ -7909,9 +7549,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnResume">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/PatientData.png"/>
                                     </Property>
@@ -7929,9 +7566,6 @@
                                 </Component>
                                 <Component class="widget.Button" name="BtnKeluar">
                                   <Properties>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="0" green="0" red="0" type="rgb"/>
-                                    </Property>
                                     <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                                       <Image iconType="3" name="/picture/exit.png"/>
                                     </Property>
@@ -8072,12 +7706,11 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="1">
-                                <StringItem index="0" value="05-11-2026"/>
+                                <StringItem index="0" value="21-12-2026"/>
                               </StringArray>
                             </Property>
                             <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                             <Property name="name" type="java.lang.String" value="DTPCari1" noResource="true"/>
-                            <Property name="opaque" type="boolean" value="false"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[90, 23]"/>
                             </Property>
@@ -8100,12 +7733,11 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="1">
-                                <StringItem index="0" value="05-11-2026"/>
+                                <StringItem index="0" value="21-12-2026"/>
                               </StringArray>
                             </Property>
                             <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                             <Property name="name" type="java.lang.String" value="DTPCari2" noResource="true"/>
-                            <Property name="opaque" type="boolean" value="false"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[90, 23]"/>
                             </Property>
@@ -8125,9 +7757,6 @@
                         </Component>
                         <Component class="widget.ComboBox" name="cmbRawat">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="3">
                                 <StringItem index="0" value="R. Jalan"/>
@@ -8158,9 +7787,6 @@
                         </Component>
                         <Component class="widget.ComboBox" name="cmbSiftCppt">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="5">
                                 <StringItem index="0" value="-"/>
@@ -8190,9 +7816,6 @@
                         </Component>
                         <Component class="widget.TextBox" name="TCari">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="name" type="java.lang.String" value="TCari" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[250, 23]"/>
@@ -8204,9 +7827,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnCari">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/accept.png"/>
                             </Property>
@@ -8225,9 +7845,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnAll">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/Search-16x16.png"/>
                             </Property>
@@ -8291,9 +7908,6 @@
                       <SubComponents>
                         <Component class="widget.Button" name="BtnNotepad">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/category.png"/>
                             </Property>
@@ -8311,9 +7925,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnHapus4">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/stop_f2.png"/>
                             </Property>
@@ -8331,9 +7942,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnPrint1">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/b_print.png"/>
                             </Property>
@@ -8351,9 +7959,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnResep1">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/Vial-Pills.png"/>
                             </Property>
@@ -8371,9 +7976,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnResume1">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/PatientData.png"/>
                             </Property>
@@ -8391,9 +7993,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnKeluar3">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/exit.png"/>
                             </Property>
@@ -8468,9 +8067,6 @@
                     <Component class="widget.TextBox" name="TNoRw1">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRw1" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[122, 24]"/>
@@ -8480,9 +8076,6 @@
                     <Component class="widget.TextBox" name="TNoRm1">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRm1" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 24]"/>
@@ -8492,9 +8085,6 @@
                     <Component class="widget.TextBox" name="TPasien1">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TPasien1" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[407, 24]"/>
@@ -8512,9 +8102,6 @@
                               <Color PropertyName="color" blue="fa" green="ff" red="ff" type="rgb"/>
                             </LineBorder>
                           </Border>
-                        </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Verifikasi CPPT Ditampilkan Dengan TTE Qrcode"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
@@ -8690,9 +8277,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnNotepad1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/category.png"/>
                         </Property>
@@ -8710,9 +8294,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnPrint2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/b_print.png"/>
                         </Property>
@@ -8730,9 +8311,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResep2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Vial-Pills.png"/>
                         </Property>
@@ -8750,9 +8328,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResume2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/PatientData.png"/>
                         </Property>
@@ -8770,9 +8345,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar4">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -8938,9 +8510,6 @@
                         </Component>
                         <Component class="widget.TextBox" name="TCari3">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="name" type="java.lang.String" value="TCari3" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[190, 23]"/>
@@ -8964,9 +8533,6 @@
                         </Component>
                         <Component class="widget.ComboBox" name="cmbHlm">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="10">
                                 <StringItem index="0" value="10"/>
@@ -8989,9 +8555,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnCari4">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/accept.png"/>
                             </Property>
@@ -9159,9 +8722,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnConteng">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/inventaris.png"/>
                         </Property>
@@ -9179,9 +8739,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnHapus2">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -9199,9 +8756,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnCopy">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/paste.png"/>
                         </Property>
@@ -9219,9 +8773,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnUlangiCopyLab">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/42a.png"/>
                         </Property>
@@ -9239,9 +8790,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnNotepad3">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/category.png"/>
                         </Property>
@@ -9259,9 +8807,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResep3">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Vial-Pills.png"/>
                         </Property>
@@ -9279,9 +8824,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResume3">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/PatientData.png"/>
                         </Property>
@@ -9299,9 +8841,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar5">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -9461,9 +9000,6 @@
                         </Component>
                         <Component class="widget.TextBox" name="TCari4">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="name" type="java.lang.String" value="TCari4" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[190, 23]"/>
@@ -9487,9 +9023,6 @@
                         </Component>
                         <Component class="widget.ComboBox" name="cmbHlm1">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="10">
                                 <StringItem index="0" value="10"/>
@@ -9512,9 +9045,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnCari5">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/accept.png"/>
                             </Property>
@@ -9588,9 +9118,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnCopy1">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/paste.png"/>
                         </Property>
@@ -9608,9 +9135,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnUlangiCopyRad">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/42a.png"/>
                         </Property>
@@ -9628,9 +9152,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnNotepad4">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/category.png"/>
                         </Property>
@@ -9648,9 +9169,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResep4">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Vial-Pills.png"/>
                         </Property>
@@ -9668,9 +9186,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResume4">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/PatientData.png"/>
                         </Property>
@@ -9688,9 +9203,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar6">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -9760,9 +9272,6 @@
                     <Component class="widget.TextBox" name="TNoRw3">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRw3" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[122, 24]"/>
@@ -9772,9 +9281,6 @@
                     <Component class="widget.TextBox" name="TNoRm3">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRm3" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 24]"/>
@@ -9784,9 +9290,6 @@
                     <Component class="widget.TextBox" name="TPasien3">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TPasien3" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[407, 24]"/>
@@ -9855,9 +9358,6 @@
                             </LineBorder>
                           </Border>
                         </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="text" type="java.lang.String" value="Semua Dokumen Penunjang Medis"/>
                         <Property name="borderPainted" type="boolean" value="true"/>
                         <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -9878,9 +9378,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnUpload">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/34.png"/>
                         </Property>
@@ -9898,9 +9395,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnHapus3">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/stop_f2.png"/>
                         </Property>
@@ -9918,9 +9412,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnCari6">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/accept.png"/>
                         </Property>
@@ -9939,9 +9430,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnNotepad5">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/category.png"/>
                         </Property>
@@ -9959,9 +9447,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResep5">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Vial-Pills.png"/>
                         </Property>
@@ -9979,9 +9464,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResume5">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/PatientData.png"/>
                         </Property>
@@ -9999,9 +9481,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar7">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -10211,9 +9690,6 @@
                     <Component class="widget.TextBox" name="TNoRw2">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRw2" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[122, 24]"/>
@@ -10223,9 +9699,6 @@
                     <Component class="widget.TextBox" name="TNoRm2">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TNoRm2" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 24]"/>
@@ -10235,9 +9708,6 @@
                     <Component class="widget.TextBox" name="TPasien2">
                       <Properties>
                         <Property name="editable" type="boolean" value="false"/>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="name" type="java.lang.String" value="TPasien2" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[407, 24]"/>
@@ -10313,9 +9783,6 @@
                             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                               <Border info="null"/>
                             </Property>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Tgl.Rawat :"/>
                             <Property name="borderPainted" type="boolean" value="true"/>
                             <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -10336,12 +9803,11 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="1">
-                                <StringItem index="0" value="05-11-2026"/>
+                                <StringItem index="0" value="21-12-2026"/>
                               </StringArray>
                             </Property>
                             <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                             <Property name="name" type="java.lang.String" value="DTPCari5" noResource="true"/>
-                            <Property name="opaque" type="boolean" value="false"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[90, 23]"/>
                             </Property>
@@ -10364,12 +9830,11 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="1">
-                                <StringItem index="0" value="05-11-2026"/>
+                                <StringItem index="0" value="21-12-2026"/>
                               </StringArray>
                             </Property>
                             <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
                             <Property name="name" type="java.lang.String" value="DTPCari6" noResource="true"/>
-                            <Property name="opaque" type="boolean" value="false"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[90, 23]"/>
                             </Property>
@@ -10390,9 +9855,6 @@
                         <Component class="widget.TextBox" name="kdpoli">
                           <Properties>
                             <Property name="editable" type="boolean" value="false"/>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="0" green="0" red="0" type="rgb"/>
                             </Property>
@@ -10405,9 +9867,6 @@
                         <Component class="widget.TextBox" name="TPoli">
                           <Properties>
                             <Property name="editable" type="boolean" value="false"/>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="0" green="0" red="0" type="rgb"/>
                             </Property>
@@ -10419,9 +9878,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnUnit">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/download24.png"/>
                             </Property>
@@ -10438,9 +9894,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnHapusPoli">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/exit.png"/>
                             </Property>
@@ -10459,9 +9912,6 @@
                             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                               <Border info="null"/>
                             </Property>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Lihat Riwayat Perawatan : "/>
                             <Property name="borderPainted" type="boolean" value="true"/>
                             <Property name="borderPaintedFlat" type="boolean" value="true"/>
@@ -10479,9 +9929,6 @@
                         </Component>
                         <Component class="widget.ComboBox" name="cmbBulan">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="12">
                                 <StringItem index="0" value="1"/>
@@ -10522,9 +9969,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnCari8">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/accept.png"/>
                             </Property>
@@ -10562,9 +10006,6 @@
                       <SubComponents>
                         <Component class="widget.Button" name="BtnNotepad6">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/category.png"/>
                             </Property>
@@ -10582,9 +10023,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnResep6">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/Vial-Pills.png"/>
                             </Property>
@@ -10602,9 +10040,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnResume6">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/PatientData.png"/>
                             </Property>
@@ -10622,9 +10057,6 @@
                         </Component>
                         <Component class="widget.Button" name="BtnKeluar8">
                           <Properties>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
-                            </Property>
                             <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/picture/exit.png"/>
                             </Property>
@@ -10702,9 +10134,6 @@
                   <SubComponents>
                     <Component class="widget.Button" name="BtnNotepad7">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/category.png"/>
                         </Property>
@@ -10722,9 +10151,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResep7">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/Vial-Pills.png"/>
                         </Property>
@@ -10742,9 +10168,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnResume7">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/PatientData.png"/>
                         </Property>
@@ -10762,9 +10185,6 @@
                     </Component>
                     <Component class="widget.Button" name="BtnKeluar9">
                       <Properties>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="0" type="rgb"/>
-                        </Property>
                         <Property name="icon" type="javax.swing.Icon" noResource="true" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/picture/exit.png"/>
                         </Property>
@@ -10880,9 +10300,6 @@
                             </Component>
                             <Component class="widget.TextBox" name="TCari6">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="name" type="java.lang.String" value="TCari6" noResource="true"/>
                                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                   <Dimension value="[190, 23]"/>
@@ -10906,9 +10323,6 @@
                             </Component>
                             <Component class="widget.ComboBox" name="cmbHlm2">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="10">
                                     <StringItem index="0" value="10"/>
@@ -10931,9 +10345,6 @@
                             </Component>
                             <Component class="widget.Button" name="BtnCari9">
                               <Properties>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="0" green="0" red="0" type="rgb"/>
-                                </Property>
                                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                                   <Image iconType="3" name="/picture/accept.png"/>
                                 </Property>
