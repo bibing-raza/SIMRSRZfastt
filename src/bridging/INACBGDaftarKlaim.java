@@ -1900,6 +1900,9 @@ public class INACBGDaftarKlaim extends javax.swing.JDialog {
 
     private void BtnDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDataActionPerformed
         if (cmbJnsKlaim.getSelectedItem().equals("JKN")) {
+            WindowSEPbpjs.setSize(870, 583);
+            WindowSEPbpjs.setLocationRelativeTo(internalFrame1);
+            WindowSEPbpjs.setVisible(true);
             chkSetahun.setSelected(false);
             tgl1.setDate(new Date());
             Calendar kalender = Calendar.getInstance();
@@ -1910,10 +1913,7 @@ public class INACBGDaftarKlaim extends javax.swing.JDialog {
             tglSep = "";
             TCari2.setText("");
             TCari2.requestFocus();
-            tampil();
-            WindowSEPbpjs.setSize(870, 583);
-            WindowSEPbpjs.setLocationRelativeTo(internalFrame1);
-            WindowSEPbpjs.setVisible(true);            
+            tampil();            
         } else if (cmbJnsKlaim.getSelectedItem().equals("JAMINAN COVID-19")
                 || cmbJnsKlaim.getSelectedItem().equals("JAMINAN KIPI")                
                 || cmbJnsKlaim.getSelectedItem().equals("JAMINAN CO-INSIDENSE")) {
@@ -1936,6 +1936,9 @@ public class INACBGDaftarKlaim extends javax.swing.JDialog {
             WindowRegistrasi.setLocationRelativeTo(internalFrame1);
             WindowRegistrasi.setVisible(true);
         } else if (cmbJnsKlaim.getSelectedItem().equals("JAMINAN BAYI BARU LAHIR")) {
+            WindowIBUBAYI.setSize(886, 512);
+            WindowIBUBAYI.setLocationRelativeTo(internalFrame1);
+            WindowIBUBAYI.setVisible(true);
             tgl5.setDate(new Date());
             Calendar kalender = Calendar.getInstance();
             kalender.add(Calendar.DATE, -30);
@@ -1945,9 +1948,6 @@ public class INACBGDaftarKlaim extends javax.swing.JDialog {
             TCari4.setText("");
             TCari4.requestFocus();
             tampilIbuBayi();
-            WindowIBUBAYI.setSize(886, 512);
-            WindowIBUBAYI.setLocationRelativeTo(internalFrame1);
-            WindowIBUBAYI.setVisible(true);
         } else if (cmbJnsKlaim.getSelectedItem().equals("-")) {
             JOptionPane.showMessageDialog(null, "Silahkan pilih dulu salah satu pilihan jenis klaim yang akan diproses,...!!");
             cmbJnsKlaim.requestFocus();

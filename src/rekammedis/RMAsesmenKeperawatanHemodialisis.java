@@ -896,7 +896,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -914,7 +913,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -932,7 +930,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnBatal);
 
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
-        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -950,7 +947,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnHapus);
 
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -998,7 +994,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnPrint);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -1016,7 +1011,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnAll);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -1092,7 +1086,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         TnmDiisi.setBounds(115, 2268, 390, 23);
 
         BtnDiisi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnDiisi.setMnemonic('2');
         BtnDiisi.setToolTipText("Alt+2");
         BtnDiisi.setName("BtnDiisi"); // NOI18N
         BtnDiisi.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -1137,7 +1130,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         jLabel12.setBounds(0, 66, 110, 23);
 
         Ttanggal.setEditable(false);
-        Ttanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
+        Ttanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         Ttanggal.setDisplayFormat("dd-MM-yyyy");
         Ttanggal.setName("Ttanggal"); // NOI18N
         Ttanggal.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2584,7 +2577,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         chkTglGizi.setBounds(115, 1186, 70, 23);
 
         TtglGizi.setEditable(false);
-        TtglGizi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
+        TtglGizi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         TtglGizi.setDisplayFormat("dd-MM-yyyy");
         TtglGizi.setName("TtglGizi"); // NOI18N
         TtglGizi.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2675,7 +2668,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         scrollPane4.setBounds(115, 1270, 615, 180);
 
         BtnPasteHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
-        BtnPasteHasil.setMnemonic('L');
         BtnPasteHasil.setText("Paste");
         BtnPasteHasil.setToolTipText("Alt+L");
         BtnPasteHasil.setName("BtnPasteHasil"); // NOI18N
@@ -3276,7 +3268,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass9.add(jLabel19);
 
         DTPCari1.setEditable(false);
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -3290,7 +3282,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass9.add(jLabel21);
 
         DTPCari2.setEditable(false);
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -3312,7 +3304,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass9.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('T');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+T");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -3508,41 +3499,609 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if (tbAsesmen.getSelectedRow() > -1) {
             Map<String, Object> param = new HashMap<>();
-            param.put("namars", akses.getnamars());            
+            param.put("namars", akses.getnamars());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
             param.put("norm", TNoRM.getText());
             param.put("nmpasien", TPasien.getText());
             param.put("tgllahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d-%m-%Y') from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
+            param.put("tglJamAsesmen", Valid.SetTglINDONESIA(Valid.SetTgl(Ttanggal.getSelectedItem() + "")) + " / "
+                    + cmbJam.getSelectedItem().toString() + ":" + cmbMnt.getSelectedItem().toString() + " WITA");
+            
+            if (TnoMesin.getText().equals("")) {
+                param.put("noMesin", ".................");
+            } else {
+                param.put("noMesin", TnoMesin.getText());
+            }
+            
+            if (ThemoKe.getText().equals("")) {
+                param.put("hemoKe", "........");
+            } else {
+                param.put("hemoKe", ThemoKe.getText());
+            }
+            
+            if (TtipeDialisiser.getText().equals("")) {
+                param.put("tipeDialiser", ".................");
+            } else {
+                param.put("tipeDialiser", TtipeDialisiser.getText());
+            }
+            
+            if (TdxMedis.getText().equals("")) {
+                param.put("dxMedis", ".................");
+            } else {
+                param.put("dxMedis", TdxMedis.getText());
+            }
+            
+            if (cmbRiwAlergiObat.getSelectedIndex() == 1) {
+                if (TketRiwAlergiObat.getText().equals("")) {
+                    param.put("riwAlergi", cmbRiwAlergiObat.getSelectedItem().toString() + ", ...................");
+                } else {
+                    param.put("riwAlergi", cmbRiwAlergiObat.getSelectedItem().toString() + ", " + TketRiwAlergiObat.getText());
+                }
+            } else {
+                param.put("riwAlergi", cmbRiwAlergiObat.getSelectedItem().toString());
+            }
+            
+            param.put("caraByr", TcaraByr.getText());
+            param.put("pekerjaan", Tpekerjaan.getText());
+            
+            if (chkSesakNfs.isSelected() == true) {
+                param.put("sesak", "V");
+            } else {
+                param.put("sesak", "");
+            }
 
-            param.put("tanggal", "Pengkajian Tanggal " + Valid.SetTglINDONESIA(Sequel.cariIsi("select tgl_asesmen from asesmen_restrain where no_rawat='" + TNoRw.getText() + "'"))
-                    + ", Pukul : " + Sequel.cariIsi("select time_format(jam_asesmen,'%H:%i') from asesmen_restrain where no_rawat='" + TNoRw.getText() + "'") + " WITA");
-            param.put("petugas", "(" + TnmDiisi.getText() + ")");
+            if (chkMual.isSelected() == true) {
+                param.put("mual", "V");
+            } else {
+                param.put("mual", "");
+            }
+
+            if (chkGatal.isSelected() == true) {
+                param.put("gatal", "V");
+            } else {
+                param.put("gatal", "");
+            }
+
+            if (chkLainKeluhan.isSelected() == true) {
+                param.put("lainKeluhan", "V");
+                if (TlainKeluhan.getText().equals("")) {
+                    param.put("ketLainKeluhan", "Lain-lain : .................");
+                } else {
+                    param.put("ketLainKeluhan", "Lain-lain : " + TlainKeluhan.getText());
+                }             
+            } else {
+                param.put("lainKeluhan", "");
+                param.put("ketLainKeluhan", "Lain-lain");
+            }
+            
+            param.put("nyeriVas", cmbNyeriVas.getSelectedItem().toString());
+            
+            if (cmbSkalaNyeri.getSelectedIndex() == 6) {
+                if (Tkronik.getText().equals("")) {
+                    param.put("skalaNyeri", cmbSkalaNyeri.getSelectedItem().toString());
+                } else {
+                    param.put("skalaNyeri", cmbSkalaNyeri.getSelectedItem().toString() + " " + Tkronik.getText());
+                }
+            } else {
+                param.put("skalaNyeri", cmbSkalaNyeri.getSelectedItem().toString());
+            }
+            
+            if (cmbKeadaanUmum.getSelectedIndex() == 4) {
+                if (TlainKeadaanUmum.getText().equals("")) {
+                    param.put("keadaanUmum", cmbKeadaanUmum.getSelectedItem().toString());
+                } else {
+                    param.put("keadaanUmum", cmbKeadaanUmum.getSelectedItem().toString() + " : " + TlainKeadaanUmum.getText());
+                }
+            } else {
+                param.put("keadaanUmum", cmbKeadaanUmum.getSelectedItem().toString());
+            }
+            
+            param.put("kesadaran", cmbKesadaran.getSelectedItem().toString());
+            
+            if (Ttd.getText().equals("")) {
+                param.put("tensi", "..........");
+            } else {
+                param.put("tensi", Ttd.getText());
+            }
+            
+            if (chkReguler.isSelected() == true) {
+                param.put("reguler", "V");
+            } else {
+                param.put("reguler", "");
+            }
+            
+            if (chkIreguler.isSelected() == true) {
+                param.put("ireguler", "V");
+            } else {
+                param.put("ireguler", "");
+            }
+            
+            if (TfrekuensiNadi.getText().equals("")) {
+                param.put("frekNadi", "..........");
+            } else {
+                param.put("frekNadi", TfrekuensiNadi.getText());
+            }
+            
+            if (chkNormal.isSelected() == true) {
+                param.put("normal", "V");
+            } else {
+                param.put("normal", "");
+            }
+            
+            if (chkKusmaul.isSelected() == true) {
+                param.put("kusmaul", "V");
+            } else {
+                param.put("kusmaul", "");
+            }
+            
+            if (chkDispnea.isSelected() == true) {
+                param.put("dispnea", "V");
+            } else {
+                param.put("dispnea", "");
+            }
+            
+            if (chkEdemaParu.isSelected() == true) {
+                param.put("edemaParu", "V");
+            } else {
+                param.put("edemaParu", "");
+            }
+            
+            if (chkLainRespirasi.isSelected() == true) {
+                param.put("lainRespi", "V");
+                if (TlainRespirasi.getText().equals("")) {
+                    param.put("ketLainRespi", "Lain-lain : .................");
+                } else {
+                    param.put("ketLainRespi", "Lain-lain : " + TlainRespirasi.getText());
+                }                
+            } else {
+                param.put("lainRespi", "");
+                param.put("ketLainRespi", "Lain-lain");
+            }
+            
+            if (TfrekuensiRespirasi.getText().equals("")) {
+                param.put("frekRespi", "..........");
+            } else {
+                param.put("frekRespi", TfrekuensiRespirasi.getText());
+            }
+            
+            if (chkTdkAnemis.isSelected() == true) {
+                param.put("tdkAnemis", "V");
+            } else {
+                param.put("tdkAnemis", "");
+            }
+            
+            if (chkAnemis.isSelected() == true) {
+                param.put("anemis", "V");
+            } else {
+                param.put("anemis", "");
+            }
+            
+            if (chkLainKonjung.isSelected() == true) {
+                param.put("lainKonjung", "V");
+                if (TlainKonjung.getText().equals("")) {
+                    param.put("ketLainKonjung", "Lain-lain : .................");
+                } else {
+                    param.put("ketLainKonjung", "Lain-lain : " + TlainKonjung.getText());
+                }                
+            } else {
+                param.put("lainKonjung", "");
+                param.put("ketLainKonjung", "Lain-lain");
+            }
+            
+            if (chkTdkEdema.isSelected() == true) {
+                param.put("tdkEdema", "V");
+            } else {
+                param.put("tdkEdema", "");
+            }
+            
+            if (chkDehidrasi.isSelected() == true) {
+                param.put("dehidrasi", "V");
+            } else {
+                param.put("dehidrasi", "");
+            }
+            
+            if (chkEdema.isSelected() == true) {
+                param.put("edema", "V");
+            } else {
+                param.put("edema", "");
+            }
+            
+            if (chkEdemaAna.isSelected() == true) {
+                param.put("edemaAnas", "V");
+            } else {
+                param.put("edemaAnas", "");
+            }
+            
+            if (chkPucat.isSelected() == true) {
+                param.put("pucat", "V");
+            } else {
+                param.put("pucat", "");
+            }
+            
+            if (chkAcites.isSelected() == true) {
+                param.put("acites", "V");
+            } else {
+                param.put("acites", "");
+            }
+            
+            if (TpreHd.getText().equals("")) {
+                param.put("preHD", ".........");
+            } else {
+                param.put("preHD", TpreHd.getText());
+            }
+            
+            if (TposHdlalu.getText().equals("")) {
+                param.put("postHdlalu", ".........");
+            } else {
+                param.put("postHdlalu", TposHdlalu.getText());
+            }
+            
+            if (TbbKering.getText().equals("")) {
+                param.put("bbKering", ".........");
+            } else {
+                param.put("bbKering", TbbKering.getText());
+            }
+            
+            if (TbbPostHd.getText().equals("")) {
+                param.put("bbPostHD", ".........");
+            } else {
+                param.put("bbPostHD", TbbPostHd.getText());
+            }
+            
+            if (chkAvFistula.isSelected() == true) {
+                param.put("avFistula", "V");
+            } else {
+                param.put("avFistula", "");
+            }
+            
+            if (chkSubClavian.isSelected() == true) {
+                param.put("sub", "V");
+            } else {
+                param.put("sub", "");
+            }
+            
+            if (chkJugular.isSelected() == true) {
+                param.put("jugular", "V");
+            } else {
+                param.put("jugular", "");
+            }
+            
+            if (chkFemoralHD.isSelected() == true) {
+                param.put("femoHD", "V");
+            } else {
+                param.put("femoHD", "");
+            }
+            
+            if (chkKanan.isSelected() == true) {
+                param.put("kanan", "V");
+            } else {
+                param.put("kanan", "");
+            }
+            
+            if (chkKiri.isSelected() == true) {
+                param.put("kiri", "V");
+            } else {
+                param.put("kiri", "");
+            }
+            
+            param.put("riwayatJatuh", cmbRiwJatuh.getSelectedItem().toString());
+            param.put("diagSekunder", cmbDiagSekunder.getSelectedItem().toString());
+            param.put("alatBantu", cmbAlatBantu.getSelectedItem().toString());
+            param.put("memakai", cmbMemakai.getSelectedItem().toString());
+            param.put("cara", cmbCaraBerjalan.getSelectedItem().toString());
+            param.put("statusMental", cmbStatus.getSelectedItem().toString());
+            
+            param.put("skorRJriwJth", TskorRiw.getText());
+            param.put("skorRJdiag", TskorDiag.getText());
+            param.put("skorRJalat", TskorAlat.getText());
+            param.put("skorRJmem", TskorMemakai.getText());
+            param.put("skorRJcara", TskorCara.getText());
+            param.put("skorRJstatus", TskorStatus.getText());
+            param.put("skorRJtotal", TskorTotalRJ.getText());
+            param.put("kesimpulanRJ", TkesimpulanRJ.getText());
+            
+            if (TasesmenFungsional.getText().equals("")) {
+                param.put("asesmen", ".........");
+            } else {
+                param.put("asesmen", TasesmenFungsional.getText());
+            }
+            
+            param.put("skorDep1", TskorDep1.getText());
+            param.put("skorDep2", TskorDep2.getText());
+            param.put("skorDep3", TskorDep3.getText());
+            param.put("skorDep4", TskorDep4.getText());
+            param.put("skorDep5", TskorDep5.getText());
+            param.put("skorDep6", TskorDep6.getText());
+            param.put("skorDep7", TskorDep7.getText());
+            param.put("skorDep8", TskorDep8.getText());
+            param.put("skorDep9", TskorDep9.getText());
+            param.put("skorDep10", TskorDep10.getText());
+            param.put("skorIn1", TskorIN1.getText());
+            param.put("skorIn2", TskorIN2.getText());
+            param.put("skorIn3", TskorIN3.getText());
+            param.put("skorIn4", TskorIN4.getText());
+            param.put("skorIn5", TskorIN5.getText());
+            param.put("skorIn6", TskorIN6.getText());
+            param.put("skorIn7", TskorIN7.getText());
+            param.put("skorIn8", TskorIN8.getText());
+            param.put("skorIn9", TskorIN9.getText());
+            param.put("skorIn10", TskorIN10.getText());
+            param.put("skorTotIndex", TskorTotalIndex.getText());
+            param.put("kriteria", Tkriteria.getText());
+            param.put("keteranganIndex", cmbKeterangan.getSelectedItem().toString());            
+            
+            if (chkTglGizi.isSelected() == true) {
+                param.put("tglGizi", Valid.SetTglINDONESIA(Valid.SetTgl(TtglGizi.getSelectedItem() + "")));
+                if (chkMst.isSelected() == true) {
+                    param.put("mst", "V");
+                    if (Tskor.getText().equals("")) {
+                        param.put("skorMst", ".......");
+                    } else {
+                        param.put("skorMst", Tskor.getText());
+                    }
+                } else {
+                    param.put("mst", "");
+                }
+
+                if (Trekomendasi.getText().equals("")) {
+                    param.put("rekomendasi", "................\n");
+                } else {
+                    param.put("rekomendasi", Trekomendasi.getText()+"\n");
+                }
+            } else {
+                param.put("tglGizi", "................");
+                param.put("mst", "");
+                param.put("skorMst", ".......");
+                param.put("rekomendasi", "................\n");
+            }
+            
+            if (TpemeriksaanPenunjang.getText().equals("")) {
+                param.put("pemeriksaanPenunjang", "....................\n");
+            } else {
+                param.put("pemeriksaanPenunjang", TpemeriksaanPenunjang.getText() + "\n");
+            }
+            
+            if (cmbKendala.getSelectedIndex() == 1) {
+                if (Tkendala.getText().equals("")) {
+                    param.put("kendala", cmbKendala.getSelectedItem().toString() + ", Jelaskan .............");
+                } else {
+                    param.put("kendala", cmbKendala.getSelectedItem().toString() + ", Jelaskan " + Tkendala.getText());
+                }
+            } else {
+                param.put("kendala", cmbKendala.getSelectedItem().toString());
+            }
+            
+            if (cmbMerawat.getSelectedIndex() == 1) {
+                if (Tmerawat.getText().equals("")) {
+                    param.put("merawat", cmbMerawat.getSelectedItem().toString() + ", Jelaskan .............");
+                } else {
+                    param.put("merawat", cmbMerawat.getSelectedItem().toString() + ", Jelaskan " + Tmerawat.getText());
+                }
+            } else {
+                param.put("merawat", cmbMerawat.getSelectedItem().toString());
+            }
+            
+            if (chkTenang.isSelected() == true) {
+                param.put("tenang", "V");
+            } else {
+                param.put("tenang", "");
+            }
+            
+            if (chkGelisah.isSelected() == true) {
+                param.put("gelisah", "V");
+            } else {
+                param.put("gelisah", "");
+            }
+            
+            if (chkTakut.isSelected() == true) {
+                param.put("takut", "V");
+            } else {
+                param.put("takut", "");
+            }
+            
+            if (chkMarah.isSelected() == true) {
+                param.put("marah", "V");
+            } else {
+                param.put("marah", "");
+            }
+            
+            if (chkMudah.isSelected() == true) {
+                param.put("mudah", "V");
+            } else {
+                param.put("mudah", "");
+            }
+            
+            if (Tspiritual.getText().equals("")) {
+                param.put("spiritual", "..............\n");
+            } else {
+                param.put("spiritual", Tspiritual.getText() + "\n");
+            }
+            
+            if (Tkebutuhan.getText().equals("")) {
+                param.put("kebutuhan", "..............\n");
+            } else {
+                param.put("kebutuhan", Tkebutuhan.getText() + "\n");
+            }
+            
+            if (TdiagnosaKeper.getText().equals("")) {
+                param.put("diagKeperawatan", "..............");
+            } else {
+                param.put("diagKeperawatan", TdiagnosaKeper.getText());
+            }
+            
+            if (chkKelebihan.isSelected() == true) {
+                param.put("kelebihan", "V");
+            } else {
+                param.put("kelebihan", "");
+            }
+            
+            if (chkGangguanPerfusi.isSelected() == true) {
+                param.put("gangPerfusi", "V");
+            } else {
+                param.put("gangPerfusi", "");
+            }
+            
+            if (chkGangguanKeseimbangan.isSelected() == true) {
+                param.put("gangKeseimbangan", "V");
+            } else {
+                param.put("gangKeseimbangan", "");
+            }
+            
+            if (chkPenurunan.isSelected() == true) {
+                param.put("penurunan", "V");
+            } else {
+                param.put("penurunan", "");
+            }
+            
+            if (chkNutrisi.isSelected() == true) {
+                param.put("nutrisi", "V");
+            } else {
+                param.put("nutrisi", "");
+            }
+            
+            if (chkKetidakpatuhan.isSelected() == true) {
+                param.put("ketidakpatuhan", "V");
+            } else {
+                param.put("ketidakpatuhan", "");
+            }
+            
+            if (chkGangguanTerhadap.isSelected() == true) {
+                param.put("gangTerhadap", "V");
+            } else {
+                param.put("gangTerhadap", "");
+            }
+            
+            if (chkGangguanRasa.isSelected() == true) {
+                param.put("gangRasa", "V");
+            } else {
+                param.put("gangRasa", "");
+            }
+            
+            if (chkMonitorBerat.isSelected() == true) {
+                param.put("monBerat", "V");
+            } else {
+                param.put("monBerat", "");
+            }
+            
+            if (chkAturPosisi.isSelected() == true) {
+                param.put("aturPosisi", "V");
+            } else {
+                param.put("aturPosisi", "");
+            }
+            
+            if (chkBerikan.isSelected() == true) {
+                param.put("berikan", "V");
+            } else {
+                param.put("berikan", "");
+            }
+            
+            if (chkObservasi.isSelected() == true) {
+                param.put("observasi", "V");
+            } else {
+                param.put("observasi", "");
+            }
+            
+            if (chkBilaPasien.isSelected() == true) {
+                param.put("bila", "V");
+            } else {
+                param.put("bila", "");
+            }
+            
+            if (chkHentikan.isSelected() == true) {
+                param.put("hentikan", "V");
+            } else {
+                param.put("hentikan", "");
+            }
+            
+            if (chkKaji.isSelected() == true) {
+                param.put("kaji", "V");
+            } else {
+                param.put("kaji", "");
+            }
+            
+            if (chkPosisikan.isSelected() == true) {
+                param.put("posisikan", "V");
+            } else {
+                param.put("posisikan", "");
+            }
+            
+            if (chkPenkes.isSelected() == true) {
+                param.put("penkes", "V");
+                if (TketAvShunt.getText().equals("")) {
+                    param.put("ketAvShunt", "PENKES : Diet, AV-Shunt, ................");
+                } else {
+                    param.put("ketAvShunt", "PENKES : Diet, AV-Shunt, " + TketAvShunt.getText());
+                }
+            } else {
+                param.put("penkes", "");
+                param.put("ketAvShunt", "PENKES : Diet, AV-Shunt, ................");
+            }
+            
+            if (chkMonitorTandaInfeksi.isSelected() == true) {
+                param.put("montaInfeksi", "V");
+            } else {
+                param.put("montaInfeksi", "");
+            }
+            
+            if (chkGanti.isSelected() == true) {
+                param.put("ganti", "V");
+            } else {
+                param.put("ganti", "");
+            }
+            
+            if (chkMonitorTandaHipo.isSelected() == true) {
+                param.put("montaHipo", "V");
+            } else {
+                param.put("montaHipo", "");
+            }
+            
+            if (chkLakukan.isSelected() == true) {
+                param.put("lakukan", "V");
+            } else {
+                param.put("lakukan", "");
+            }
+            
+            if (Tdp.getText().equals("")) {
+                param.put("dp", ".....................\n");
+            } else {
+                param.put("dp", Tdp.getText() + "\n");
+            }
+            
+            if (TnmDiisi.getText().equals("")) {
+                param.put("diisiOleh", ".....................");
+            } else {
+                param.put("diisiOleh", TnmDiisi.getText());
+            }            
 
             if (cmbPilihCetak.getSelectedIndex() == 0) {
                 String isi = "";
                 if (nip.equals("") || nip.equals("-") || nip.equals("--")) {
-                    JOptionPane.showMessageDialog(rootPane, "Nama Perawat/Bidan harus diisi dulu,..");
+                    JOptionPane.showMessageDialog(rootPane, "Nama petugas yang mengisi asesmen awal keperawatan pasien hemodialisis harus diisi dulu,..");
                 } else {
                     isi = Sequel.cariIsi("select replace(kalimat_qrcode,kalimat_qrcode,"
                             + "'" + Valid.kalimatQRcode(Sequel.cariIsi("select jenis_dokumen from kalimat_tte where kode='001'"),
-                                    "Assesmen Restrain Rawat Inap", TnmDiisi.getText(),
-                                    Sequel.cariIsi("select date_format(tgl_asesmen,'%d/%m/%Y') from asesmen_restrain where "
+                                    "Assesmen Awal Keperawatan Pasien Hemodialisis", TnmDiisi.getText(),
+                                    Sequel.cariIsi("select date_format(tgl_asesmen,'%d/%m/%Y') from asesmen_awal_keperawatan_hemodialisis where "
                                             + "no_rawat='" + TNoRw.getText() + "'"),
-                                    Sequel.cariIsi("select jam_asesmen from asesmen_restrain where "
+                                    Sequel.cariIsi("select jam_asesmen from asesmen_awal_keperawatan_hemodialisis where "
                                             + "no_rawat='" + TNoRw.getText() + "'")) + "') from kalimat_tte where kode='001'");
 
                     Valid.cetakQrTte(isi, Sequel.cariFolderTte(), "QRTte.jpg", "select logo from setting");
                     Sequel.queryu("delete from setting_qr where judul = 'QRTte'");
-                    Sequel.menyimpanQr("setting_qr", "'QRTte'", "file QRCode TTE Assesmen Restrain", Sequel.cariFolderPrintTte());
+                    Sequel.menyimpanQr("setting_qr", "'QRTte'", "file QRCode TTE Assesmen Awal Keperawatan Pasien Hemodialisis", Sequel.cariFolderPrintTte());
                     param.put("lokasiQr", Sequel.cariGambar("select gambar from setting_qr where judul = 'QRTte'"));
                     param.put("kalimatTte", Sequel.cariIsi("select replace(kalimat_footer,'##jns_dokumen##',jenis_dokumen) from kalimat_tte where kode='001'"));
                     
-                    Valid.MyReport("rptCetakAsesmenRestrainQr.jasper", "report", "::[ Laporan Asesmen Restrain hal. 1 ]::",
+                    Valid.MyReport("rptCetakAskepHemodialisis2Qr.jasper", "report", "::[ Laporan Assesmen Awal Keperawatan Pasien Hemodialisis hal. 2 ]::",
+                            "SELECT now() tanggal", param);
+                    Valid.MyReport("rptCetakAskepHemodialisis1Qr.jasper", "report", "::[ Laporan Assesmen Awal Keperawatan Pasien Hemodialisis hal. 1 ]::",
                             "SELECT now() tanggal", param);
                     Sequel.hapusIisiFolder(Sequel.cariFolderTte() + File.separator);
                 }
             } else {
-                Valid.MyReport("rptCetakAsesmenRestrain.jasper", "report", "::[ Laporan Asesmen Restrain hal. 1 ]::",
+                Valid.MyReport("rptCetakAskepHemodialisis2.jasper", "report", "::[ Laporan Assesmen Awal Keperawatan Pasien Hemodialisis hal. 2 ]::",
+                        "SELECT now() tanggal", param);                
+                Valid.MyReport("rptCetakAskepHemodialisis1.jasper", "report", "::[ Laporan Assesmen Awal Keperawatan Pasien Hemodialisis hal. 1 ]::",
                         "SELECT now() tanggal", param);
             }
             
