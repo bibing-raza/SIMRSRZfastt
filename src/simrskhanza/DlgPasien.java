@@ -57,12 +57,12 @@ public class DlgPasien extends javax.swing.JDialog {
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
     private Connection koneksi = koneksiDB.condb();
-    public DlgPenanggungJawab penjab = new DlgPenanggungJawab(null, false);
-    public DlgKabupaten kab = new DlgKabupaten(null, false);
-    public DlgKecamatan kec = new DlgKecamatan(null, false);
-    public DlgKelurahan kel = new DlgKelurahan(null, false);
-    public DlgBahasa bahasa = new DlgBahasa(null, false);
-    public DlgSuku suku = new DlgSuku(null, false);
+    private DlgPenanggungJawab penjab;
+    private DlgKabupaten kab;
+    private DlgKecamatan kec;
+    private DlgKelurahan kel;
+    private DlgBahasa bahasa;
+    private DlgSuku suku;
     private int pilih = 0, z = 0, j = 0, p_no_ktp = 0, p_tmp_lahir = 0, p_nm_ibu = 0, p_alamat = 0,
             p_pekerjaan = 0, p_no_tlp = 0, p_umur = 0, p_namakeluarga = 0, p_no_peserta = 0,
             p_kelurahan = 0, p_kecamatan = 0, p_kabupaten = 0, p_pekerjaanpj = 0,
@@ -259,315 +259,6 @@ public class DlgPasien extends javax.swing.JDialog {
         tahun = Sequel.cariIsi("select tahun from set_urut_no_rkm_medis");
         bulan = Sequel.cariIsi("select bulan from set_urut_no_rkm_medis");
         posisitahun = Sequel.cariIsi("select posisi_tahun_bulan from set_urut_no_rkm_medis");
-
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (penjab.getTable().getSelectedRow() != -1) {
-                        Kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
-                        nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
-                    }
-                    Kdpnj.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        penjab.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
-
-        suku.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (suku.getTable().getSelectedRow() != -1) {
-                        kdsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 0).toString());
-                        nmsukubangsa.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 1).toString());
-                        BtnBahasa.requestFocus();
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        suku.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        suku.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
-
-        bahasa.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (bahasa.getTable().getSelectedRow() != -1) {
-                        kdbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 0).toString());
-                        nmbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 1).toString());
-                        BtnSimpan.requestFocus();
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        bahasa.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        bahasa.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
-
-        kab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (kab.getTable().getSelectedRow() != -1) {
-                        if (pilih == 1) {
-                            Kabupaten.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
-                            Kabupaten.requestFocus();
-                        } else if (pilih == 2) {
-                            Kabupaten2.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
-                            Kabupaten2.requestFocus();
-                        } else if (pilih == 3) {
-                            KabupatenPj.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
-                            KabupatenPj.requestFocus();
-                        } else if (pilih == 4) {
-                            KabupatenDom.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
-                            KabupatenDom.requestFocus();
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        kec.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (kec.getTable().getSelectedRow() != -1) {
-                        if (pilih == 1) {
-                            Kecamatan.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
-                            Kecamatan.requestFocus();
-                        } else if (pilih == 2) {
-                            Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
-                            Kecamatan2.requestFocus();
-                        } else if (pilih == 3) {
-                            KecamatanPj.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
-                            KecamatanPj.requestFocus();
-                        } else if (pilih == 4) {
-                            KecamatanDom.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
-                            KecamatanDom.requestFocus();
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        kel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPasien")) {
-                    if (kel.getTable().getSelectedRow() != -1) {
-                        if (pilih == 1) {
-                            Kelurahan.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
-                            Kelurahan.requestFocus();
-                        } else if (pilih == 2) {
-                            Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
-                            Kelurahan2.requestFocus();
-                        } else if (pilih == 3) {
-                            KelurahanPj.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
-                            KelurahanPj.requestFocus();
-                        } else if (pilih == 4) {
-                            KelurahanDom.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
-                            KelurahanDom.requestFocus();
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
 
         try {
             pssetalamat = koneksi.prepareStatement("select * from set_alamat_pasien");
@@ -3603,6 +3294,7 @@ private void KdpnjKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kdp
 }//GEN-LAST:event_KdpnjKeyPressed
 
 private void BtnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPenjabActionPerformed
+    initPenjab();
     akses.setform("DlgPasien");
     penjab.isCek();
     penjab.onCari();
@@ -3875,6 +3567,7 @@ private void KabupatenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
 }//GEN-LAST:event_KabupatenKeyPressed
 
 private void BtnKelurahanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanActionPerformed
+    initKelurahan();
     akses.setform("DlgPasien");
     pilih = 1;
     kel.setSize(703, 384);
@@ -3885,6 +3578,7 @@ private void BtnKelurahanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
 }//GEN-LAST:event_BtnKelurahanActionPerformed
 
 private void BtnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanActionPerformed
+    initKecamatan();
     akses.setform("DlgPasien");
     pilih = 1;
     kec.setSize(703, 384);
@@ -3895,6 +3589,7 @@ private void BtnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
 }//GEN-LAST:event_BtnKecamatanActionPerformed
 
 private void BtnKabupatenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenActionPerformed
+    initKabupaten();
     akses.setform("DlgPasien");
     pilih = 1;
     kab.setSize(703, 384);
@@ -3972,6 +3667,7 @@ private void BtnSeek8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     if (Kecamatan2.getText().equals("")) {
         Valid.textKosong(Kecamatan2, "Kecamatan");
     } else {
+        initKelurahan();
         akses.setform("DlgPasien");
         pilih = 2;
         kel.emptTeks();
@@ -3985,6 +3681,7 @@ private void BtnSeek9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     if (Kabupaten2.getText().equals("")) {
         Valid.textKosong(Kabupaten2, "Kabupaten");
     } else {
+        initKecamatan();
         akses.setform("DlgPasien");
         pilih = 2;
         kec.emptTeks();
@@ -3995,6 +3692,7 @@ private void BtnSeek9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 }//GEN-LAST:event_BtnSeek9ActionPerformed
 
 private void BtnSeek10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek10ActionPerformed
+    initKabupaten();
     akses.setform("DlgPasien");
     pilih = 2;
     kab.emptTeks();
@@ -4286,6 +3984,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_KecamatanPjKeyPressed
 
     private void BtnKecamatanPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanPjActionPerformed
+        initKecamatan();
         akses.setform("DlgPasien");
         pilih = 3;
         kec.setSize(703, 384);
@@ -4327,6 +4026,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_KabupatenPjKeyPressed
 
     private void BtnKabupatenPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenPjActionPerformed
+        initKabupaten();
         akses.setform("DlgPasien");
         pilih = 3;
         kab.setSize(703, 384);
@@ -4337,6 +4037,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_BtnKabupatenPjActionPerformed
 
     private void BtnKelurahanPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanPjActionPerformed
+        initKelurahan();
         akses.setform("DlgPasien");
         pilih = 3;
         kel.setSize(703, 384);
@@ -5052,6 +4753,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_CMbPndMouseClicked
 
     private void BtnSukuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSukuActionPerformed
+        initSuku();
         akses.setform("DlgPasien");
         suku.isCek();
         suku.setSize(1105, 512);
@@ -5071,6 +4773,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_BtnSukuKeyPressed
 
     private void BtnBahasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBahasaActionPerformed
+        initBahasa();
         akses.setform("DlgPasien");
         bahasa.isCek();
         bahasa.setSize(1105, 512);
@@ -5202,6 +4905,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_KelurahanDomKeyPressed
 
     private void BtnKelurahanDomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanDomActionPerformed
+        initKelurahan();
         akses.setform("DlgPasien");
         pilih = 4;
         kel.setSize(703, 384);
@@ -5246,6 +4950,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_KecamatanDomKeyPressed
 
     private void BtnKecamatanDomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanDomActionPerformed
+        initKecamatan();
         akses.setform("DlgPasien");
         pilih = 4;
         kec.setSize(703, 384);
@@ -5290,6 +4995,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }//GEN-LAST:event_KabupatenDomKeyPressed
 
     private void BtnKabupatenDomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenDomActionPerformed
+        initKabupaten();
         akses.setform("DlgPasien");
         pilih = 4;
         kab.setSize(703, 384);
@@ -6387,5 +6093,350 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             tampil();
         }
         emptTeks();
+    }
+    
+    private void initPenjab() {
+        if (penjab == null) {
+            penjab = new DlgPenanggungJawab(null, false);
+
+            penjab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (penjab.getTable().getSelectedRow() != -1) {
+                            Kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
+                            nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
+                        }
+                        Kdpnj.requestFocus();
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            penjab.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKelurahan() {
+        if (kel == null) {
+            kel = new DlgKelurahan(null, false);
+
+            kel.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (kel.getTable().getSelectedRow() != -1) {
+                            if (pilih == 1) {
+                                Kelurahan.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
+                                Kelurahan.requestFocus();
+                            } else if (pilih == 2) {
+                                Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
+                                Kelurahan2.requestFocus();
+                            } else if (pilih == 3) {
+                                KelurahanPj.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
+                                KelurahanPj.requestFocus();
+                            } else if (pilih == 4) {
+                                KelurahanDom.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
+                                KelurahanDom.requestFocus();
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKecamatan() {
+        if (kec == null) {
+            kec = new DlgKecamatan(null, false);
+
+            kec.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (kec.getTable().getSelectedRow() != -1) {
+                            if (pilih == 1) {
+                                Kecamatan.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
+                                Kecamatan.requestFocus();
+                            } else if (pilih == 2) {
+                                Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
+                                Kecamatan2.requestFocus();
+                            } else if (pilih == 3) {
+                                KecamatanPj.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
+                                KecamatanPj.requestFocus();
+                            } else if (pilih == 4) {
+                                KecamatanDom.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
+                                KecamatanDom.requestFocus();
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKabupaten() {
+        if (kab == null) {
+            kab = new DlgKabupaten(null, false);
+
+            kab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (kab.getTable().getSelectedRow() != -1) {
+                            if (pilih == 1) {
+                                Kabupaten.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
+                                Kabupaten.requestFocus();
+                            } else if (pilih == 2) {
+                                Kabupaten2.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
+                                Kabupaten2.requestFocus();
+                            } else if (pilih == 3) {
+                                KabupatenPj.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
+                                KabupatenPj.requestFocus();
+                            } else if (pilih == 4) {
+                                KabupatenDom.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
+                                KabupatenDom.requestFocus();
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initBahasa() {
+        if (bahasa == null) {
+            bahasa = new DlgBahasa(null, false);
+
+            bahasa.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (bahasa.getTable().getSelectedRow() != -1) {
+                            kdbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 0).toString());
+                            nmbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 1).toString());
+                            BtnSimpan.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            bahasa.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            bahasa.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initSuku() {
+        if (suku == null) {
+            suku = new DlgSuku(null, false);
+
+            suku.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (suku.getTable().getSelectedRow() != -1) {
+                            kdsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 0).toString());
+                            nmsukubangsa.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 1).toString());
+                            BtnBahasa.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            suku.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgPasien")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            suku.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
     }
 }

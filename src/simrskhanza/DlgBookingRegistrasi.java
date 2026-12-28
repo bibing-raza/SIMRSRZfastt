@@ -86,7 +86,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private int i = 0, pilihan = 1, cekDataPlg = 0, x = 0, n = 0, kuotaJkn = 0, kuotaNonJkn = 0, jumlahJkn = 0, jumlahNonJkn = 0;
     private BPJSApi api = new BPJSApi();
     public DlgRujukMasuk rujukmasuk = new DlgRujukMasuk(null, false);
-    private DlgPasien pasien = new DlgPasien(null, false);
+    private DlgPasien pasien;
     private BPJSCekReferensiPoli poliBPJS;
     private DlgCariPoli poli;
     private DlgCariDokter2 dokter;    
@@ -97,6 +97,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private BPJSCekReferensiKabupaten kabupaten;
     private BPJSCekReferensiKecamatan kecamatan;
     private BPJSSuratKontrol surat_suratan;
+    private DlgPenanggungJawab penjab;
     private DlgBahasa bahasa;
     private DlgSuku suku;    
     private BPJSCekNoKartu cekViaBPJSKartu = new BPJSCekNoKartu();
@@ -592,64 +593,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         ChkInput.setSelected(false);
         isForm();
         
-        pasien.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (pasien.getTable().getSelectedRow() != -1) {
-                    TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
-                    TPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 2).toString());
-                    jk.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 4).toString());
-                    kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
-                    kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 28).toString());
-                    Sequel.cariIsi("select no_rkm_medis from pasien_mati where no_rkm_medis=? ", rmMati, TNoRM.getText());
-                    Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
-                    Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
-                }
-                BtnPasien.requestFocus();
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                    pasien.dispose();
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
-
         rujukmasuk.WindowPerujuk.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {
@@ -685,76 +628,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
 
             @Override
             public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgBookingRegistrasi")) {
-                    if (pasien.penjab.getTable().getSelectedRow() != -1) {
-                        kdpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 1).toString());
-                        nmpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 2).toString());
-                        verif_data.requestFocus();
-
-                        if (akses.getkode().equals("Admin Utama") || (kdpnj.getText().equals("B01") || (kdpnj.getText().equals("A03")))) {
-                            FormInput.setEnabledAt(1, true);
-                            FormInput.setEnabledAt(2, true);
-                            FormInput.setEnabledAt(3, true);
-                            tampilCekFinger();
-                        } else if ((!kdpnj.getText().equals("B01") || (!kdpnj.getText().equals("A03")))) {
-                            FormInput.setEnabledAt(1, false);
-                            FormInput.setEnabledAt(2, false);
-                            FormInput.setEnabledAt(3, false);
-                            FormInput.setSelectedIndex(0);
-                            emptKelengkapanSEP();
-                            
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgBookingRegistrasi")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        pasien.penjab.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
             }
         });
 
@@ -1210,19 +1083,9 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         Popup1.add(ppRencanaKontrollagi1);
 
         TanggalBooking.setEditable(false);
-        TanggalBooking.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        TanggalBooking.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         TanggalBooking.setDisplayFormat("dd-MM-yyyy");
         TanggalBooking.setName("TanggalBooking"); // NOI18N
-        TanggalBooking.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                TanggalBookingItemStateChanged(evt);
-            }
-        });
-        TanggalBooking.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TanggalBookingKeyPressed(evt);
-            }
-        });
 
         WindowCariNoRujuk.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowCariNoRujuk.setName("WindowCariNoRujuk"); // NOI18N
@@ -1787,7 +1650,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         R2.setPreferredSize(new java.awt.Dimension(125, 23));
         panelCari.add(R2);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1805,7 +1668,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         jLabel22.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel22);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1825,7 +1688,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         R3.setPreferredSize(new java.awt.Dimension(135, 23));
         panelCari.add(R3);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
         DTPCari3.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1843,7 +1706,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel25);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
         DTPCari4.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1998,7 +1861,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         jLabel14.setBounds(0, 66, 115, 23);
 
         TanggalPeriksa.setEditable(false);
-        TanggalPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        TanggalPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         TanggalPeriksa.setDisplayFormat("dd-MM-yyyy");
         TanggalPeriksa.setName("TanggalPeriksa"); // NOI18N
         TanggalPeriksa.addActionListener(new java.awt.event.ActionListener() {
@@ -2084,11 +1947,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
 
         kdboking.setEditable(false);
         kdboking.setName("kdboking"); // NOI18N
-        kdboking.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kdbokingKeyPressed(evt);
-            }
-        });
         panelisi1.add(kdboking);
         kdboking.setBounds(607, 10, 130, 23);
 
@@ -2386,7 +2244,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         jLabel28.setBounds(0, 67, 95, 23);
 
         TanggalRujuk.setEditable(false);
-        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        TanggalRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         TanggalRujuk.setDisplayFormat("dd-MM-yyyy");
         TanggalRujuk.setName("TanggalRujuk"); // NOI18N
         TanggalRujuk.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -2962,7 +2820,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         LabTglkll.setBounds(0, 38, 90, 23);
 
         TanggalKejadian.setEditable(false);
-        TanggalKejadian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
+        TanggalKejadian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-12-2026" }));
         TanggalKejadian.setDisplayFormat("dd-MM-yyyy");
         TanggalKejadian.setName("TanggalKejadian"); // NOI18N
         TanggalKejadian.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -3553,6 +3411,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_NoRegKeyPressed
 
     private void BtnPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPasienActionPerformed
+        initPasien();
         pasien.emptTeks();
         pasien.isCek();
         pasien.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
@@ -3592,26 +3451,15 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_kdpnjKeyPressed
 
     private void btnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjabActionPerformed
+        initPenjab();
         akses.setform("DlgBookingRegistrasi");
-        pasien.penjab.onCari();
-        pasien.penjab.isCek();
-        pasien.penjab.setSize(906, 729);
-        pasien.penjab.setLocationRelativeTo(internalFrame1);
-        pasien.penjab.setVisible(true);
-        pasien.penjab.onCari();
+        penjab.onCari();
+        penjab.isCek();
+        penjab.setSize(906, 729);
+        penjab.setLocationRelativeTo(internalFrame1);
+        penjab.setVisible(true);
+        penjab.onCari();
     }//GEN-LAST:event_btnPenjabActionPerformed
-
-    private void kdbokingKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdbokingKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_kdbokingKeyPressed
-
-    private void TanggalBookingItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalBookingItemStateChanged
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TanggalBookingItemStateChanged
-
-    private void TanggalBookingKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalBookingKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TanggalBookingKeyPressed
 
     private void TanggalPeriksaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalPeriksaActionPerformed
         cekHariLibur();
@@ -7072,6 +6920,146 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 public void keyPressed(KeyEvent e) {
                     if (e.getKeyCode() == KeyEvent.VK_SPACE) {
                         poliBPJS.dispose();
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initPenjab() {
+        if (penjab == null) {
+            penjab = new DlgPenanggungJawab(null, false);
+
+            penjab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgBookingRegistrasi")) {
+                        if (penjab.getTable().getSelectedRow() != -1) {
+                            kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
+                            nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
+                            verif_data.requestFocus();
+
+                            if (akses.getadmin() == true || (kdpnj.getText().equals("B01") || (kdpnj.getText().equals("A03")))) {
+                                FormInput.setEnabledAt(1, true);
+                                FormInput.setEnabledAt(2, true);
+                                FormInput.setEnabledAt(3, true);
+                                tampilCekFinger();
+                            } else if ((!kdpnj.getText().equals("B01") || (!kdpnj.getText().equals("A03")))) {
+                                FormInput.setEnabledAt(1, false);
+                                FormInput.setEnabledAt(2, false);
+                                FormInput.setEnabledAt(3, false);
+                                FormInput.setSelectedIndex(0);
+                                emptKelengkapanSEP();
+
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgBookingRegistrasi")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            penjab.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initPasien() {
+        if (pasien == null) {
+            pasien = new DlgPasien(null, false);
+
+            pasien.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (pasien.getTable().getSelectedRow() != -1) {
+                        TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
+                        TPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 2).toString());
+                        jk.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 4).toString());
+                        kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
+                        kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 28).toString());
+                        Sequel.cariIsi("select no_rkm_medis from pasien_mati where no_rkm_medis=? ", rmMati, TNoRM.getText());
+                        Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
+                        Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
+                    }
+                    BtnPasien.requestFocus();
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            pasien.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                        pasien.dispose();
                     }
                 }
 

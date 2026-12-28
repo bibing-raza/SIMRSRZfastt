@@ -33,7 +33,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgCariPoli;
-import simrskhanza.DlgPasien;
+import simrskhanza.DlgPenanggungJawab;
 import simrskhanza.frmUtama;
 
 /**
@@ -46,7 +46,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
     private sekuel Sequel = new sekuel();
     private DlgCariPoli poli = new DlgCariPoli(null, false);
     private validasi Valid = new validasi();
-    private DlgPasien pasien = new DlgPasien(null, false);
+    private DlgPenanggungJawab penjab;
     private PreparedStatement psjamshift, pspasienralan, psbilling, pspasienranap, pspemasukan, pspengeluaran;
     private ResultSet rs, rspasien, rsbilling;
     private String tanggal2 = "",
@@ -92,69 +92,79 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         initComponents();
         this.setLocation(10,10);
         setSize(457,249);
-        tabModeRalan=new DefaultTableModel(null,new Object[]{
-            "Tanggal","No.Nota","No. RM","Nama Pasien","Jenis Bayar","Perujuk","Registrasi","Obat+Emb+Tsl",
-            "Paket Tindakan","Laborat","Radiologi","Tambahan","Potongan","Total","Dokter"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        
+        tabModeRalan = new DefaultTableModel(null, new Object[]{
+            "Tanggal", "No.Nota", "No. RM", "Nama Pasien", "Jenis Bayar", "Perujuk", "Registrasi", "Obat+Emb+Tsl",
+            "Paket Tindakan", "Laborat", "Radiologi", "Tambahan", "Potongan", "Total", "Dokter"}) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
         };
 
         tbRalan.setModel(tabModeRalan);
-        tbRalan.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRalan.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbRalan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         for (i = 0; i < 15; i++) {
             TableColumn column = tbRalan.getColumnModel().getColumn(i);
-            if(i==0){
+            if (i == 0) {
                 column.setPreferredWidth(130);
-            }else if(i==1){
+            } else if (i == 1) {
                 column.setPreferredWidth(105);
-            }else if(i==3){
+            } else if (i == 3) {
                 column.setPreferredWidth(170);
-            }else if(i==4){
+            } else if (i == 4) {
                 column.setPreferredWidth(85);
-            }else if(i==5){
+            } else if (i == 5) {
                 column.setPreferredWidth(90);
-            }else if(i==14){
-                column.setPreferredWidth(250);                
-            }else{
+            } else if (i == 14) {
+                column.setPreferredWidth(250);
+            } else {
                 column.setPreferredWidth(85);
             }
         }
 
         tbRalan.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabModeRanap=new DefaultTableModel(null,new Object[]{
-            "Tanggal","No.Nota","No. RM","Nama Pasien","Jenis Bayar","Perujuk","Registrasi","Tindakan","Obt+Emb+Tsl",
-            "Retur Obat","Resep Pulang","Laborat","Radiologi","Potongan","Tambahan","Kamar+Service","Operasi","Harian","Total"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        tabModeRanap = new DefaultTableModel(null, new Object[]{
+            "Tanggal", "No.Nota", "No. RM", "Nama Pasien", "Jenis Bayar", "Perujuk", "Registrasi", "Tindakan", "Obt+Emb+Tsl",
+            "Retur Obat", "Resep Pulang", "Laborat", "Radiologi", "Potongan", "Tambahan", "Kamar+Service", "Operasi", "Harian", "Total"}) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
         };
-        tbRanap.setModel(tabModeRanap);        
-        tbRanap.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRanap.setModel(tabModeRanap);
+        tbRanap.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbRanap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         for (i = 0; i < 19; i++) {
             TableColumn column = tbRanap.getColumnModel().getColumn(i);
-            if(i==0){
+            if (i == 0) {
                 column.setPreferredWidth(130);
-            }else if(i==1){
+            } else if (i == 1) {
                 column.setPreferredWidth(105);
-            }else if(i==3){
+            } else if (i == 3) {
                 column.setPreferredWidth(170);
-            }else if(i==4){
+            } else if (i == 4) {
                 column.setPreferredWidth(85);
-            }else if(i==5){
+            } else if (i == 5) {
                 column.setPreferredWidth(90);
-            }else if(i==18){
+            } else if (i == 18) {
                 column.setPreferredWidth(100);
-            }else{
+            } else {
                 column.setPreferredWidth(75);
             }
         }
         tbRanap.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabModePemasukan=new DefaultTableModel(null,new Object[]{
-            "Tanggal","Kategori","Pemasukan","Keterangan"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        tabModePemasukan = new DefaultTableModel(null, new Object[]{
+            "Tanggal", "Kategori", "Pemasukan", "Keterangan"}) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
         };
 
         tbPemasukan.setModel(tabModePemasukan);
@@ -163,23 +173,45 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
         for (i = 0; i < 4; i++) {
             TableColumn column = tbPemasukan.getColumnModel().getColumn(i);
-            if(i==0){
+            if (i == 0) {
                 column.setPreferredWidth(130);
-            }else if(i==1){
+            } else if (i == 1) {
                 column.setPreferredWidth(230);
-            }else if(i==2){
+            } else if (i == 2) {
                 column.setPreferredWidth(100);
-            }else if(i==3){
+            } else if (i == 3) {
                 column.setPreferredWidth(190);
             }
         }
 
         tbPemasukan.setDefaultRenderer(Object.class, new WarnaTable());
         
-        tabModePengeluaran=new DefaultTableModel(null,new Object[]{
-            "Tanggal","Kategori","Pengeluaran","Keterangan"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        tabModePengeluaran = new DefaultTableModel(null, new Object[]{
+            "Tanggal", "Kategori", "Pengeluaran", "Keterangan"}) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
         };
+        
+        tbPengeluaran.setModel(tabModePengeluaran);
+        tbPengeluaran.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPengeluaran.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 4; i++) {
+            TableColumn column = tbPengeluaran.getColumnModel().getColumn(i);
+            if (i == 0) {
+                column.setPreferredWidth(130);
+            } else if (i == 1) {
+                column.setPreferredWidth(230);
+            } else if (i == 2) {
+                column.setPreferredWidth(100);
+            } else if (i == 3) {
+                column.setPreferredWidth(190);
+            }
+        }
+
+        tbPengeluaran.setDefaultRenderer(Object.class, new WarnaTable());
         
         poli.addWindowListener(new WindowListener() {
             @Override
@@ -194,65 +226,10 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             public void windowClosed(WindowEvent e) {
                 if (akses.getform().equals("DlgRekapPerShift")) {
                     if (poli.getTable().getSelectedRow() != -1) {
-//                        if (pilihan == 1) {
                         kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 0).toString());
                         TPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 1).toString());
-//                            switch (TStatus.getText()) {
-//                                case "Baru":
-//                                    TBiaya.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 2).toString());
-//                                    break;
-//                                case "Lama":
-//                                    TBiaya.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 3).toString());
-//                                    break;
-//                                default:
-//                                    TBiaya.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 2).toString());
-//                                    break;
-//                            }
-//                            isNumber();
                         kdpoli.requestFocus();
-//                        } else if (pilihan == 2) {
-//                            CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(), 1).toString());
-//                            CrPoli.requestFocus();
-//                            tampil();
                     }
-                }
-//                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });        
-        
-        pasien.penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgRekapPerShift")) {
-                    if (pasien.penjab.getTable().getSelectedRow() != -1) {
-                        kdpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 1).toString());
-                        nmpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 2).toString());
-                    }
-                    kdpnj.requestFocus();
                 }
             }
 
@@ -272,46 +249,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             public void windowDeactivated(WindowEvent e) {
             }
         });
-
-        pasien.penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgRekapPerShift")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        pasien.penjab.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });        
-
-        tbPengeluaran.setModel(tabModePengeluaran);
-        tbPengeluaran.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbPengeluaran.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-
-        for (i = 0; i < 4; i++) {
-            TableColumn column = tbPengeluaran.getColumnModel().getColumn(i);
-            if(i==0){
-                column.setPreferredWidth(130);
-            }else if(i==1){
-                column.setPreferredWidth(230);
-            }else if(i==2){
-                column.setPreferredWidth(100);
-            }else if(i==3){
-                column.setPreferredWidth(190);
-            }
-        }
-
-        tbPengeluaran.setDefaultRenderer(Object.class, new WarnaTable());
-        
-        
     }
 
     /** This method is called from within the constructor to
@@ -562,7 +499,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         label12.setForeground(new java.awt.Color(0, 0, 0));
         label12.setText("Tgl. Rekap :");
         label12.setName("label12"); // NOI18N
-        label12.setPreferredSize(new java.awt.Dimension(60, 23));
+        label12.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass5.add(label12);
 
         Tgl1.setEditable(false);
@@ -571,7 +508,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         Tgl1.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass5.add(Tgl1);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCari1.setMnemonic('2');
         BtnCari1.setText("Tampilkan Data");
@@ -583,14 +519,8 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 BtnCari1ActionPerformed(evt);
             }
         });
-        BtnCari1.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnCari1KeyPressed(evt);
-            }
-        });
         panelGlass5.add(BtnCari1);
 
-        BtnPrint.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
@@ -602,14 +532,8 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 BtnPrintActionPerformed(evt);
             }
         });
-        BtnPrint.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnPrintKeyPressed(evt);
-            }
-        });
         panelGlass5.add(BtnPrint);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -692,16 +616,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         tbPemasukan.setAutoCreateRowSorter(true);
         tbPemasukan.setName("tbPemasukan"); // NOI18N
         tbPemasukan.getTableHeader().setReorderingAllowed(false);
-        tbPemasukan.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbPemasukanMouseClicked(evt);
-            }
-        });
-        tbPemasukan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                tbPemasukanKeyPressed(evt);
-            }
-        });
         Scroll3.setViewportView(tbPemasukan);
 
         internalFrame4.add(Scroll3, java.awt.BorderLayout.CENTER);
@@ -719,16 +633,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         tbPengeluaran.setAutoCreateRowSorter(true);
         tbPengeluaran.setName("tbPengeluaran"); // NOI18N
         tbPengeluaran.getTableHeader().setReorderingAllowed(false);
-        tbPengeluaran.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbPengeluaranMouseClicked(evt);
-            }
-        });
-        tbPengeluaran.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                tbPengeluaranKeyPressed(evt);
-            }
-        });
         Scroll4.setViewportView(tbPengeluaran);
 
         internalFrame5.add(Scroll4, java.awt.BorderLayout.CENTER);
@@ -739,22 +643,19 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
         panelBiasa1.setName("panelBiasa1"); // NOI18N
         panelBiasa1.setPreferredSize(new java.awt.Dimension(12, 40));
-        panelBiasa1.setLayout(null);
+        panelBiasa1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 7));
 
         label13.setForeground(new java.awt.Color(0, 0, 0));
-        label13.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        label13.setText("Tgl. Laporan : ");
+        label13.setText("Tgl. Laporan :");
         label13.setName("label13"); // NOI18N
-        label13.setPreferredSize(new java.awt.Dimension(80, 23));
+        label13.setPreferredSize(new java.awt.Dimension(90, 23));
         panelBiasa1.add(label13);
-        label13.setBounds(10, 10, 70, 23);
 
         Tgl2.setEditable(false);
         Tgl2.setDisplayFormat("dd-MM-yyyy");
         Tgl2.setName("Tgl2"); // NOI18N
         Tgl2.setPreferredSize(new java.awt.Dimension(100, 23));
         panelBiasa1.add(Tgl2);
-        Tgl2.setBounds(85, 10, 100, 23);
 
         label14.setForeground(new java.awt.Color(0, 0, 0));
         label14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -762,24 +663,19 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(30, 23));
         panelBiasa1.add(label14);
-        label14.setBounds(190, 10, 30, 23);
 
         Tgl3.setEditable(false);
         Tgl3.setDisplayFormat("dd-MM-yyyy");
         Tgl3.setName("Tgl3"); // NOI18N
         Tgl3.setPreferredSize(new java.awt.Dimension(100, 23));
         panelBiasa1.add(Tgl3);
-        Tgl3.setBounds(225, 10, 100, 23);
 
         label15.setForeground(new java.awt.Color(0, 0, 0));
-        label15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         label15.setText("Cara Bayar :");
         label15.setName("label15"); // NOI18N
-        label15.setPreferredSize(new java.awt.Dimension(65, 23));
+        label15.setPreferredSize(new java.awt.Dimension(80, 23));
         panelBiasa1.add(label15);
-        label15.setBounds(330, 10, 65, 23);
 
-        kdpnj.setForeground(new java.awt.Color(0, 0, 0));
         kdpnj.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         kdpnj.setEnabled(false);
         kdpnj.setHighlighter(null);
@@ -791,18 +687,14 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(kdpnj);
-        kdpnj.setBounds(400, 10, 50, 24);
 
         nmpnj.setEditable(false);
-        nmpnj.setForeground(new java.awt.Color(0, 0, 0));
         nmpnj.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         nmpnj.setEnabled(false);
         nmpnj.setName("nmpnj"); // NOI18N
         nmpnj.setPreferredSize(new java.awt.Dimension(180, 24));
         panelBiasa1.add(nmpnj);
-        nmpnj.setBounds(455, 10, 190, 24);
 
-        btnPenjab.setForeground(new java.awt.Color(0, 0, 0));
         btnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPenjab.setMnemonic('2');
         btnPenjab.setToolTipText("ALt+2");
@@ -813,18 +705,14 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(btnPenjab);
-        btnPenjab.setBounds(650, 10, 32, 22);
 
         label16.setForeground(new java.awt.Color(0, 0, 0));
-        label16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         label16.setText("Poli/Unit :");
         label16.setName("label16"); // NOI18N
-        label16.setPreferredSize(new java.awt.Dimension(50, 23));
+        label16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelBiasa1.add(label16);
-        label16.setBounds(690, 10, 50, 23);
 
         kdpoli.setEditable(false);
-        kdpoli.setForeground(new java.awt.Color(0, 0, 0));
         kdpoli.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         kdpoli.setEnabled(false);
         kdpoli.setHighlighter(null);
@@ -836,18 +724,14 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(kdpoli);
-        kdpoli.setBounds(740, 10, 50, 23);
 
         TPoli.setEditable(false);
-        TPoli.setForeground(new java.awt.Color(0, 0, 0));
         TPoli.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         TPoli.setEnabled(false);
         TPoli.setName("TPoli"); // NOI18N
         TPoli.setPreferredSize(new java.awt.Dimension(160, 23));
         panelBiasa1.add(TPoli);
-        TPoli.setBounds(795, 10, 180, 23);
 
-        BtnUnit.setForeground(new java.awt.Color(0, 0, 0));
         BtnUnit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnUnit.setMnemonic('4');
         BtnUnit.setToolTipText("ALt+4");
@@ -858,9 +742,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(BtnUnit);
-        BtnUnit.setBounds(975, 10, 32, 22);
 
-        BtnRefres.setForeground(new java.awt.Color(0, 0, 0));
         BtnRefres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnRefres.setMnemonic('3');
         BtnRefres.setText("Refresh");
@@ -872,13 +754,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 BtnRefresActionPerformed(evt);
             }
         });
-        BtnRefres.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnRefresKeyPressed(evt);
-            }
-        });
         panelBiasa1.add(BtnRefres);
-        BtnRefres.setBounds(1020, 10, 90, 23);
 
         internalFrame1.add(panelBiasa1, java.awt.BorderLayout.PAGE_START);
 
@@ -912,24 +788,16 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
-        if(TabRawat.getSelectedIndex()==0){
-           tampilralan();
-        }else if(TabRawat.getSelectedIndex()==1){
-           tampilranap();
-        }else if(TabRawat.getSelectedIndex()==2){
-           tampilpemasukan();
-        }else if(TabRawat.getSelectedIndex()==3){
-           tampilpengeluaran();
+        if (TabRawat.getSelectedIndex() == 0) {
+            tampilralan();
+        } else if (TabRawat.getSelectedIndex() == 1) {
+            tampilranap();
+        } else if (TabRawat.getSelectedIndex() == 2) {
+            tampilpemasukan();
+        } else if (TabRawat.getSelectedIndex() == 3) {
+            tampilpengeluaran();
         }
     }//GEN-LAST:event_TabRawatMouseClicked
-
-    private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
-        //if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-        //    BtnPrintActionPerformed(null);
-        //}else{
-        //    Valid.pindah(evt,BtnAll,BtnKeluar);
-       // }
-    }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(TabRawat.getSelectedIndex()==0){
@@ -1075,32 +943,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         TabRawatMouseClicked(null);
     }//GEN-LAST:event_BtnCari1ActionPerformed
 
-    private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari1KeyPressed
-        /*if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            tampil();
-            this.setCursor(Cursor.getDefaultCursor());
-        }else{
-            Valid.pindah(evt, TKd, BtnPrint);
-        }*/
-    }//GEN-LAST:event_BtnCari1KeyPressed
-
-    private void tbPemasukanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbPemasukanMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tbPemasukanMouseClicked
-
-    private void tbPemasukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbPemasukanKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tbPemasukanKeyPressed
-
-    private void tbPengeluaranMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbPengeluaranMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tbPengeluaranMouseClicked
-
-    private void tbPengeluaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbPengeluaranKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tbPengeluaranKeyPressed
-
     private void kdpnjKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdpnjKeyPressed
         if (evt.getKeyCode() == KeyEvent.VK_PAGE_DOWN) {
             Sequel.cariIsi("select png_jawab from penjab where kd_pj=?", nmpnj, kdpnj.getText());
@@ -1114,12 +956,13 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
     }//GEN-LAST:event_kdpnjKeyPressed
 
     private void btnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjabActionPerformed
+        initPenjab();
         akses.setform("DlgRekapPerShift");
-        pasien.penjab.onCari();
-        pasien.penjab.isCek();
-        pasien.penjab.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-        pasien.penjab.setLocationRelativeTo(internalFrame1);
-        pasien.penjab.setVisible(true);
+        penjab.onCari();
+        penjab.isCek();
+        penjab.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        penjab.setLocationRelativeTo(internalFrame1);
+        penjab.setVisible(true);
     }//GEN-LAST:event_btnPenjabActionPerformed
 
     private void MnDetailRincianAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDetailRincianAllActionPerformed
@@ -1458,10 +1301,6 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         Tgl2.setDate(new Date());
         Tgl3.setDate(new Date());        
     }//GEN-LAST:event_BtnRefresActionPerformed
-
-    private void BtnRefresKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnRefresKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BtnRefresKeyPressed
 
     /**
     * @param args the command line arguments
@@ -1959,15 +1798,76 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         this.setCursor(Cursor.getDefaultCursor());        
     }
     
+    private void initPenjab() {
+        if (penjab == null) {
+            penjab = new DlgPenanggungJawab(null, false);
+
+            penjab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgRekapPerShift")) {
+                        if (penjab.getTable().getSelectedRow() != -1) {
+                            kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
+                            nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgRekapPerShift")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            penjab.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
     public void awalData() {
-        if(TabRawat.getSelectedIndex()==0){
-           tampilralan();
-        }else if(TabRawat.getSelectedIndex()==1){
-           tampilranap();
-        }else if(TabRawat.getSelectedIndex()==2){
-           tampilpemasukan();
-        }else if(TabRawat.getSelectedIndex()==3){
-           tampilpengeluaran();
+        if (TabRawat.getSelectedIndex() == 0) {
+            tampilralan();
+        } else if (TabRawat.getSelectedIndex() == 1) {
+            tampilranap();
+        } else if (TabRawat.getSelectedIndex() == 2) {
+            tampilpemasukan();
+        } else if (TabRawat.getSelectedIndex() == 3) {
+            tampilpengeluaran();
         }
     }
 }

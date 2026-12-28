@@ -1,5 +1,4 @@
 package laporan;
-import keuangan.*;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -30,19 +29,18 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.data.category.DefaultCategoryDataset;
 import org.jfree.data.general.DefaultPieDataset;
-import simrskhanza.DlgPasien;
+import simrskhanza.DlgPenanggungJawab;
 import simrskhanza.frmUtama;
 
 public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
     private final DefaultTableModel tabMode, tabMode2, tabMode3, tabMode4;
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private Jurnal jur = new Jurnal();
     private Connection koneksi = koneksiDB.condb();
     private PreparedStatement ps, ps2, ps3, ps4, ps5, ps6;
     private ResultSet rs, rs2, rs3, rs4, rs5, rs6;
     private String diagnosa = "", dialog_simpan = "";
-    private DlgPasien pasien = new DlgPasien(null, false);
+    private DlgPenanggungJawab penjab;
     private frmUtama formUtama;
     
     /** Creates new form DlgProgramStudi
@@ -214,62 +212,6 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
             public void windowActivated(WindowEvent e) {}
             @Override
             public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pasien.penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgFrekuensiPenyakitRanap")) {
-                    if (pasien.penjab.getTable().getSelectedRow() != -1) {
-                        kdpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 1).toString());
-                        nmpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 2).toString());
-                    }
-                    kdpnj.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgFrekuensiPenyakitRanap")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        pasien.penjab.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
         });
         
         jlhPenyakit.setDocument(new batasInput((byte) 2).getOnlyAngka(jlhPenyakit));
@@ -3380,13 +3322,14 @@ private void ppGrafikTerkecilPieActionPerformed(java.awt.event.ActionEvent evt) 
     }//GEN-LAST:event_kdpnjKeyPressed
 
     private void btnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjabActionPerformed
+        initPenjab();
         akses.setform("DlgFrekuensiPenyakitRanap");
-        pasien.penjab.onCari();
-        pasien.penjab.isCek();
-        pasien.penjab.setSize(882, 593);
-        pasien.penjab.setLocationRelativeTo(internalFrame1);
-        pasien.penjab.setVisible(true);
-        pasien.penjab.onCari();
+        penjab.onCari();
+        penjab.isCek();
+        penjab.setSize(882, 593);
+        penjab.setLocationRelativeTo(internalFrame1);
+        penjab.setVisible(true);
+        penjab.onCari();
     }//GEN-LAST:event_btnPenjabActionPerformed
 
     private void MnExportSurveilenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnExportSurveilenActionPerformed
@@ -5643,6 +5586,67 @@ private void ppGrafikTerkecilPieActionPerformed(java.awt.event.ActionEvent evt) 
                     + "and pj.kd_pj like '%" + kdpnj.getText() + "%' and b.nm_gedung = '" + ruangDicetak.getText() + "' ORDER BY p.no_rkm_medis, rp.tgl_registrasi, dp.prioritas", param);
         }
         this.setCursor(Cursor.getDefaultCursor());
+    }
+    
+    private void initPenjab() {
+        if (penjab == null) {
+            penjab = new DlgPenanggungJawab(null, false);
+
+            penjab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgFrekuensiPenyakitRanap")) {
+                        if (penjab.getTable().getSelectedRow() != -1) {
+                            kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
+                            nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgFrekuensiPenyakitRanap")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            penjab.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
     }
     
     public void awalData() {

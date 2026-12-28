@@ -35,10 +35,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import java.io.BufferedReader;
 import java.io.FileInputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
 import java.sql.Connection;
@@ -69,11 +66,15 @@ public final class DlgIGD extends javax.swing.JDialog {
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
     private Connection koneksi = koneksiDB.condb();
-    public DlgPasien pasien = new DlgPasien(null, false);
-    public DlgCariDokter dokter = new DlgCariDokter(null, false);
+    private DlgPasien pasien;
+    private DlgPenanggungJawab penjab;
+    private DlgKabupaten kab;
+    private DlgKecamatan kec;
+    private DlgKelurahan kel;
+    private DlgCariDokter dokter;
     public DlgRujukMasuk rujukmasuk = new DlgRujukMasuk(null, false);
-    public DlgBahasa bahasa = new DlgBahasa(null, false);
-    public DlgSuku suku = new DlgSuku(null, false);
+    private DlgBahasa bahasa;
+    private DlgSuku suku;
     private PreparedStatement ps, ps1, ps2, ps3, pscaripiutang, psAPS;
     private ResultSet rs, rs1, rsAPS;
     private int pilihan = 0, i = 0, cekRujuk = 0, x, cekjampersal = 0, cekjamkesda = 0, cekinap = 0, 
@@ -86,52 +87,6 @@ public final class DlgIGD extends javax.swing.JDialog {
             kelaminPJ = "", IPPRINTERTRACER = "", norawatAPS = "", kdAPS = "", cekSurat = "", sttsumur1 = "", noSEP = "",
             cekAPS = "", kdKel = "", kdKec = "", kdKab = "", diagnosa_ok = "", tglDaftar = "", tglnoRW = "", KataDatang = "",
             validasiregistrasi = Sequel.cariIsi("select wajib_closing_kasir from set_validasi_registrasi");
-    private char ESC = 27;
-    // ganti kertas
-    private char[] FORM_FEED = {12};
-    // reset setting
-    private char[] RESET = {ESC, '@'};
-    // huruf tebal diaktifkan
-    private char[] BOLD_ON = {ESC, 'E'};
-    // huruf tebal dimatikan
-    private char[] BOLD_OFF = {ESC, 'F'};
-    // huruf miring diaktifkan
-    private char[] ITALIC_ON = {ESC, '4'};
-    // huruf miring dimatikan
-    private char[] ITALIC_OFF = {ESC, '5'};
-    // mode draft diaktifkan
-    private char[] MODE_DRAFT = {ESC, 'x', 0};
-    private char[] MODE_NLQ = {ESC, 'x', 1};
-    // font Roman (halaman 47)
-    private char[] FONT_ROMAN = {ESC, 'k', 0};
-    // font Sans serif
-    private char[] FONT_SANS_SERIF = {ESC, 'k', 1};
-    // font size (halaman 49)
-    private char[] SIZE_5_CPI = {ESC, 'W', '1', ESC, 'P'};
-    private char[] SIZE_6_CPI = {ESC, 'W', '1', ESC, 'M'};
-    private char[] SIZE_10_CPI = {ESC, 'P'};
-    private char[] SIZE_12_CPI = {ESC, 'M'};
-    //font height
-    private char[] HEIGHT_NORMAL = {ESC, 'w', '0'};
-    private char[] HEIGHT_DOUBLE = {ESC, 'w', '1'};
-    // double strike (satu dot dicetak 2 kali)
-    private char[] DOUBLE_STRIKE_ON = {ESC, 'G'};
-    private char[] DOUBLE_STRIKE_OFF = {ESC, 'H'};
-    // http://www.berklix.com/~jhs/standards/escapes.epson
-    // condensed (huruf kurus)
-    private char[] CONDENSED_ON = {15};
-    private char[] CONDENSED_OFF = {18};
-    // condensed (huruf gemuk)
-    private char[] ENLARGED_ON = {(char) 14};
-    private char[] ENLARGED_OFF = {(char) 20};
-    // line spacing
-    private char[] SPACING_9_72 = {ESC, '0'};
-    private char[] SPACING_7_72 = {ESC, '1'};
-    private char[] SPACING_12_72 = {ESC, '2'};
-    // set unit for margin setting
-    private char[] UNIT_1_360 = {ESC, 40, 'U', '1', '0'};
-    // move vertical print position
-    private char[] VERTICAL_PRINT_POSITION = {ESC, 'J', '1'};
     private frmUtama formUtama;
 
     /**
@@ -325,165 +280,6 @@ public final class DlgIGD extends javax.swing.JDialog {
         ChkInput.setSelected(false);
         isForm();
 
-        pasien.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pasien.getTable().getSelectedRow() != -1) {
-                        if (validasiregistrasi.equals("Yes")) {
-                            if (Sequel.cariInteger("select count(no_rkm_medis) from reg_periksa where no_rkm_medis=? and (stts='Sudah' or stts='Belum') ", pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString()) > 0) {
-                                JOptionPane.showMessageDialog(rootPane, "Pasien ini pada kunjungan sebelumnya memiliki tagihan yang belum diselesaikan. Silahkan konfirmasi dengan pihak kasir.. !!");
-                            } else {
-                                TNoID.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
-                                TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
-                                JnsnoID.setSelectedIndex(0);
-                                kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 26).toString());
-                                kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
-                                Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
-                                Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
-                                isPas();
-                                isNumber();
-                            }
-                        } else {
-                            TNoID.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
-                            TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
-                            JnsnoID.setSelectedIndex(0);
-                            kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 26).toString());
-                            kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
-                            Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
-                            Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
-                            isPas();
-                            isNumber();
-                        }
-                    }
-                    TNoID.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-        
-        pasien.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        pasien.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
-        
-        suku.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(akses.getform().equals("DlgIGD")){
-                    if(suku.getTable().getSelectedRow()!= -1){
-                        kdsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(),0).toString());
-                        nmsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(),1).toString());
-                        BtnBahasa.requestFocus();
-                    }                      
-                }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        suku.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(akses.getform().equals("DlgIGD")){
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        suku.dispose();
-                    }                
-                }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        
-        bahasa.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(akses.getform().equals("DlgIGD")){
-                    if(bahasa.getTable().getSelectedRow()!= -1){
-                        kdbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(),0).toString());
-                        nmbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(),1).toString());
-                        BtnSimpan.requestFocus();
-                    } 
-                }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        bahasa.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(akses.getform().equals("DlgIGD")){
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        bahasa.dispose();
-                    }                
-                }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-
         rujukmasuk.WindowPerujuk.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {
@@ -519,217 +315,6 @@ public final class DlgIGD extends javax.swing.JDialog {
 
             @Override
             public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {;
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pilihan == 1) {
-                        if (dokter.getTable().getSelectedRow() != -1) {
-                            kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                            TDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
-                            isNumber();
-                            kddokter.requestFocus();
-                        }
-                    } else if (pilihan == 2) {
-                        if (dokter.getTable().getSelectedRow() != -1) {
-                            kddrINAP.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                            TDrINAP.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
-                            isNumber();
-                            kddrINAP.requestFocus();
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.kab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pasien.kab.getTable().getSelectedRow() != -1) {
-                        Kabupaten2.setText(pasien.kab.getTable().getValueAt(pasien.kab.getTable().getSelectedRow(), 0).toString());
-                    }
-                    Kabupaten2.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.kec.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pasien.kec.getTable().getSelectedRow() != -1) {
-                        Kecamatan2.setText(pasien.kec.getTable().getValueAt(pasien.kec.getTable().getSelectedRow(), 0).toString());
-                    }
-                    Kecamatan2.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.kel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pasien.kel.getTable().getSelectedRow() != -1) {
-                        Kelurahan2.setText(pasien.kel.getTable().getValueAt(pasien.kel.getTable().getSelectedRow(), 0).toString());
-                    }
-                    Kelurahan2.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (pasien.penjab.getTable().getSelectedRow() != -1) {
-                        kdpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 1).toString());
-                        nmpnj.setText(pasien.penjab.getTable().getValueAt(pasien.penjab.getTable().getSelectedRow(), 2).toString());
-                    }
-                    kdpnj.requestFocus();
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
-        pasien.penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (akses.getform().equals("DlgIGD")) {
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-                        pasien.penjab.dispose();
-                    }
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
             }
         });
 
@@ -984,7 +569,6 @@ public final class DlgIGD extends javax.swing.JDialog {
         AsalRujukan = new widget.TextBox();
         jLabel23 = new widget.Label();
         btnPenjab1 = new widget.Button();
-        ChkTracker = new widget.CekBox();
         jLabel26 = new widget.Label();
         cmbTindakan = new widget.ComboBox();
         jLabel27 = new widget.Label();
@@ -2296,6 +1880,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelBiasa3.setLayout(null);
 
         BtnPrint3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnPrint3.setMnemonic('G');
         BtnPrint3.setText("Grafik");
         BtnPrint3.setToolTipText("Alt+G");
         BtnPrint3.setName("BtnPrint3"); // NOI18N
@@ -2314,6 +1899,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnPrint3.setBounds(110, 110, 100, 30);
 
         BtnKeluar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar3.setMnemonic('K');
         BtnKeluar3.setText("Keluar");
         BtnKeluar3.setToolTipText("Alt+K");
         BtnKeluar3.setName("BtnKeluar3"); // NOI18N
@@ -2342,6 +1928,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         Kelurahan2.setBounds(105, 70, 350, 23);
 
         btnKel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnKel.setMnemonic('1');
         btnKel.setToolTipText("ALt+1");
         btnKel.setName("btnKel"); // NOI18N
         btnKel.addActionListener(new java.awt.event.ActionListener() {
@@ -2363,6 +1950,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         Kecamatan2.setBounds(105, 40, 350, 23);
 
         btnKec.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnKec.setMnemonic('1');
         btnKec.setToolTipText("ALt+1");
         btnKec.setName("btnKec"); // NOI18N
         btnKec.addActionListener(new java.awt.event.ActionListener() {
@@ -2384,6 +1972,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         Kabupaten2.setBounds(105, 10, 350, 23);
 
         btnKab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnKab.setMnemonic('1');
         btnKab.setToolTipText("ALt+1");
         btnKab.setName("btnKab"); // NOI18N
         btnKab.addActionListener(new java.awt.event.ActionListener() {
@@ -2413,6 +2002,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel36.setBounds(0, 40, 100, 23);
 
         BtnPrint4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnPrint4.setMnemonic('T');
         BtnPrint4.setText("Cetak");
         BtnPrint4.setToolTipText("Alt+T");
         BtnPrint4.setName("BtnPrint4"); // NOI18N
@@ -2445,6 +2035,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         internalFrame7.setLayout(null);
 
         BtnCloseIn2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn2.setMnemonic('U');
         BtnCloseIn2.setText("Tutup");
         BtnCloseIn2.setToolTipText("Alt+U");
         BtnCloseIn2.setName("BtnCloseIn2"); // NOI18N
@@ -2478,7 +2069,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel41.setBounds(10, 20, 120, 23);
 
         TglMati.setEditable(false);
-        TglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        TglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         TglMati.setDisplayFormat("dd-MM-yyyy");
         TglMati.setName("TglMati"); // NOI18N
         TglMati.addItemListener(new java.awt.event.ItemListener() {
@@ -2495,6 +2086,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TglMati.setBounds(135, 50, 100, 23);
 
         BtnGantiMati.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnGantiMati.setMnemonic('G');
         BtnGantiMati.setText("Ganti");
         BtnGantiMati.setToolTipText("Alt+G");
         BtnGantiMati.setName("BtnGantiMati"); // NOI18N
@@ -2548,6 +2140,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         cmbDtk.setBounds(380, 50, 45, 23);
 
         BtnHapusMati.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
+        BtnHapusMati.setMnemonic('H');
         BtnHapusMati.setText("Hapus");
         BtnHapusMati.setToolTipText("Alt+H");
         BtnHapusMati.setName("BtnHapusMati"); // NOI18N
@@ -2589,6 +2182,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         tgl.setBounds(530, 50, 105, 23);
 
         BtnCetakMati.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnCetakMati.setMnemonic('C');
         BtnCetakMati.setText("Cetak");
         BtnCetakMati.setToolTipText("Alt+C");
         BtnCetakMati.setName("BtnCetakMati"); // NOI18N
@@ -2630,6 +2224,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         internalFrame6.setLayout(null);
 
         BtnCloseIn1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn1.setMnemonic('U');
         BtnCloseIn1.setText("Tutup");
         BtnCloseIn1.setToolTipText("Alt+U");
         BtnCloseIn1.setName("BtnCloseIn1"); // NOI18N
@@ -2647,6 +2242,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnCloseIn1.setBounds(340, 80, 100, 30);
 
         BtnSimpan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpan1.setMnemonic('S');
         BtnSimpan1.setText("Simpan");
         BtnSimpan1.setToolTipText("Alt+S");
         BtnSimpan1.setName("BtnSimpan1"); // NOI18N
@@ -2686,7 +2282,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel28.setBounds(0, 20, 110, 23);
 
         TglSurat.setEditable(false);
-        TglSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        TglSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         TglSurat.setDisplayFormat("dd-MM-yyyy");
         TglSurat.setName("TglSurat"); // NOI18N
         TglSurat.addItemListener(new java.awt.event.ItemListener() {
@@ -2703,6 +2299,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TglSurat.setBounds(120, 50, 100, 23);
 
         BtnGantijkd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnGantijkd.setMnemonic('G');
         BtnGantijkd.setText("Ganti");
         BtnGantijkd.setToolTipText("Alt+G");
         BtnGantijkd.setName("BtnGantijkd"); // NOI18N
@@ -2720,6 +2317,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnGantijkd.setBounds(120, 80, 100, 30);
 
         BtnCtkJkd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnCtkJkd.setMnemonic('C');
         BtnCtkJkd.setText("Cetak SEP");
         BtnCtkJkd.setToolTipText("Alt+C");
         BtnCtkJkd.setName("BtnCtkJkd"); // NOI18N
@@ -2749,6 +2347,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         internalFrame8.setLayout(null);
 
         BtnCloseIn3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn3.setMnemonic('U');
         BtnCloseIn3.setText("Tutup");
         BtnCloseIn3.setToolTipText("Alt+U");
         BtnCloseIn3.setName("BtnCloseIn3"); // NOI18N
@@ -2766,6 +2365,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnCloseIn3.setBounds(340, 80, 100, 30);
 
         BtnSimpan2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpan2.setMnemonic('S');
         BtnSimpan2.setText("Simpan");
         BtnSimpan2.setToolTipText("Alt+S");
         BtnSimpan2.setName("BtnSimpan2"); // NOI18N
@@ -2805,7 +2405,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel45.setBounds(0, 20, 110, 23);
 
         TglSurat1.setEditable(false);
-        TglSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        TglSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         TglSurat1.setDisplayFormat("dd-MM-yyyy");
         TglSurat1.setName("TglSurat1"); // NOI18N
         TglSurat1.addItemListener(new java.awt.event.ItemListener() {
@@ -2822,6 +2422,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TglSurat1.setBounds(120, 50, 100, 23);
 
         BtnGantijmp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnGantijmp.setMnemonic('G');
         BtnGantijmp.setText("Ganti");
         BtnGantijmp.setToolTipText("Alt+G");
         BtnGantijmp.setName("BtnGantijmp"); // NOI18N
@@ -2839,6 +2440,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnGantijmp.setBounds(120, 80, 100, 30);
 
         BtnCtkJmp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnCtkJmp.setMnemonic('C');
         BtnCtkJmp.setText("Cetak SEP");
         BtnCtkJmp.setToolTipText("Alt+C");
         BtnCtkJmp.setName("BtnCtkJmp"); // NOI18N
@@ -2868,6 +2470,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         internalFrame16.setLayout(null);
 
         BtnCloseIn11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn11.setMnemonic('U');
         BtnCloseIn11.setText("Tutup");
         BtnCloseIn11.setToolTipText("Alt+U");
         BtnCloseIn11.setName("BtnCloseIn11"); // NOI18N
@@ -2923,6 +2526,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TCari1.setBounds(85, 157, 220, 23);
 
         BtnCari5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari5.setMnemonic('7');
         BtnCari5.setText("Tampilkan Data");
         BtnCari5.setToolTipText("Alt+7");
         BtnCari5.setName("BtnCari5"); // NOI18N
@@ -2953,6 +2557,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         internalFrame10.setLayout(null);
 
         BtnCloseIn5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn5.setMnemonic('U');
         BtnCloseIn5.setText("Tutup");
         BtnCloseIn5.setToolTipText("Alt+U");
         BtnCloseIn5.setName("BtnCloseIn5"); // NOI18N
@@ -2983,13 +2588,14 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel59.setBounds(0, 20, 70, 23);
 
         Ttgl_lahir.setEditable(false);
-        Ttgl_lahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        Ttgl_lahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         Ttgl_lahir.setDisplayFormat("dd-MM-yyyy");
         Ttgl_lahir.setName("Ttgl_lahir"); // NOI18N
         internalFrame10.add(Ttgl_lahir);
         Ttgl_lahir.setBounds(331, 20, 100, 23);
 
         BtnGantiUmur.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnGantiUmur.setMnemonic('G');
         BtnGantiUmur.setText("Ganti");
         BtnGantiUmur.setToolTipText("Alt+G");
         BtnGantiUmur.setName("BtnGantiUmur"); // NOI18N
@@ -3040,56 +2646,26 @@ public final class DlgIGD extends javax.swing.JDialog {
 
         kode_rujukanya.setHighlighter(null);
         kode_rujukanya.setName("kode_rujukanya"); // NOI18N
-        kode_rujukanya.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kode_rujukanyaKeyPressed(evt);
-            }
-        });
 
         kdsuku.setEditable(false);
         kdsuku.setHighlighter(null);
         kdsuku.setName("kdsuku"); // NOI18N
-        kdsuku.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kdsukuKeyPressed(evt);
-            }
-        });
 
         kdbahasa.setEditable(false);
         kdbahasa.setHighlighter(null);
         kdbahasa.setName("kdbahasa"); // NOI18N
-        kdbahasa.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kdbahasaKeyPressed(evt);
-            }
-        });
 
         umurDaftar.setEditable(false);
         umurDaftar.setHighlighter(null);
         umurDaftar.setName("umurDaftar"); // NOI18N
-        umurDaftar.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                umurDaftarKeyPressed(evt);
-            }
-        });
 
         kelaminPersalinan.setEditable(false);
         kelaminPersalinan.setHighlighter(null);
         kelaminPersalinan.setName("kelaminPersalinan"); // NOI18N
-        kelaminPersalinan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kelaminPersalinanKeyPressed(evt);
-            }
-        });
 
         cekDataPersalinan.setEditable(false);
         cekDataPersalinan.setHighlighter(null);
         cekDataPersalinan.setName("cekDataPersalinan"); // NOI18N
-        cekDataPersalinan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                cekDataPersalinanKeyPressed(evt);
-            }
-        });
 
         norwSurat.setName("norwSurat"); // NOI18N
         norwSurat.setPreferredSize(new java.awt.Dimension(207, 23));
@@ -3144,6 +2720,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -3161,6 +2738,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
+        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -3178,6 +2756,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnBatal);
 
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
+        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -3195,6 +2774,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnHapus);
 
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -3212,6 +2792,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnEdit);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
         BtnPrint.setName("BtnPrint"); // NOI18N
@@ -3229,6 +2810,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnPrint);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua Data");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -3246,6 +2828,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass6.add(BtnAll);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -3287,7 +2870,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass7.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -3300,7 +2883,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass7.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -3322,6 +2905,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         panelGlass7.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('7');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+7");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -3361,7 +2945,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel4.setText("No. Rawat : ");
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
-        jLabel4.setBounds(170, 12, 77, 23);
+        jLabel4.setBounds(142, 12, 80, 23);
 
         TDokter.setEditable(false);
         TDokter.setName("TDokter"); // NOI18N
@@ -3375,7 +2959,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRw);
-        TNoRw.setBounds(250, 12, 130, 23);
+        TNoRw.setBounds(225, 12, 155, 23);
 
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Tgl. Reg. :");
@@ -3448,6 +3032,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TAlmt.setBounds(500, 72, 240, 23);
 
         BtnPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnPasien.setMnemonic('1');
         BtnPasien.setToolTipText("ALt+1");
         BtnPasien.setName("BtnPasien"); // NOI18N
         BtnPasien.addActionListener(new java.awt.event.ActionListener() {
@@ -3486,6 +3071,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         kddokter.setBounds(81, 72, 70, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokter.setMnemonic('3');
         BtnDokter.setToolTipText("ALt+3");
         BtnDokter.setName("BtnDokter"); // NOI18N
         BtnDokter.addActionListener(new java.awt.event.ActionListener() {
@@ -3531,6 +3117,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         nmpnj.setBounds(572, 102, 279, 23);
 
         btnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPenjab.setMnemonic('2');
         btnPenjab.setToolTipText("ALt+2");
         btnPenjab.setName("btnPenjab"); // NOI18N
         btnPenjab.addActionListener(new java.awt.event.ActionListener() {
@@ -3558,6 +3145,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel23.setBounds(416, 132, 80, 23);
 
         btnPenjab1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPenjab1.setMnemonic('2');
         btnPenjab1.setToolTipText("ALt+2");
         btnPenjab1.setName("btnPenjab1"); // NOI18N
         btnPenjab1.addActionListener(new java.awt.event.ActionListener() {
@@ -3567,17 +3155,6 @@ public final class DlgIGD extends javax.swing.JDialog {
         });
         FormInput.add(btnPenjab1);
         btnPenjab1.setBounds(852, 132, 28, 23);
-
-        ChkTracker.setBackground(new java.awt.Color(235, 255, 235));
-        ChkTracker.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(195, 215, 195)));
-        ChkTracker.setBorderPainted(true);
-        ChkTracker.setBorderPaintedFlat(true);
-        ChkTracker.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
-        ChkTracker.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        ChkTracker.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        ChkTracker.setName("ChkTracker"); // NOI18N
-        FormInput.add(ChkTracker);
-        ChkTracker.setBounds(145, 12, 23, 23);
 
         jLabel26.setForeground(new java.awt.Color(0, 0, 0));
         jLabel26.setText("Tindkn. Lanjut :");
@@ -3687,6 +3264,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         nmbahasa.setBounds(500, 190, 160, 23);
 
         BtnSuku.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnSuku.setMnemonic('1');
         BtnSuku.setToolTipText("ALt+1");
         BtnSuku.setName("BtnSuku"); // NOI18N
         BtnSuku.addActionListener(new java.awt.event.ActionListener() {
@@ -3703,6 +3281,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnSuku.setBounds(665, 162, 28, 23);
 
         BtnBahasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBahasa.setMnemonic('1');
         BtnBahasa.setToolTipText("ALt+1");
         BtnBahasa.setName("BtnBahasa"); // NOI18N
         BtnBahasa.addActionListener(new java.awt.event.ActionListener() {
@@ -3740,6 +3319,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         ketAPS.setBounds(803, 190, 300, 23);
 
         BtnAlasanAPS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnAlasanAPS.setMnemonic('1');
         BtnAlasanAPS.setToolTipText("ALt+1");
         BtnAlasanAPS.setName("BtnAlasanAPS"); // NOI18N
         BtnAlasanAPS.addActionListener(new java.awt.event.ActionListener() {
@@ -3779,6 +3359,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TDrINAP.setBounds(154, 102, 225, 23);
 
         BtnDokterINAP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDokterINAP.setMnemonic('3');
         BtnDokterINAP.setToolTipText("ALt+3");
         BtnDokterINAP.setName("BtnDokterINAP"); // NOI18N
         BtnDokterINAP.addActionListener(new java.awt.event.ActionListener() {
@@ -3809,6 +3390,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
+        ChkInput.setMnemonic('I');
         ChkInput.setText(".: Input Data");
         ChkInput.setToolTipText("Alt+I");
         ChkInput.setBorderPainted(true);
@@ -3883,6 +3465,7 @@ public final class DlgIGD extends javax.swing.JDialog {
 }//GEN-LAST:event_TAlmtKeyPressed
 
     private void BtnPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPasienActionPerformed
+        initPasien();
         akses.setform("DlgIGD");
         pasien.isiKeterangan("Daftar Pasien IGD");
         pasien.emptTeks();
@@ -3982,9 +3565,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                         Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
                                 + "'-','0','" + AsalRujukan.getText() + "','-','-','-','" + NoBalasan.getText() + "','" + kode_rujukanya.getText() + "'", "No.Rujuk");
                     }
-                    if (ChkTracker.isSelected() == true) {
-                        ctk();
-                    }
+                    
                     tampilAwal();
                     emptTeks();
                 } else {
@@ -4012,9 +3593,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                             Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
                                     + "'-','0','" + AsalRujukan.getText() + "','-','-','-','" + NoBalasan.getText() + "','" + kode_rujukanya.getText() + "'", "No.Rujuk");
                         }
-                        if (ChkTracker.isSelected() == true) {
-                            ctk();
-                        }
+                        
                         tampilAwal();
                         emptTeks();
                     } else {
@@ -4042,9 +3621,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                                 Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
                                         + "'-','0','" + AsalRujukan.getText() + "','-','-','-','" + NoBalasan.getText() + "','" + kode_rujukanya.getText() + "'", "No.Rujuk");
                             }
-                            if (ChkTracker.isSelected() == true) {
-                                ctk();
-                            }
+                            
                             tampilAwal();
                             emptTeks();
                         } else {
@@ -4072,9 +3649,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                                     Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
                                             + "'-','0','" + AsalRujukan.getText() + "','-','-','-','" + NoBalasan.getText() + "','" + kode_rujukanya.getText() + "'", "No.Rujuk");
                                 }
-                                if (ChkTracker.isSelected() == true) {
-                                    ctk();
-                                }
+                                
                                 tampilAwal();
                                 emptTeks();
                             } else {
@@ -4102,9 +3677,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                                         Sequel.menyimpan("rujuk_masuk", "'" + TNoRw.getText() + "','" + AsalRujukan.getText() + "','" + alamatperujuk + "',"
                                                 + "'-','0','" + AsalRujukan.getText() + "','-','-','-','" + NoBalasan.getText() + "','" + kode_rujukanya.getText() + "'", "No.Rujuk");
                                     }
-                                    if (ChkTracker.isSelected() == true) {
-                                        ctk();
-                                    }
+                                    
                                     tampilAwal();
                                     emptTeks();
                                 } else {
@@ -4473,6 +4046,7 @@ public final class DlgIGD extends javax.swing.JDialog {
 }//GEN-LAST:event_tbregistrasiIGDKeyPressed
 
 private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
+    initDokter();
     akses.setform("DlgIGD");
     pilihan = 1;
     dokter.isCek();
@@ -4784,28 +4358,31 @@ private void BtnKeluar3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
 }//GEN-LAST:event_BtnKeluar3ActionPerformed
 
 private void btnKelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelActionPerformed
+    initKelurahan();
     akses.setform("DlgIGD");
-    pasien.kel.emptTeks();
-    pasien.kel.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-    pasien.kel.setLocationRelativeTo(internalFrame1);
-    pasien.kel.setVisible(true);
+    kel.emptTeks();
+    kel.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+    kel.setLocationRelativeTo(internalFrame1);
+    kel.setVisible(true);
 
 }//GEN-LAST:event_btnKelActionPerformed
 
 private void btnKecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKecActionPerformed
+    initKecamatan();
     akses.setform("DlgIGD");
-    pasien.kec.emptTeks();
-    pasien.kec.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-    pasien.kec.setLocationRelativeTo(internalFrame1);
-    pasien.kec.setVisible(true);
+    kec.emptTeks();
+    kec.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+    kec.setLocationRelativeTo(internalFrame1);
+    kec.setVisible(true);
 }//GEN-LAST:event_btnKecActionPerformed
 
 private void btnKabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKabActionPerformed
+    initKabupaten();
     akses.setform("DlgIGD");
-    pasien.kab.emptTeks();
-    pasien.kab.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-    pasien.kab.setLocationRelativeTo(internalFrame1);
-    pasien.kab.setVisible(true);
+    kab.emptTeks();
+    kab.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+    kab.setLocationRelativeTo(internalFrame1);
+    kab.setVisible(true);
 }//GEN-LAST:event_btnKabActionPerformed
 
 private void BtnPrint4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint4ActionPerformed
@@ -4923,13 +4500,14 @@ private void kdpnjKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdp
 }//GEN-LAST:event_kdpnjKeyPressed
 
 private void btnPenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjabActionPerformed
+    initPenjab();
     akses.setform("DlgIGD");
-    pasien.penjab.onCari();
-    pasien.penjab.isCek();
-    pasien.penjab.setSize(868, 519);
-    pasien.penjab.setLocationRelativeTo(internalFrame1);
-    pasien.penjab.setVisible(true);
-    pasien.penjab.onCari();
+    penjab.onCari();
+    penjab.isCek();
+    penjab.setSize(868, 519);
+    penjab.setLocationRelativeTo(internalFrame1);
+    penjab.setVisible(true);
+    penjab.onCari();
 }//GEN-LAST:event_btnPenjabActionPerformed
 
 private void MnLaporanRekapKunjunganPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanRekapKunjunganPoliActionPerformed
@@ -6072,10 +5650,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }//GEN-LAST:event_MnLabelRM2ActionPerformed
 
-    private void kode_rujukanyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kode_rujukanyaKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_kode_rujukanyaKeyPressed
-
     private void MnRujukSisruteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukSisruteActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, tabel masih kosong...!!!!");
@@ -6101,15 +5675,8 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }//GEN-LAST:event_MnRujukSisruteActionPerformed
 
-    private void kdsukuKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdsukuKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_kdsukuKeyPressed
-
-    private void kdbahasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdbahasaKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_kdbahasaKeyPressed
-
     private void BtnSukuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSukuActionPerformed
+        initSuku();
         akses.setform("DlgIGD");
         suku.isCek();
         suku.setSize(1105, 512);
@@ -6129,6 +5696,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }//GEN-LAST:event_BtnSukuKeyPressed
 
     private void BtnBahasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBahasaActionPerformed
+        initBahasa();
         akses.setform("DlgIGD");
         bahasa.isCek();
         bahasa.setSize(1105, 512);
@@ -6138,26 +5706,14 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }//GEN-LAST:event_BtnBahasaActionPerformed
 
     private void BtnBahasaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBahasaKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+        if (evt.getKeyCode() == KeyEvent.VK_SPACE) {
             BtnBahasaActionPerformed(null);
-        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+        } else if (evt.getKeyCode() == KeyEvent.VK_PAGE_UP) {
             BtnSuku.requestFocus();
-        }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+        } else if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             BtnSimpan.requestFocus();
         }
     }//GEN-LAST:event_BtnBahasaKeyPressed
-
-    private void umurDaftarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_umurDaftarKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_umurDaftarKeyPressed
-
-    private void kelaminPersalinanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kelaminPersalinanKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_kelaminPersalinanKeyPressed
-
-    private void cekDataPersalinanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cekDataPersalinanKeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cekDataPersalinanKeyPressed
 
     private void MnKartuUmumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKartuUmumActionPerformed
         if (tabMode.getRowCount() == 0) {
@@ -6607,6 +6163,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }//GEN-LAST:event_MnPrinterLama1ActionPerformed
 
     private void BtnDokterINAPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterINAPActionPerformed
+        initDokter();
         akses.setform("DlgIGD");
         pilihan = 2;
         dokter.isCek();
@@ -6850,7 +6407,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Button BtnSuku;
     private widget.CekBox ChkDtgSendiri;
     private widget.CekBox ChkInput;
-    private widget.CekBox ChkTracker;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private javax.swing.JDialog DlgAPS;
@@ -7553,115 +7109,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }
 
-    public void ctk() {
-        try {
-            String os = System.getProperty("os.name").toLowerCase();
-            Runtime rt = Runtime.getRuntime();
-            FileWriter writer = null;
-            if (os.contains("win")) {
-                writer = new FileWriter("//" + IPPRINTERTRACER);
-            } else if (os.contains("mac")) {
-                writer = new FileWriter("smb://" + IPPRINTERTRACER);
-            } else if (os.contains("nix") || os.contains("nux")) {
-                writer = new FileWriter("smb://" + IPPRINTERTRACER);
-            }
-            writer.write(".: TRACER :.");
-            cetakStruk("Draft Sans Serif Condensed", writer,
-                    MODE_DRAFT,
-                    FONT_SANS_SERIF,
-                    CONDENSED_ON,
-                    SIZE_12_CPI,
-                    SPACING_12_72);
-            sendCommand(RESET, writer);
-            writer.close();
-        } catch (Exception ex) {
-            System.out.println("Notif Writer 3 : " + ex);
-        }
-    }
-
-    private void cetakStruk(String title, FileWriter writer, char[]... mode) throws IOException {
-        sendCommand(RESET, writer);
-        for (int i = 0; i < mode.length; i++) {
-            char[] cmd = mode[i];
-            sendCommand(cmd, writer);
-        }
-
-        cetakStruk2(title, writer);
-        sendCommand(VERTICAL_PRINT_POSITION, writer);
-    }
-
-    public void sendCommand(char[] command, Writer writer) throws IOException {
-        writer.write(command);
-    }
-
-    private void cetakStruk2(String title, FileWriter writer) {
-        String strukFile = "tracerRm.txt";
-        BufferedReader reader;
-        try {
-            reader = new BufferedReader(new FileReader(strukFile));
-            String tgll = Sequel.cariIsi("select tgl_registrasi from reg_periksa where no_rawat='" + TNoRw.getText() + "'");
-            String[] tglref = tgll.split("-");
-            boltText(writer);
-            writer.write(".: TRACER :.");
-            boltTextOff(writer);
-            gantiBaris(writer);
-            writer.write("No. RM      : ");
-            boltText(writer);
-            writer.write(TNoID.getText());
-            boltTextOff(writer);
-            gantiBaris(writer);
-            writer.write("Nama Pasien : ");
-            boltText(writer);
-            writer.write(TPasien.getText());
-            boltTextOff(writer);
-            gantiBaris(writer);
-            writer.write("Tgl. Daftar : ");
-            boltText(writer);
-            writer.write(tglref[2] + "-" + tglref[1] + "-" + tglref[0] + "/" +Sequel.cariIsi("SELECT TIME(NOW())"));
-            gantiBaris(writer);
-            boltTextOff(writer);
-            writer.write("Ruangan     : ");
-            boltText(writer);
-            writer.write(Sequel.cariIsi("select nm_poli from poliklinik where kd_poli='IGDK'"));
-            boltTextOff(writer);
-
-            gantiBaris(writer);
-            gantiBaris(writer);
-            gantiBaris(writer);
-            reader.close();
-        } catch (Exception ex) {
-            System.out.println("Notif : " + ex);
-        }
-    }
-
-    private void boltText(Writer writer) {
-        try {
-            writer.write(ESC);
-            writer.write((char) 14);
-            writer.write(ESC);
-            writer.write('E');
-        } catch (Exception e) {
-            System.out.println("Notif : " + e);
-        }
-    }
-
-    private void boltTextOff(Writer writer) {
-        try {
-            writer.write(ESC);
-            writer.write('F');
-        } catch (Exception e) {
-            System.out.println("Notif : " + e);
-        }
-    }
-
-    private void gantiBaris(Writer writer) {
-        try {
-            writer.write("\n");
-        } catch (Exception e) {
-            System.out.println("Notif : " + e);
-        }
-    }
-
     private void UpdateUmur() {
         Sequel.mengedit("pasien", "no_rkm_medis=?", "umur=CONCAT(CONCAT(CONCAT(TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()), ' Th '),CONCAT(TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) - ((TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) div 12) * 12), ' Bl ')),CONCAT(TIMESTAMPDIFF(DAY, DATE_ADD(DATE_ADD(tgl_lahir,INTERVAL TIMESTAMPDIFF(YEAR, tgl_lahir, CURDATE()) YEAR), INTERVAL TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) - ((TIMESTAMPDIFF(MONTH, tgl_lahir, CURDATE()) div 12) * 12) MONTH), CURDATE()), ' Hr'))", 1, new String[]{TNoID.getText()});
     }
@@ -7669,10 +7116,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private void cekDaftar() {
         cek = Sequel.cekIGD("select count(1) from reg_periksa where tgl_registrasi = ? and kd_dokter = ? and no_rkm_medis = ? "
                 + "and kd_poli = ? and jam_reg like ?", tglDaftar, kddokter.getText(), TNoID.getText(), "IGDK", "%%");
-    }
-
-    private Object executeQuery() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
     public void bukaMenuMati() {
@@ -7737,17 +7180,18 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         isPas();
     }
     
-    public void setPasien(String NamaPasien,String Kontak,String Alamat,String TempatLahir,String TglLahir,
-            String JK,String NoKartuJKN,String NIK,String nosisrute,String FaskesAsal){
+    public void setPasien(String NamaPasien, String Kontak, String Alamat, String TempatLahir, String TglLahir,
+            String JK, String NoKartuJKN, String NIK, String nosisrute, String FaskesAsal) {
+        initPasien();
         akses.setform("DlgIGD");
         ChkInput.setSelected(true);
-        isForm(); 
+        isForm();
         pasien.emptTeks();
         pasien.isCek();
-        this.nosisrute=nosisrute;
+        this.nosisrute = nosisrute;
         AsalRujukan.setText(FaskesAsal);
         pasien.setPasien(NamaPasien, Kontak, Alamat, TempatLahir, TglLahir, JK, NoKartuJKN, NIK);
-        pasien.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        pasien.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
         pasien.setLocationRelativeTo(internalFrame1);
         pasien.setVisible(true);
     }
@@ -7978,6 +7422,455 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             }
         } catch (Exception e) {
             System.out.println("Notifikasi : " + e);
+        }
+    }
+    
+    private void initPenjab() {
+        if (penjab == null) {
+            penjab = new DlgPenanggungJawab(null, false);
+
+            penjab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (penjab.getTable().getSelectedRow() != -1) {
+                            kdpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 1).toString());
+                            nmpnj.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(), 2).toString());
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            penjab.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initPasien() {
+        if (pasien == null) {
+            pasien = new DlgPasien(null, false);
+
+            pasien.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (pasien.getTable().getSelectedRow() != -1) {
+                            if (validasiregistrasi.equals("Yes")) {
+                                if (Sequel.cariInteger("select count(no_rkm_medis) from reg_periksa where no_rkm_medis=? and (stts='Sudah' or stts='Belum') ", pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString()) > 0) {
+                                    JOptionPane.showMessageDialog(rootPane, "Pasien ini pada kunjungan sebelumnya memiliki tagihan yang belum diselesaikan. Silahkan konfirmasi dengan pihak kasir.. !!");
+                                } else {
+                                    TNoID.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
+                                    TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
+                                    JnsnoID.setSelectedIndex(0);
+                                    kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 26).toString());
+                                    kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
+                                    Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
+                                    Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
+                                    isPas();
+                                    isNumber();
+                                }
+                            } else {
+                                TNoID.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
+                                TNoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 1).toString());
+                                JnsnoID.setSelectedIndex(0);
+                                kdsuku.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 26).toString());
+                                kdbahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(), 27).toString());
+                                Sequel.cariIsi("select nama_suku_bangsa from suku_bangsa where id=?", nmsuku, kdsuku.getText());
+                                Sequel.cariIsi("select nama_bahasa from bahasa_pasien where id=?", nmbahasa, kdbahasa.getText());
+                                isPas();
+                                isNumber();
+                            }
+                        }
+                        TNoID.requestFocus();
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            pasien.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            pasien.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKelurahan() {
+        if (kel == null) {
+            kel = new DlgKelurahan(null, false);
+
+            kel.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (kel.getTable().getSelectedRow() != -1) {
+                            Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(), 0).toString());
+                            Kelurahan2.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKecamatan() {
+        if (kec == null) {
+            kec = new DlgKecamatan(null, false);
+
+            kec.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (kec.getTable().getSelectedRow() != -1) {
+                            Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(), 0).toString());
+                            Kecamatan2.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initKabupaten() {
+        if (kab == null) {
+            kab = new DlgKabupaten(null, false);
+
+            kab.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (kab.getTable().getSelectedRow() != -1) {
+                            Kabupaten2.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(), 0).toString());
+                            Kabupaten2.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initDokter() {
+        if (dokter == null) {
+            dokter = new DlgCariDokter(null, false);
+
+            dokter.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {;
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (pilihan == 1) {
+                            if (dokter.getTable().getSelectedRow() != -1) {
+                                kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
+                                TDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
+                                isNumber();
+                                kddokter.requestFocus();
+                            }
+                        } else if (pilihan == 2) {
+                            if (dokter.getTable().getSelectedRow() != -1) {
+                                kddrINAP.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
+                                TDrINAP.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
+                                isNumber();
+                                kddrINAP.requestFocus();
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initBahasa() {
+        if (bahasa == null) {
+            bahasa = new DlgBahasa(null, false);
+
+            bahasa.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (bahasa.getTable().getSelectedRow() != -1) {
+                            kdbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 0).toString());
+                            nmbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(), 1).toString());
+                            BtnSimpan.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            bahasa.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            bahasa.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initSuku() {
+        if (suku == null) {
+            suku = new DlgSuku(null, false);
+
+            suku.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (suku.getTable().getSelectedRow() != -1) {
+                            kdsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 0).toString());
+                            nmsuku.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(), 1).toString());
+                            BtnBahasa.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+
+            suku.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {
+                }
+
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (akses.getform().equals("DlgIGD")) {
+                        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+                            suku.dispose();
+                        }
+                    }
+                }
+
+                @Override
+                public void keyReleased(KeyEvent e) {
+                }
+            });
         }
     }
 }
