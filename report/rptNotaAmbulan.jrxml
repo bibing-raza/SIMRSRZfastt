@@ -239,10 +239,14 @@
 		<band height="16" splitType="Stretch">
 			<textField isStretchWithOverflow="true">
 				<reportElement x="8" y="1" width="502" height="15"/>
-				<textElement textAlignment="Left" lineSpacing="Single">
+				<textElement textAlignment="Left" lineSpacing="Single" markup="html">
 					<font fontName="Tahoma" size="10"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA[$F{temp2}]]></textFieldExpression>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{temp2}+
+"<br><b>Petugas Pendamping/Pengantar :</b><br>Perawat Pendamping 1 : "+$F{temp10}+
+"<br>Perawat Pendamping 2 : "+$F{temp11}+
+"<br>Dokter Pendamping : "+$F{temp12}+
+"<br>Sopir Ambulance : "+$F{temp13}+"<br>"]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="1" y="0" width="514" height="16"/>

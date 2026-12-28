@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 22/12/2026 15:53:02
+ Date: 28/12/2026 08:01:38
 */
 
 SET NAMES utf8mb4;
@@ -254634,11 +254634,23 @@ CREATE TABLE `pemasukan_lain`  (
   `total_byr` double NULL DEFAULT NULL,
   `nominal_pajak_sewa` double NULL DEFAULT NULL,
   `nominal_sewa` double NULL DEFAULT NULL,
+  `nip_perawat1` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_perawat2` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_dokter` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_sopir` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   PRIMARY KEY (`no_transaksi`) USING BTREE,
   INDEX `pemasukan_lain_ibfk_2`(`kode_kategori` ASC) USING BTREE,
   INDEX `pemasukan_lain_ibfk_1`(`nip` ASC) USING BTREE,
+  INDEX `nip_perawat1`(`nip_perawat1` ASC) USING BTREE,
+  INDEX `nip_perawat2`(`nip_perawat2` ASC) USING BTREE,
+  INDEX `nip_dokter`(`nip_dokter` ASC) USING BTREE,
+  INDEX `nip_sopir`(`nip_sopir` ASC) USING BTREE,
   CONSTRAINT `pemasukan_lain_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `pemasukan_lain_ibfk_2` FOREIGN KEY (`kode_kategori`) REFERENCES `kategori_pemasukan_lain` (`kode_kategori`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `pemasukan_lain_ibfk_2` FOREIGN KEY (`kode_kategori`) REFERENCES `kategori_pemasukan_lain` (`kode_kategori`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `pemasukan_lain_ibfk_3` FOREIGN KEY (`nip_perawat1`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `pemasukan_lain_ibfk_4` FOREIGN KEY (`nip_perawat2`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `pemasukan_lain_ibfk_5` FOREIGN KEY (`nip_dokter`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `pemasukan_lain_ibfk_6` FOREIGN KEY (`nip_sopir`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -254680,6 +254692,10 @@ CREATE TABLE `pemasukan_lain_histori`  (
   `ket_hapus` varchar(200) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `nip_penghapus` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `waktu_hapus` datetime NOT NULL,
+  `nip_perawat1` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_perawat2` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_dokter` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_sopir` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   PRIMARY KEY (`waktu_hapus`) USING BTREE,
   INDEX `pemasukan_lain_ibfk_2`(`kode_kategori` ASC) USING BTREE,
   INDEX `pemasukan_lain_ibfk_1`(`nip` ASC) USING BTREE
@@ -254945,6 +254961,64 @@ CREATE TABLE `pemberian_obat`  (
 
 -- ----------------------------
 -- Records of pemberian_obat
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for pemberian_obat_history
+-- ----------------------------
+DROP TABLE IF EXISTS `pemberian_obat_history`;
+CREATE TABLE `pemberian_obat_history`  (
+  `no_rawat` varchar(17) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `nama_obat` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `dosis` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL,
+  `cara_pemberian` varchar(180) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `jadwal_pemberian` time NULL DEFAULT NULL,
+  `jlh_sisa_obat` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `status` enum('Ralan','Ranap') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `waktu_simpan` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `kode_brng` varchar(15) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `tgl_pemberian` date NULL DEFAULT NULL,
+  `nm_unit` varchar(160) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `jlh_obat` char(10) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `jenis_obat` enum('-','ORAL','INJEKSI','TETES','OLES','HISAP','SEMPROT','INHALASI') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam1` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam2` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam3` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam4` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam5` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam6` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam7` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `cek_jam8` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `jadwal_pemberian2` time NULL DEFAULT NULL,
+  `jadwal_pemberian3` time NULL DEFAULT NULL,
+  `jadwal_pemberian4` time NULL DEFAULT NULL,
+  `jadwal_pemberian5` time NULL DEFAULT NULL,
+  `jadwal_pemberian6` time NULL DEFAULT NULL,
+  `jadwal_pemberian7` time NULL DEFAULT NULL,
+  `jadwal_pemberian8` time NULL DEFAULT NULL,
+  `ket1` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket2` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket3` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket4` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket5` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket6` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket7` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `ket8` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '',
+  `cek_dobel` enum('ya','tidak') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_petugas1` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nip_petugas2` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `sift` enum('-','Pagi','Sore','Malam') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `status_data` enum('hapus','ganti') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nik_eksekutor` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `waktu_eksekusi` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`waktu_eksekusi`) USING BTREE,
+  INDEX `no_rawat`(`no_rawat` ASC) USING BTREE,
+  INDEX `nip_petugas1`(`nip_petugas1` ASC) USING BTREE,
+  INDEX `nip_petugas2`(`nip_petugas2` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of pemberian_obat_history
 -- ----------------------------
 
 -- ----------------------------

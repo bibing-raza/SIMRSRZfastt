@@ -45,18 +45,18 @@ import simrskhanza.frmUtama;
  * @author dosen
  */
 public class DlgPemberianObatPasien extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode, tabMode1, tabMode2, tabMode3, tabMode4, tabModeCppt;
+    private final DefaultTableModel tabMode, tabMode1, tabMode2, tabMode3, tabMode4, tabMode5, tabModeCppt;
     private Connection koneksi = koneksiDB.condb();
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
-    private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, pscppt;
-    private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rscppt;
+    private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, pscppt;
+    private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10, rs11, rscppt;
     private int x = 0, i = 0, pilihan = 0;
     private DlgCariPetugas petugas = new DlgCariPetugas(null, false);
     private Date date = new Date(), jamSekarang, jamSift1, jamSift2, jamSift3;
     private String kdobat = "", status = "", statusOK = "", dataDipilih = "", kdobatFix = "", waktuSimpan = "",
             cekjam1 = "", cekjam2 = "", cekjam3 = "", cekjam4 = "", cekjam5 = "", cekjam6 = "", cekjam7 = "", cekjam8 = "",
-            dataKonfirmasi = "", nip1 = "", nip2 = "", cekDobel = "", dataDobelCek = "", unitAsalnya = "";
+            dataKonfirmasi = "", nip1 = "", nip2 = "", cekDobel = "", dataDobelCek = "", unitAsalnya = "", usernya = "";
     private frmUtama formUtama;
 
     /** Creates new form DlgSpesialis
@@ -674,6 +674,41 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
             }
         }
         tbData.setDefaultRenderer(Object.class, new WarnaTable());
+        
+        tabMode5 = new DefaultTableModel(null, new String[]{
+            "Dilakukan Oleh", "No. Rawat", "No. RM", "Nama Pasien", "Tgl. Pemberian", "Tgl. Eksekusi", "Status Data", "waktu_simpan"}) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return false;
+            }
+        };
+
+        tbRiwayat.setModel(tabMode5);
+        tbRiwayat.setPreferredScrollableViewportSize(new Dimension(500, 500));
+        tbRiwayat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (int i = 0; i < 8; i++) {
+            TableColumn column = tbRiwayat.getColumnModel().getColumn(i);
+            if (i == 0) {
+                column.setPreferredWidth(250);
+            } else if (i == 1) {
+                column.setPreferredWidth(105);
+            } else if (i == 2) {
+                column.setPreferredWidth(65);
+            } else if (i == 3) {
+                column.setPreferredWidth(200);
+            } else if (i == 4) {
+                column.setPreferredWidth(130);
+            } else if (i == 5) {
+                column.setPreferredWidth(130);
+            } else if (i == 6) {
+                column.setPreferredWidth(80);
+            } else if (i == 7) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } 
+        }
+        tbRiwayat.setDefaultRenderer(Object.class, new WarnaTable());
 
         nmObat.setDocument(new batasInput((int) 255).getKata(nmObat));        
         caraPemberian.setDocument(new batasInput((int) 180).getKata(caraPemberian));
@@ -763,6 +798,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         MnHapusConteng = new javax.swing.JMenuItem();
         MnCopy = new javax.swing.JMenuItem();
         MnCopyData = new javax.swing.JMenuItem();
+        MnDataSampah = new javax.swing.JMenuItem();
         jPopupMenu1 = new javax.swing.JPopupMenu();
         MnHapusDobel = new javax.swing.JMenuItem();
         jPopupCopyData = new javax.swing.JPopupMenu();
@@ -816,6 +852,25 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         TCari2 = new widget.TextBox();
         BtnCari2 = new widget.Button();
         BtnKeluar1 = new widget.Button();
+        WindowRiwayat = new javax.swing.JDialog();
+        internalFrame13 = new widget.InternalFrame();
+        internalFrame18 = new widget.InternalFrame();
+        internalFrame17 = new widget.InternalFrame();
+        jLabel101 = new widget.Label();
+        DTPCari3 = new widget.Tanggal();
+        jLabel102 = new widget.Label();
+        DTPCari4 = new widget.Tanggal();
+        jLabel103 = new widget.Label();
+        TCari3 = new widget.TextBox();
+        BtnCari3 = new widget.Button();
+        jLabel104 = new widget.Label();
+        LCount1 = new widget.Label();
+        internalFrame19 = new widget.InternalFrame();
+        BtnAll1 = new widget.Button();
+        BtnRestor = new widget.Button();
+        BtnCloseIn10 = new widget.Button();
+        Scroll6 = new widget.ScrollPane();
+        tbRiwayat = new widget.Table();
         internalFrame1 = new widget.InternalFrame();
         panelGlass10 = new widget.panelisi();
         panelGlass7 = new widget.panelisi();
@@ -1011,6 +1066,21 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         jPopupMenu.add(MnCopyData);
 
+        MnDataSampah.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDataSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDataSampah.setText("Data Sampah");
+        MnDataSampah.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnDataSampah.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnDataSampah.setIconTextGap(5);
+        MnDataSampah.setName("MnDataSampah"); // NOI18N
+        MnDataSampah.setPreferredSize(new java.awt.Dimension(170, 26));
+        MnDataSampah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDataSampahActionPerformed(evt);
+            }
+        });
+        jPopupMenu.add(MnDataSampah);
+
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
         MnHapusDobel.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1144,14 +1214,12 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel49.setBounds(0, 20, 140, 23);
 
         norm.setEditable(false);
-        norm.setForeground(new java.awt.Color(0, 0, 0));
         norm.setName("norm"); // NOI18N
         norm.setPreferredSize(new java.awt.Dimension(250, 23));
         panelisi6.add(norm);
         norm.setBounds(142, 20, 70, 23);
 
         nmpasien.setEditable(false);
-        nmpasien.setForeground(new java.awt.Color(0, 0, 0));
         nmpasien.setName("nmpasien"); // NOI18N
         nmpasien.setPreferredSize(new java.awt.Dimension(250, 23));
         panelisi6.add(nmpasien);
@@ -1166,7 +1234,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel50.setBounds(0, 48, 140, 23);
 
         nmdpjp.setEditable(false);
-        nmdpjp.setForeground(new java.awt.Color(0, 0, 0));
         nmdpjp.setName("nmdpjp"); // NOI18N
         nmdpjp.setPreferredSize(new java.awt.Dimension(250, 23));
         panelisi6.add(nmdpjp);
@@ -1181,7 +1248,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel51.setBounds(0, 76, 140, 23);
 
         rencana.setEditable(false);
-        rencana.setForeground(new java.awt.Color(0, 0, 0));
         rencana.setName("rencana"); // NOI18N
         rencana.setPreferredSize(new java.awt.Dimension(250, 23));
         panelisi6.add(rencana);
@@ -1217,7 +1283,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel53.setBounds(260, 76, 120, 23);
 
         tglAsesmen.setEditable(false);
-        tglAsesmen.setForeground(new java.awt.Color(0, 0, 0));
         tglAsesmen.setName("tglAsesmen"); // NOI18N
         tglAsesmen.setPreferredSize(new java.awt.Dimension(250, 23));
         panelisi6.add(tglAsesmen);
@@ -1258,7 +1323,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel48.setRequestFocusEnabled(false);
         panelisi5.add(jLabel48);
 
-        TCari1.setForeground(new java.awt.Color(0, 0, 0));
         TCari1.setName("TCari1"); // NOI18N
         TCari1.setPreferredSize(new java.awt.Dimension(250, 23));
         TCari1.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1268,9 +1332,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelisi5.add(TCari1);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari1.setMnemonic('1');
         BtnCari1.setText("Tampilkan Data");
         BtnCari1.setToolTipText("Alt+1");
         BtnCari1.setName("BtnCari1"); // NOI18N
@@ -1287,9 +1349,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelisi5.add(BtnCari1);
 
-        BtnCloseIn1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn1.setMnemonic('U');
         BtnCloseIn1.setText("Tutup");
         BtnCloseIn1.setToolTipText("Alt+U");
         BtnCloseIn1.setName("BtnCloseIn1"); // NOI18N
@@ -1315,9 +1375,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         internalFrame5.setWarnaBawah(new java.awt.Color(240, 245, 235));
         internalFrame5.setLayout(null);
 
-        BtnCloseIn4.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn4.setMnemonic('U');
         BtnCloseIn4.setText("Tutup");
         BtnCloseIn4.setToolTipText("Alt+U");
         BtnCloseIn4.setName("BtnCloseIn4"); // NOI18N
@@ -1329,9 +1387,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         internalFrame5.add(BtnCloseIn4);
         BtnCloseIn4.setBounds(475, 60, 100, 26);
 
-        BtnCetakLap.setForeground(new java.awt.Color(0, 0, 0));
         BtnCetakLap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PrinterSettings.png"))); // NOI18N
-        BtnCetakLap.setMnemonic('S');
         BtnCetakLap.setText("Cetak Laporan");
         BtnCetakLap.setToolTipText("Alt+S");
         BtnCetakLap.setName("BtnCetakLap"); // NOI18N
@@ -1349,7 +1405,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         internalFrame5.add(jLabel18);
         jLabel18.setBounds(0, 25, 100, 23);
 
-        cmbJnsRawat.setForeground(new java.awt.Color(0, 0, 0));
         cmbJnsRawat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "R. Jalan", "R. Inap", "Semua" }));
         cmbJnsRawat.setName("cmbJnsRawat"); // NOI18N
         cmbJnsRawat.setPreferredSize(new java.awt.Dimension(76, 23));
@@ -1363,7 +1418,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         internalFrame5.add(jLabel20);
         jLabel20.setBounds(375, 25, 120, 23);
 
-        cmbJnsObat1.setForeground(new java.awt.Color(0, 0, 0));
         cmbJnsObat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "-", "ORAL", "INJEKSI" }));
         cmbJnsObat1.setName("cmbJnsObat1"); // NOI18N
         cmbJnsObat1.setPreferredSize(new java.awt.Dimension(76, 23));
@@ -1409,7 +1463,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelisi14.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 8));
 
         ChkTglBeri.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkTglBeri.setForeground(new java.awt.Color(0, 0, 0));
         ChkTglBeri.setText("Tgl. Pemberian :");
         ChkTglBeri.setBorderPainted(true);
         ChkTglBeri.setBorderPaintedFlat(true);
@@ -1424,15 +1477,13 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelisi14.add(ChkTglBeri);
 
-        TtglBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-10-2025" }));
+        TtglBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         TtglBeri.setDisplayFormat("dd-MM-yyyy");
         TtglBeri.setName("TtglBeri"); // NOI18N
-        TtglBeri.setOpaque(false);
         TtglBeri.setPreferredSize(new java.awt.Dimension(95, 23));
         panelisi14.add(TtglBeri);
 
         ChkNoRm.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkNoRm.setForeground(new java.awt.Color(0, 0, 0));
         ChkNoRm.setText("No. RM Pasien Ini");
         ChkNoRm.setBorderPainted(true);
         ChkNoRm.setBorderPaintedFlat(true);
@@ -1453,7 +1504,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel31.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi14.add(jLabel31);
 
-        TCari2.setForeground(new java.awt.Color(0, 0, 0));
         TCari2.setName("TCari2"); // NOI18N
         TCari2.setPreferredSize(new java.awt.Dimension(200, 23));
         TCari2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1463,9 +1513,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelisi14.add(TCari2);
 
-        BtnCari2.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari2.setMnemonic('1');
         BtnCari2.setText("Tampilkan Data");
         BtnCari2.setToolTipText("Alt+1");
         BtnCari2.setName("BtnCari2"); // NOI18N
@@ -1477,9 +1525,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelisi14.add(BtnCari2);
 
-        BtnKeluar1.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar1.setMnemonic('K');
         BtnKeluar1.setText("Keluar");
         BtnKeluar1.setToolTipText("Alt+K");
         BtnKeluar1.setName("BtnKeluar1"); // NOI18N
@@ -1499,6 +1545,163 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         internalFrame11.add(panelisi14, java.awt.BorderLayout.PAGE_END);
 
         WindowCopyData.getContentPane().add(internalFrame11, java.awt.BorderLayout.CENTER);
+
+        WindowRiwayat.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowRiwayat.setName("WindowRiwayat"); // NOI18N
+        WindowRiwayat.setUndecorated(true);
+        WindowRiwayat.setResizable(false);
+
+        internalFrame13.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 255), 3), "::[ Data Riwayat Jadwal Pemberian Obat Pasien ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
+        internalFrame13.setName("internalFrame13"); // NOI18N
+        internalFrame13.setWarnaBawah(new java.awt.Color(245, 250, 240));
+        internalFrame13.setLayout(new java.awt.BorderLayout());
+
+        internalFrame18.setMinimumSize(new java.awt.Dimension(0, 50));
+        internalFrame18.setName("internalFrame18"); // NOI18N
+        internalFrame18.setPreferredSize(new java.awt.Dimension(400, 88));
+        internalFrame18.setWarnaBawah(new java.awt.Color(245, 250, 240));
+        internalFrame18.setLayout(new java.awt.BorderLayout());
+
+        internalFrame17.setMinimumSize(new java.awt.Dimension(0, 50));
+        internalFrame17.setName("internalFrame17"); // NOI18N
+        internalFrame17.setPreferredSize(new java.awt.Dimension(400, 44));
+        internalFrame17.setWarnaBawah(new java.awt.Color(245, 250, 240));
+        internalFrame17.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 7, 9));
+
+        jLabel101.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel101.setText("Tanggal :");
+        jLabel101.setName("jLabel101"); // NOI18N
+        jLabel101.setPreferredSize(new java.awt.Dimension(60, 23));
+        internalFrame17.add(jLabel101);
+
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
+        DTPCari3.setDisplayFormat("dd-MM-yyyy");
+        DTPCari3.setName("DTPCari3"); // NOI18N
+        DTPCari3.setPreferredSize(new java.awt.Dimension(90, 23));
+        internalFrame17.add(DTPCari3);
+
+        jLabel102.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel102.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel102.setText("s.d.");
+        jLabel102.setName("jLabel102"); // NOI18N
+        jLabel102.setPreferredSize(new java.awt.Dimension(23, 23));
+        internalFrame17.add(jLabel102);
+
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
+        DTPCari4.setDisplayFormat("dd-MM-yyyy");
+        DTPCari4.setName("DTPCari4"); // NOI18N
+        DTPCari4.setPreferredSize(new java.awt.Dimension(90, 23));
+        internalFrame17.add(DTPCari4);
+
+        jLabel103.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel103.setText("Key Word :");
+        jLabel103.setName("jLabel103"); // NOI18N
+        jLabel103.setPreferredSize(new java.awt.Dimension(60, 23));
+        internalFrame17.add(jLabel103);
+
+        TCari3.setName("TCari3"); // NOI18N
+        TCari3.setPreferredSize(new java.awt.Dimension(250, 23));
+        TCari3.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCari3KeyPressed(evt);
+            }
+        });
+        internalFrame17.add(TCari3);
+
+        BtnCari3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari3.setText("Tampilkan Data");
+        BtnCari3.setToolTipText("Alt+1");
+        BtnCari3.setName("BtnCari3"); // NOI18N
+        BtnCari3.setPreferredSize(new java.awt.Dimension(130, 23));
+        BtnCari3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCari3ActionPerformed(evt);
+            }
+        });
+        BtnCari3.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCari3KeyPressed(evt);
+            }
+        });
+        internalFrame17.add(BtnCari3);
+
+        jLabel104.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel104.setText("Record :");
+        jLabel104.setName("jLabel104"); // NOI18N
+        jLabel104.setPreferredSize(new java.awt.Dimension(65, 23));
+        internalFrame17.add(jLabel104);
+
+        LCount1.setForeground(new java.awt.Color(0, 0, 0));
+        LCount1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LCount1.setText("0");
+        LCount1.setName("LCount1"); // NOI18N
+        LCount1.setPreferredSize(new java.awt.Dimension(50, 23));
+        internalFrame17.add(LCount1);
+
+        internalFrame18.add(internalFrame17, java.awt.BorderLayout.CENTER);
+
+        internalFrame19.setMinimumSize(new java.awt.Dimension(0, 50));
+        internalFrame19.setName("internalFrame19"); // NOI18N
+        internalFrame19.setPreferredSize(new java.awt.Dimension(400, 44));
+        internalFrame19.setWarnaBawah(new java.awt.Color(245, 250, 240));
+        internalFrame19.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 7, 9));
+
+        BtnAll1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll1.setText("Semua Data");
+        BtnAll1.setToolTipText("Alt+2");
+        BtnAll1.setName("BtnAll1"); // NOI18N
+        BtnAll1.setPreferredSize(new java.awt.Dimension(120, 23));
+        BtnAll1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAll1ActionPerformed(evt);
+            }
+        });
+        BtnAll1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnAll1KeyPressed(evt);
+            }
+        });
+        internalFrame19.add(BtnAll1);
+
+        BtnRestor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
+        BtnRestor.setText("Restore");
+        BtnRestor.setToolTipText("Alt+U");
+        BtnRestor.setName("BtnRestor"); // NOI18N
+        BtnRestor.setPreferredSize(new java.awt.Dimension(100, 23));
+        BtnRestor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnRestorActionPerformed(evt);
+            }
+        });
+        internalFrame19.add(BtnRestor);
+
+        BtnCloseIn10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseIn10.setText("Tutup");
+        BtnCloseIn10.setToolTipText("Alt+U");
+        BtnCloseIn10.setName("BtnCloseIn10"); // NOI18N
+        BtnCloseIn10.setPreferredSize(new java.awt.Dimension(90, 23));
+        BtnCloseIn10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseIn10ActionPerformed(evt);
+            }
+        });
+        internalFrame19.add(BtnCloseIn10);
+
+        internalFrame18.add(internalFrame19, java.awt.BorderLayout.PAGE_END);
+
+        internalFrame13.add(internalFrame18, java.awt.BorderLayout.PAGE_END);
+
+        Scroll6.setName("Scroll6"); // NOI18N
+        Scroll6.setOpaque(true);
+
+        tbRiwayat.setToolTipText("Silahkan pilih salah satu data yang mau dihapus/direstore");
+        tbRiwayat.setName("tbRiwayat"); // NOI18N
+        tbRiwayat.getTableHeader().setReorderingAllowed(false);
+        Scroll6.setViewportView(tbRiwayat);
+
+        internalFrame13.add(Scroll6, java.awt.BorderLayout.CENTER);
+
+        WindowRiwayat.getContentPane().add(internalFrame13, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1533,7 +1736,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 122, 130, 23);
 
-        nmObat.setForeground(new java.awt.Color(0, 0, 0));
         nmObat.setName("nmObat"); // NOI18N
         nmObat.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1550,20 +1752,16 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel5.setBounds(0, 10, 130, 23);
 
         TNoRW.setEditable(false);
-        TNoRW.setForeground(new java.awt.Color(0, 0, 0));
         TNoRW.setName("TNoRW"); // NOI18N
         panelGlass7.add(TNoRW);
         TNoRW.setBounds(134, 10, 122, 23);
 
         TNoRM.setEditable(false);
-        TNoRM.setForeground(new java.awt.Color(0, 0, 0));
         TNoRM.setName("TNoRM"); // NOI18N
         panelGlass7.add(TNoRM);
         TNoRM.setBounds(260, 10, 70, 23);
 
-        BtnObat.setForeground(new java.awt.Color(0, 0, 0));
         BtnObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnObat.setMnemonic('1');
         BtnObat.setToolTipText("Alt+1");
         BtnObat.setName("BtnObat"); // NOI18N
         BtnObat.addActionListener(new java.awt.event.ActionListener() {
@@ -1580,12 +1778,10 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         BtnObat.setBounds(602, 66, 28, 23);
 
         TNmPasien.setEditable(false);
-        TNmPasien.setForeground(new java.awt.Color(0, 0, 0));
         TNmPasien.setName("TNmPasien"); // NOI18N
         panelGlass7.add(TNmPasien);
         TNmPasien.setBounds(333, 10, 297, 23);
 
-        dosis.setForeground(new java.awt.Color(0, 0, 0));
         dosis.setName("dosis"); // NOI18N
         dosis.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1601,7 +1797,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(0, 94, 130, 23);
 
-        caraPemberian.setForeground(new java.awt.Color(0, 0, 0));
         caraPemberian.setName("caraPemberian"); // NOI18N
         caraPemberian.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1611,7 +1806,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(caraPemberian);
         caraPemberian.setBounds(134, 94, 315, 23);
 
-        cmbJam1.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam1.setName("cmbJam1"); // NOI18N
         cmbJam1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1622,7 +1816,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam1);
         cmbJam1.setBounds(95, 178, 47, 23);
 
-        cmbMnt1.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt1.setName("cmbMnt1"); // NOI18N
         cmbMnt1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1633,7 +1826,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt1);
         cmbMnt1.setBounds(147, 178, 47, 23);
 
-        cmbDtk1.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk1.setName("cmbDtk1"); // NOI18N
         cmbDtk1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1650,7 +1842,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel10);
         jLabel10.setBounds(345, 150, 110, 23);
 
-        jlhSisaObat.setForeground(new java.awt.Color(0, 0, 0));
         jlhSisaObat.setName("jlhSisaObat"); // NOI18N
         jlhSisaObat.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1679,7 +1870,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel13.setBounds(0, 38, 130, 23);
 
         nmUnit.setEditable(false);
-        nmUnit.setForeground(new java.awt.Color(0, 0, 0));
         nmUnit.setName("nmUnit"); // NOI18N
         panelGlass7.add(nmUnit);
         nmUnit.setBounds(134, 38, 496, 23);
@@ -1690,7 +1880,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel14);
         jLabel14.setBounds(450, 94, 100, 23);
 
-        Tjlh.setForeground(new java.awt.Color(0, 0, 0));
         Tjlh.setName("Tjlh"); // NOI18N
         panelGlass7.add(Tjlh);
         Tjlh.setBounds(552, 94, 76, 23);
@@ -1701,14 +1890,12 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel15);
         jLabel15.setBounds(515, 150, 100, 23);
 
-        cmbObat.setForeground(new java.awt.Color(0, 0, 0));
         cmbObat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "ORAL", "INJEKSI", "TETES", "OLES", "HISAP", "SEMPROT", "INHALASI" }));
         cmbObat.setName("cmbObat"); // NOI18N
         panelGlass7.add(cmbObat);
         cmbObat.setBounds(617, 150, 80, 23);
 
         chkJam1.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam1.setForeground(new java.awt.Color(0, 0, 0));
         chkJam1.setText("1.) Jam :");
         chkJam1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1724,7 +1911,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         chkJam1.setBounds(0, 178, 90, 23);
 
         chkJam2.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam2.setForeground(new java.awt.Color(0, 0, 0));
         chkJam2.setText("2.) Jam :");
         chkJam2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1739,7 +1925,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(chkJam2);
         chkJam2.setBounds(0, 206, 90, 23);
 
-        cmbJam2.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam2.setName("cmbJam2"); // NOI18N
         cmbJam2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1750,7 +1935,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam2);
         cmbJam2.setBounds(95, 206, 47, 23);
 
-        cmbMnt2.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt2.setName("cmbMnt2"); // NOI18N
         cmbMnt2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1761,7 +1945,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt2);
         cmbMnt2.setBounds(147, 206, 47, 23);
 
-        cmbDtk2.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk2.setName("cmbDtk2"); // NOI18N
         cmbDtk2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1773,7 +1956,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         cmbDtk2.setBounds(199, 206, 47, 23);
 
         chkJam3.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam3.setForeground(new java.awt.Color(0, 0, 0));
         chkJam3.setText("3.) Jam :");
         chkJam3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam3.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1788,7 +1970,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(chkJam3);
         chkJam3.setBounds(0, 234, 90, 23);
 
-        cmbJam3.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam3.setName("cmbJam3"); // NOI18N
         cmbJam3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1799,7 +1980,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam3);
         cmbJam3.setBounds(95, 234, 47, 23);
 
-        cmbMnt3.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt3.setName("cmbMnt3"); // NOI18N
         cmbMnt3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1810,7 +1990,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt3);
         cmbMnt3.setBounds(147, 234, 47, 23);
 
-        cmbDtk3.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk3.setName("cmbDtk3"); // NOI18N
         cmbDtk3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1822,7 +2001,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         cmbDtk3.setBounds(199, 234, 47, 23);
 
         chkJam4.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam4.setForeground(new java.awt.Color(0, 0, 0));
         chkJam4.setText("4.) Jam :");
         chkJam4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam4.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1837,7 +2015,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(chkJam4);
         chkJam4.setBounds(0, 262, 90, 23);
 
-        cmbJam4.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam4.setName("cmbJam4"); // NOI18N
         cmbJam4.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1848,7 +2025,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam4);
         cmbJam4.setBounds(95, 262, 47, 23);
 
-        cmbMnt4.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt4.setName("cmbMnt4"); // NOI18N
         cmbMnt4.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1859,7 +2035,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt4);
         cmbMnt4.setBounds(147, 262, 47, 23);
 
-        cmbDtk4.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk4.setName("cmbDtk4"); // NOI18N
         cmbDtk4.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1871,7 +2046,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         cmbDtk4.setBounds(199, 262, 47, 23);
 
         chkJam5.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam5.setForeground(new java.awt.Color(0, 0, 0));
         chkJam5.setText("5.) Jam :");
         chkJam5.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam5.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1887,7 +2061,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         chkJam5.setBounds(390, 178, 70, 23);
 
         chkJam6.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam6.setForeground(new java.awt.Color(0, 0, 0));
         chkJam6.setText("6.) Jam :");
         chkJam6.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam6.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1903,7 +2076,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         chkJam6.setBounds(390, 206, 70, 23);
 
         chkJam7.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam7.setForeground(new java.awt.Color(0, 0, 0));
         chkJam7.setText("7.) Jam :");
         chkJam7.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1919,7 +2091,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         chkJam7.setBounds(390, 234, 70, 23);
 
         chkJam8.setBackground(new java.awt.Color(242, 242, 242));
-        chkJam8.setForeground(new java.awt.Color(0, 0, 0));
         chkJam8.setText("8.) Jam :");
         chkJam8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkJam8.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -1934,7 +2105,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(chkJam8);
         chkJam8.setBounds(390, 262, 70, 23);
 
-        cmbJam5.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam5.setName("cmbJam5"); // NOI18N
         cmbJam5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1945,7 +2115,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam5);
         cmbJam5.setBounds(465, 178, 47, 23);
 
-        cmbJam6.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam6.setName("cmbJam6"); // NOI18N
         cmbJam6.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1956,7 +2125,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam6);
         cmbJam6.setBounds(465, 206, 47, 23);
 
-        cmbJam7.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam7.setName("cmbJam7"); // NOI18N
         cmbJam7.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1967,7 +2135,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam7);
         cmbJam7.setBounds(465, 234, 47, 23);
 
-        cmbJam8.setForeground(new java.awt.Color(0, 0, 0));
         cmbJam8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         cmbJam8.setName("cmbJam8"); // NOI18N
         cmbJam8.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1978,7 +2145,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbJam8);
         cmbJam8.setBounds(465, 262, 47, 23);
 
-        cmbMnt8.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt8.setName("cmbMnt8"); // NOI18N
         cmbMnt8.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1989,7 +2155,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt8);
         cmbMnt8.setBounds(517, 262, 47, 23);
 
-        cmbMnt7.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt7.setName("cmbMnt7"); // NOI18N
         cmbMnt7.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2000,7 +2165,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt7);
         cmbMnt7.setBounds(517, 234, 47, 23);
 
-        cmbMnt6.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt6.setName("cmbMnt6"); // NOI18N
         cmbMnt6.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2011,7 +2175,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt6);
         cmbMnt6.setBounds(517, 206, 47, 23);
 
-        cmbMnt5.setForeground(new java.awt.Color(0, 0, 0));
         cmbMnt5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt5.setName("cmbMnt5"); // NOI18N
         cmbMnt5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2022,7 +2185,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbMnt5);
         cmbMnt5.setBounds(517, 178, 47, 23);
 
-        cmbDtk5.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk5.setName("cmbDtk5"); // NOI18N
         cmbDtk5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2033,7 +2195,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbDtk5);
         cmbDtk5.setBounds(570, 178, 47, 23);
 
-        cmbDtk6.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk6.setName("cmbDtk6"); // NOI18N
         cmbDtk6.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2044,7 +2205,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbDtk6);
         cmbDtk6.setBounds(570, 206, 47, 23);
 
-        cmbDtk7.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk7.setName("cmbDtk7"); // NOI18N
         cmbDtk7.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2055,7 +2215,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(cmbDtk7);
         cmbDtk7.setBounds(570, 234, 47, 23);
 
-        cmbDtk8.setForeground(new java.awt.Color(0, 0, 0));
         cmbDtk8.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk8.setName("cmbDtk8"); // NOI18N
         cmbDtk8.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2090,22 +2249,18 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel24);
         jLabel24.setBounds(245, 262, 37, 23);
 
-        Tket1.setForeground(new java.awt.Color(0, 0, 0));
         Tket1.setName("Tket1"); // NOI18N
         panelGlass7.add(Tket1);
         Tket1.setBounds(283, 178, 100, 23);
 
-        Tket2.setForeground(new java.awt.Color(0, 0, 0));
         Tket2.setName("Tket2"); // NOI18N
         panelGlass7.add(Tket2);
         Tket2.setBounds(283, 206, 100, 23);
 
-        Tket3.setForeground(new java.awt.Color(0, 0, 0));
         Tket3.setName("Tket3"); // NOI18N
         panelGlass7.add(Tket3);
         Tket3.setBounds(283, 234, 100, 23);
 
-        Tket4.setForeground(new java.awt.Color(0, 0, 0));
         Tket4.setName("Tket4"); // NOI18N
         panelGlass7.add(Tket4);
         Tket4.setBounds(283, 262, 100, 23);
@@ -2134,28 +2289,23 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel28);
         jLabel28.setBounds(617, 262, 37, 23);
 
-        Tket5.setForeground(new java.awt.Color(0, 0, 0));
         Tket5.setName("Tket5"); // NOI18N
         panelGlass7.add(Tket5);
         Tket5.setBounds(655, 178, 100, 23);
 
-        Tket6.setForeground(new java.awt.Color(0, 0, 0));
         Tket6.setName("Tket6"); // NOI18N
         panelGlass7.add(Tket6);
         Tket6.setBounds(655, 206, 100, 23);
 
-        Tket7.setForeground(new java.awt.Color(0, 0, 0));
         Tket7.setName("Tket7"); // NOI18N
         panelGlass7.add(Tket7);
         Tket7.setBounds(655, 234, 100, 23);
 
-        Tket8.setForeground(new java.awt.Color(0, 0, 0));
         Tket8.setName("Tket8"); // NOI18N
         panelGlass7.add(Tket8);
         Tket8.setBounds(655, 262, 100, 23);
 
         chkDobel.setBackground(new java.awt.Color(242, 242, 242));
-        chkDobel.setForeground(new java.awt.Color(0, 0, 0));
         chkDobel.setText("Double Check Obat :");
         chkDobel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkDobel.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -2177,14 +2327,11 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel35.setBounds(139, 290, 100, 23);
 
         TnmPetugas1.setEditable(false);
-        TnmPetugas1.setForeground(new java.awt.Color(0, 0, 0));
         TnmPetugas1.setName("TnmPetugas1"); // NOI18N
         panelGlass7.add(TnmPetugas1);
         TnmPetugas1.setBounds(240, 290, 315, 23);
 
-        BtnPetugas1.setForeground(new java.awt.Color(0, 0, 0));
         BtnPetugas1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPetugas1.setMnemonic('1');
         BtnPetugas1.setToolTipText("Alt+1");
         BtnPetugas1.setName("BtnPetugas1"); // NOI18N
         BtnPetugas1.addActionListener(new java.awt.event.ActionListener() {
@@ -2195,9 +2342,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(BtnPetugas1);
         BtnPetugas1.setBounds(556, 290, 28, 23);
 
-        BtnHapusPtgs1.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPtgs1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnHapusPtgs1.setMnemonic('1');
         BtnHapusPtgs1.setToolTipText("Alt+1");
         BtnHapusPtgs1.setName("BtnHapusPtgs1"); // NOI18N
         BtnHapusPtgs1.addActionListener(new java.awt.event.ActionListener() {
@@ -2209,7 +2354,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         BtnHapusPtgs1.setBounds(590, 290, 28, 23);
 
         chkSaya1.setBackground(new java.awt.Color(242, 242, 242));
-        chkSaya1.setForeground(new java.awt.Color(0, 0, 0));
         chkSaya1.setText("Saya Sendiri");
         chkSaya1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkSaya1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -2231,14 +2375,11 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel36.setBounds(139, 318, 100, 23);
 
         TnmPetugas2.setEditable(false);
-        TnmPetugas2.setForeground(new java.awt.Color(0, 0, 0));
         TnmPetugas2.setName("TnmPetugas2"); // NOI18N
         panelGlass7.add(TnmPetugas2);
         TnmPetugas2.setBounds(240, 318, 315, 23);
 
-        BtnPetugas2.setForeground(new java.awt.Color(0, 0, 0));
         BtnPetugas2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPetugas2.setMnemonic('1');
         BtnPetugas2.setToolTipText("Alt+1");
         BtnPetugas2.setName("BtnPetugas2"); // NOI18N
         BtnPetugas2.addActionListener(new java.awt.event.ActionListener() {
@@ -2249,9 +2390,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(BtnPetugas2);
         BtnPetugas2.setBounds(556, 318, 28, 23);
 
-        BtnHapusPtgs2.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapusPtgs2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnHapusPtgs2.setMnemonic('1');
         BtnHapusPtgs2.setToolTipText("Alt+1");
         BtnHapusPtgs2.setName("BtnHapusPtgs2"); // NOI18N
         BtnHapusPtgs2.addActionListener(new java.awt.event.ActionListener() {
@@ -2263,7 +2402,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         BtnHapusPtgs2.setBounds(590, 318, 28, 23);
 
         chkSaya2.setBackground(new java.awt.Color(242, 242, 242));
-        chkSaya2.setForeground(new java.awt.Color(0, 0, 0));
         chkSaya2.setText("Saya Sendiri");
         chkSaya2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkSaya2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -2284,7 +2422,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass7.add(jLabel30);
         jLabel30.setBounds(235, 150, 40, 23);
 
-        cmbSift.setForeground(new java.awt.Color(0, 0, 0));
         cmbSift.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Pagi", "Sore", "Malam" }));
         cmbSift.setName("cmbSift"); // NOI18N
         panelGlass7.add(cmbSift);
@@ -2292,7 +2429,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
 
         ChkRuangan.setBackground(new java.awt.Color(255, 255, 250));
         ChkRuangan.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
-        ChkRuangan.setForeground(new java.awt.Color(0, 0, 0));
         ChkRuangan.setText("Rg. Rawat Sekarang");
         ChkRuangan.setBorderPainted(true);
         ChkRuangan.setBorderPaintedFlat(true);
@@ -2341,7 +2477,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel29.setPreferredSize(new java.awt.Dimension(75, 23));
         panelGlass12.add(jLabel29);
 
-        cmbResep.setForeground(new java.awt.Color(0, 0, 0));
         cmbResep.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Inap", "Rawat Jalan/IGD" }));
         cmbResep.setName("cmbResep"); // NOI18N
         cmbResep.setPreferredSize(new java.awt.Dimension(118, 23));
@@ -2352,9 +2487,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass12.add(cmbResep);
 
-        BtnResep.setForeground(new java.awt.Color(0, 0, 0));
         BtnResep.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Vial-Pills.png"))); // NOI18N
-        BtnResep.setMnemonic('R');
         BtnResep.setText("Lihat Resep");
         BtnResep.setToolTipText("Lihat Resep Dokter Pada Tabel Disebelah Ini, Sesuaikan Dengan Tgl. Pemberian");
         BtnResep.setGlassColor(new java.awt.Color(0, 153, 0));
@@ -2395,9 +2528,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -2414,9 +2545,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnSimpan);
 
-        BtnBatal.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -2433,9 +2562,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnBatal);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
-        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -2452,9 +2579,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnEdit.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -2471,9 +2596,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnEdit);
 
-        BtnCopyJadwal.setForeground(new java.awt.Color(0, 0, 0));
         BtnCopyJadwal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        BtnCopyJadwal.setMnemonic('P');
         BtnCopyJadwal.setText("Copy Jadwal");
         BtnCopyJadwal.setToolTipText("Alt+P");
         BtnCopyJadwal.setGlassColor(new java.awt.Color(255, 204, 0));
@@ -2486,9 +2609,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnCopyJadwal);
 
-        BtnPrint.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
         BtnPrint.setName("BtnPrint"); // NOI18N
@@ -2505,9 +2626,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnPrint);
 
-        BtnPetugas.setForeground(new java.awt.Color(0, 0, 0));
         BtnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/users.png"))); // NOI18N
-        BtnPetugas.setMnemonic('P');
         BtnPetugas.setText("Petugas Yang Melaksanakan");
         BtnPetugas.setToolTipText("Alt+P");
         BtnPetugas.setGlassColor(new java.awt.Color(255, 204, 0));
@@ -2520,9 +2639,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnPetugas);
 
-        BtnNotepad.setForeground(new java.awt.Color(0, 0, 0));
         BtnNotepad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        BtnNotepad.setMnemonic('N');
         BtnNotepad.setText("Notepad");
         BtnNotepad.setToolTipText("Alt+N");
         BtnNotepad.setName("BtnNotepad"); // NOI18N
@@ -2534,9 +2651,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnNotepad);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -2565,10 +2680,9 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass9.add(jLabel19);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-10-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -2579,10 +2693,9 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass9.add(jLabel21);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-10-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -2592,7 +2705,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass9.add(jLabel17);
 
-        cmbJnsObat.setForeground(new java.awt.Color(0, 0, 0));
         cmbJnsObat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "-", "ORAL", "INJEKSI" }));
         cmbJnsObat.setName("cmbJnsObat"); // NOI18N
         cmbJnsObat.setPreferredSize(new java.awt.Dimension(76, 23));
@@ -2604,7 +2716,6 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(200, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2614,9 +2725,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass9.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('1');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+1");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -2633,9 +2742,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         });
         panelGlass9.add(BtnCari);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('2');
         BtnAll.setText("Semua Data");
         BtnAll.setToolTipText("Alt+2");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -2910,6 +3017,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
                             JOptionPane.showMessageDialog(null, "Pemberian obat dari IGD hanya bisa dihapus oleh petugas IGD..!!");
                             MnHapusContengActionPerformed(null);
                         } else {
+                            backupDisimpan("hapus", tbObat.getValueAt(tbObat.getSelectedRow(), 47).toString(), Sequel.cariIsi("select date_add(now(), interval 1 second)"));
                             if (Sequel.queryu2tf("delete from pemberian_obat where waktu_simpan=?", 1, new String[]{
                                 tbObat.getValueAt(tbObat.getSelectedRow(), 47).toString()
                             }) == true) {
@@ -2926,12 +3034,14 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
 
                 //jika diconteng
                 } else {
+                    String waktuSimpan = Sequel.cariIsi("select now()");
                     try {
                         for (i = 0; i < tbObat.getRowCount(); i++) {
                             if (tbObat.getValueAt(i, 0).toString().equals("true")
                                     && tbObat.getValueAt(i, 5).toString().equals("IGD") && akses.getdata_triase_igd() == false) {
                                 System.out.println("Pemberian obat dari IGD hanya bisa dihapus oleh petugas IGD, Percobaan menghapus ke " + i);
                             } else if (tbObat.getValueAt(i, 0).toString().equals("true")) {
+                                backupDisimpan("hapus", tbObat.getValueAt(i, 47).toString(), Sequel.cariIsi("select date_add('" + waktuSimpan + "', interval " + i + " second)"));
                                 Sequel.meghapus("pemberian_obat", "waktu_simpan", tbObat.getValueAt(i, 47).toString());
                             }
                         }
@@ -2976,6 +3086,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
                         kdobatFix = kdobat;
                     }
 
+                    backupDisimpan("ganti", tbObat.getValueAt(tbObat.getSelectedRow(), 47).toString(), Sequel.cariIsi("select date_add(now(), interval 1 second)"));
                     try {
                         Sequel.mengedit("pemberian_obat", "waktu_simpan=?", "nama_obat=?, dosis=?, cara_pemberian=?, "
                                 + "jadwal_pemberian=?, jlh_sisa_obat=?, kode_brng=?, tgl_pemberian=?, nm_unit=?, jlh_obat=?, jenis_obat=?, "
@@ -4324,6 +4435,81 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_ChkNoRmActionPerformed
 
+    private void MnDataSampahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDataSampahActionPerformed
+        DTPCari3.setDate(new Date());
+        DTPCari4.setDate(new Date());
+        TCari3.setText(TNoRM.getText());
+        BtnCari3ActionPerformed(null);
+        WindowRiwayat.setSize(985, internalFrame1.getHeight() - 40);
+        WindowRiwayat.setLocationRelativeTo(internalFrame1);
+        WindowRiwayat.setAlwaysOnTop(false);
+        WindowRiwayat.setVisible(true);
+    }//GEN-LAST:event_MnDataSampahActionPerformed
+
+    private void TCari3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCari3KeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            BtnCari3ActionPerformed(null);
+        }
+    }//GEN-LAST:event_TCari3KeyPressed
+
+    private void BtnCari3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari3ActionPerformed
+        tampilRiwayat();
+    }//GEN-LAST:event_BtnCari3ActionPerformed
+
+    private void BtnCari3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari3KeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_SPACE) {
+            BtnCari2ActionPerformed(null);
+        } else {
+            Valid.pindah(evt, TCari2, BtnAll1);
+        }
+    }//GEN-LAST:event_BtnCari3KeyPressed
+
+    private void BtnAll1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAll1ActionPerformed
+        TCari3.setText("");
+        tampilRiwayat();
+    }//GEN-LAST:event_BtnAll1ActionPerformed
+
+    private void BtnAll1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAll1KeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_SPACE) {
+            BtnAll1ActionPerformed(null);
+        } else {
+            Valid.pindah(evt, BtnCari3, TCari3);
+        }
+    }//GEN-LAST:event_BtnAll1KeyPressed
+
+    private void BtnRestorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRestorActionPerformed
+        if (tbRiwayat.getSelectedRow() > -1) {
+            x = JOptionPane.showConfirmDialog(rootPane, "Yakin data yang dipilih & telah " + tbRiwayat.getValueAt(tbRiwayat.getSelectedRow(), 6).toString()
+                    + " akan dikembalikan/restore..??", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+            if (x == JOptionPane.YES_OPTION) {
+                if (tbRiwayat.getValueAt(tbRiwayat.getSelectedRow(), 6).toString().equals("DIHAPUS")) {
+                    if (Sequel.cariInteger("select count(-1) from pemberian_obat where waktu_simpan='" + tbRiwayat.getValueAt(tbRiwayat.getSelectedRow(), 7).toString() + "'") > 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Proses kembalikan/restore data gagal, krn. sudah ada datanya yg. sama..!!");
+                    } else {
+                        kembalikanData();
+                        BtnCariActionPerformed(null);
+                        emptTeks();
+                    }
+                } else {
+                    kembalikanDataDiganti();
+                    BtnCariActionPerformed(null);
+                    emptTeks();
+                }
+            }
+        } else {
+            WindowRiwayat.setSize(1043, internalFrame1.getHeight() - 40);
+            WindowRiwayat.setLocationRelativeTo(internalFrame1);
+            WindowRiwayat.setAlwaysOnTop(false);
+            WindowRiwayat.setVisible(true);
+            JOptionPane.showMessageDialog(rootPane, "Silahkan pilih salah satu datanya terlebih dahulu..!!");
+        }
+    }//GEN-LAST:event_BtnRestorActionPerformed
+
+    private void BtnCloseIn10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseIn10ActionPerformed
+        WindowRiwayat.dispose();
+        TCari2.setText("");
+    }//GEN-LAST:event_BtnCloseIn10ActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -4342,12 +4528,15 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
+    private widget.Button BtnAll1;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
     private widget.Button BtnCari1;
     private widget.Button BtnCari2;
+    private widget.Button BtnCari3;
     private widget.Button BtnCetakLap;
     private widget.Button BtnCloseIn1;
+    private widget.Button BtnCloseIn10;
     private widget.Button BtnCloseIn4;
     private widget.Button BtnCopyJadwal;
     private widget.Button BtnEdit;
@@ -4363,6 +4552,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private widget.Button BtnPetugas2;
     private widget.Button BtnPrint;
     private widget.Button BtnResep;
+    private widget.Button BtnRestor;
     private widget.Button BtnSimpan;
     public widget.CekBox ChkAccor;
     private widget.CekBox ChkNoRm;
@@ -4370,11 +4560,15 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private widget.CekBox ChkTglBeri;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
+    private widget.Tanggal DTPCari3;
+    private widget.Tanggal DTPCari4;
     private widget.PanelBiasa FormMenu;
     private widget.Label LCount;
+    private widget.Label LCount1;
     private javax.swing.JMenuItem MnContengSemua;
     private javax.swing.JMenuItem MnCopy;
     private javax.swing.JMenuItem MnCopyData;
+    private javax.swing.JMenuItem MnDataSampah;
     private javax.swing.JMenuItem MnDiCopy;
     private javax.swing.JMenuItem MnDibatalkan;
     private javax.swing.JMenuItem MnHapusConteng;
@@ -4389,10 +4583,12 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private widget.ScrollPane Scroll2;
     private widget.ScrollPane Scroll3;
     private widget.ScrollPane Scroll4;
+    private widget.ScrollPane Scroll6;
     private widget.ScrollPane Scroll8;
     private widget.TextBox TCari;
     private widget.TextBox TCari1;
     private widget.TextBox TCari2;
+    private widget.TextBox TCari3;
     private widget.TextBox TNmPasien;
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRW;
@@ -4414,6 +4610,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private javax.swing.JDialog WindowCetak;
     private javax.swing.JDialog WindowCopyData;
     private javax.swing.JDialog WindowObat;
+    private javax.swing.JDialog WindowRiwayat;
     private widget.TextBox caraPemberian;
     private widget.CekBox chkDobel;
     private widget.CekBox chkJam1;
@@ -4459,9 +4656,17 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private widget.TextBox dosis;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame11;
+    private widget.InternalFrame internalFrame13;
+    private widget.InternalFrame internalFrame17;
+    private widget.InternalFrame internalFrame18;
+    private widget.InternalFrame internalFrame19;
     private widget.InternalFrame internalFrame5;
     private widget.InternalFrame internalFrame6;
     private widget.Label jLabel10;
+    private widget.Label jLabel101;
+    private widget.Label jLabel102;
+    private widget.Label jLabel103;
+    private widget.Label jLabel104;
     private widget.Label jLabel11;
     private widget.Label jLabel12;
     private widget.Label jLabel13;
@@ -4528,6 +4733,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
     private widget.Table tbFarmasi;
     private widget.Table tbObat;
     private widget.Table tbResep;
+    private widget.Table tbRiwayat;
     private widget.TextBox tglAsesmen;
     private widget.Tanggal tgl_beri;
     private widget.Tanggal tgl_beriCetak;
@@ -4870,6 +5076,7 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
        BtnEdit.setEnabled(akses.getpemberian_obat());
        BtnPetugas.setEnabled(akses.getpemberian_obat());
        MnHapusDobel.setEnabled(akses.getpemberian_obat());
+       MnDataSampah.setEnabled(akses.getadmin());
     }
     
     private void tampilObat() {
@@ -5646,6 +5853,217 @@ public class DlgPemberianObatPasien extends javax.swing.JDialog {
             }
         } catch (SQLException e) {
             System.out.println("Notifikasi : " + e);
+        }
+    }
+    
+    private void backupDisimpan(String kondisi, String wktSimpan, String wktBackup) {
+        if (akses.getadmin() == true) {
+            usernya = "-";
+        } else {
+            usernya = akses.getkode();
+        }
+        
+        try {
+            ps9 = koneksi.prepareStatement("select * from pemberian_obat where waktu_simpan='" + wktSimpan + "'");
+            try {
+                rs9 = ps9.executeQuery();
+                while (rs9.next()) {
+                    if (Sequel.menyimpantf("pemberian_obat_history", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Backup Pemberian Obat", 43, new String[]{
+                        rs9.getString("no_rawat"),
+                        rs9.getString("nama_obat"),
+                        rs9.getString("dosis"),
+                        rs9.getString("cara_pemberian"),
+                        rs9.getString("jadwal_pemberian"),
+                        rs9.getString("jlh_sisa_obat"),
+                        rs9.getString("status"),
+                        rs9.getString("waktu_simpan"),
+                        rs9.getString("kode_brng"),
+                        rs9.getString("tgl_pemberian"),
+                        rs9.getString("nm_unit"),
+                        rs9.getString("jlh_obat"),
+                        rs9.getString("jenis_obat"),
+                        rs9.getString("cek_jam1"),
+                        rs9.getString("cek_jam2"),
+                        rs9.getString("cek_jam3"),
+                        rs9.getString("cek_jam4"),
+                        rs9.getString("cek_jam5"),
+                        rs9.getString("cek_jam6"),
+                        rs9.getString("cek_jam7"),
+                        rs9.getString("cek_jam8"),
+                        rs9.getString("jadwal_pemberian2"),
+                        rs9.getString("jadwal_pemberian3"),
+                        rs9.getString("jadwal_pemberian4"),
+                        rs9.getString("jadwal_pemberian5"),
+                        rs9.getString("jadwal_pemberian6"),
+                        rs9.getString("jadwal_pemberian7"),
+                        rs9.getString("jadwal_pemberian8"),
+                        rs9.getString("ket1"),
+                        rs9.getString("ket2"),
+                        rs9.getString("ket3"),
+                        rs9.getString("ket4"),
+                        rs9.getString("ket5"),
+                        rs9.getString("ket6"),
+                        rs9.getString("ket7"),
+                        rs9.getString("ket8"),
+                        rs9.getString("cek_dobel"),
+                        rs9.getString("nip_petugas1"),
+                        rs9.getString("nip_petugas2"),
+                        rs9.getString("sift"),
+                        kondisi,
+                        usernya,
+                        wktBackup
+                    }) == true) {
+                        System.out.println("Notif : Sebelum di" + kondisi + " data sudah berhasil disimpan/backup terlebih dulu dengan no. rawat " + TNoRW.getText());
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            } finally {
+                if (rs9 != null) {
+                    rs9.close();
+                }
+                if (ps9 != null) {
+                    ps9.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+    }
+    
+    private void tampilRiwayat() {
+        Valid.tabelKosong(tabMode5);
+        try {
+            ps10 = koneksi.prepareStatement("SELECT IF(pg.nama='-','Admin Utama',pg.nama) pelaku, a.no_rawat, p.no_rkm_medis, p.nm_pasien, "
+                    + "date_format(a.tgl_pemberian,'%d-%m-%Y') tglBeri, a.waktu_eksekusi, upper(concat('DI',a.status_data)) sttsdata, "
+                    + "date_format(a.waktu_simpan,'%Y-%m-%d %H:%i:%s') waktuSmpn FROM pemberian_obat_history a "
+                    + "INNER JOIN reg_periksa rp ON rp.no_rawat = a.no_rawat INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis "
+                    + "INNER JOIN pegawai pg ON pg.nik = a.nik_eksekutor WHERE "
+                    + "date(a.waktu_eksekusi) between ? and ? and pg.nama like ? or "
+                    + "date(a.waktu_eksekusi) between ? and ? and a.no_rawat like ? or "
+                    + "date(a.waktu_eksekusi) between ? and ? and p.no_rkm_medis like ? or "
+                    + "date(a.waktu_eksekusi) between ? and ? and a.status_data like ? or "
+                    + "date(a.waktu_eksekusi) between ? and ? and p.nm_pasien like ? order by a.waktu_eksekusi desc");
+            try {
+                ps10.setString(1, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
+                ps10.setString(2, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
+                ps10.setString(3, "%" + TCari3.getText().trim() + "%");
+                ps10.setString(4, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
+                ps10.setString(5, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
+                ps10.setString(6, "%" + TCari3.getText().trim() + "%");
+                ps10.setString(7, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
+                ps10.setString(8, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
+                ps10.setString(9, "%" + TCari3.getText().trim() + "%");
+                ps10.setString(10, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
+                ps10.setString(11, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
+                ps10.setString(12, "%" + TCari3.getText().trim() + "%");
+                ps10.setString(13, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
+                ps10.setString(14, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
+                ps10.setString(15, "%" + TCari3.getText().trim() + "%");
+                rs10 = ps10.executeQuery();
+                while (rs10.next()) {
+                    tabMode5.addRow(new String[]{
+                        rs10.getString("pelaku"),
+                        rs10.getString("no_rawat"),
+                        rs10.getString("no_rkm_medis"),
+                        rs10.getString("nm_pasien"),
+                        rs10.getString("tglBeri"),
+                        rs10.getString("waktu_eksekusi"),
+                        rs10.getString("sttsdata"),
+                        rs10.getString("waktuSmpn")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : " + e);
+            } finally {
+                if (rs10 != null) {
+                    rs10.close();
+                }
+                if (ps10 != null) {
+                    ps10.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+        LCount1.setText("" + tabMode5.getRowCount());
+    }
+    
+    private void kembalikanData() {
+        try {
+            ps11 = koneksi.prepareStatement("select * from pemberian_obat_history where "
+                    + "waktu_eksekusi='" + tbRiwayat.getValueAt(tbRiwayat.getSelectedRow(), 5).toString() + "'");
+            try {
+                rs11 = ps11.executeQuery();
+                while (rs11.next()) {
+                    if (Sequel.menyimpantf("pemberian_obat", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemberian Obat", 40, new String[]{
+                        rs11.getString("no_rawat"),
+                        rs11.getString("nama_obat"),
+                        rs11.getString("dosis"),
+                        rs11.getString("cara_pemberian"),
+                        rs11.getString("jadwal_pemberian"),
+                        rs11.getString("jlh_sisa_obat"),
+                        rs11.getString("status"),
+                        rs11.getString("waktu_simpan"),
+                        rs11.getString("kode_brng"),
+                        rs11.getString("tgl_pemberian"),
+                        rs11.getString("nm_unit"),
+                        rs11.getString("jlh_obat"),
+                        rs11.getString("jenis_obat"),
+                        rs11.getString("cek_jam1"),
+                        rs11.getString("cek_jam2"),
+                        rs11.getString("cek_jam3"),
+                        rs11.getString("cek_jam4"),
+                        rs11.getString("cek_jam5"),
+                        rs11.getString("cek_jam6"),
+                        rs11.getString("cek_jam7"),
+                        rs11.getString("cek_jam8"),
+                        rs11.getString("jadwal_pemberian2"),
+                        rs11.getString("jadwal_pemberian3"),
+                        rs11.getString("jadwal_pemberian4"),
+                        rs11.getString("jadwal_pemberian5"),
+                        rs11.getString("jadwal_pemberian6"),
+                        rs11.getString("jadwal_pemberian7"),
+                        rs11.getString("jadwal_pemberian8"),
+                        rs11.getString("ket1"),
+                        rs11.getString("ket2"),
+                        rs11.getString("ket3"),
+                        rs11.getString("ket4"),
+                        rs11.getString("ket5"),
+                        rs11.getString("ket6"),
+                        rs11.getString("ket7"),
+                        rs11.getString("ket8"),
+                        rs11.getString("cek_dobel"),
+                        rs11.getString("nip_petugas1"),
+                        rs11.getString("nip_petugas2"),
+                        rs11.getString("sift")
+                    }) == true) {
+                        System.out.println("Proses mengembalikan/restore data berhasil..!!");
+                        JOptionPane.showMessageDialog(rootPane, "Proses mengembalikan/restore data berhasil..!!");
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            } finally {
+                if (rs11 != null) {
+                    rs11.close();
+                }
+                if (ps11 != null) {
+                    ps11.close();
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Notifikasi : " + e);
+        }
+    }
+    
+    private void kembalikanDataDiganti() {
+        if (Sequel.queryu2tf("delete from pemberian_obat where waktu_simpan=?", 1, new String[]{
+            tbRiwayat.getValueAt(tbRiwayat.getSelectedRow(), 7).toString()
+        }) == true) {            
+            kembalikanData();
+        } else {
+            JOptionPane.showMessageDialog(null, "Gagal dikembalikan..!!");
         }
     }
     

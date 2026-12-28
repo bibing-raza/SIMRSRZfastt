@@ -15,7 +15,6 @@ import bridging.BPJSCekNIK;
 import bridging.BPJSCekNoKartu;
 import bridging.BPJSNik;
 import bridging.BPJSPeserta;
-import bridging.CoronaPasien;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import grafikanalisa.grafikjkel;
@@ -41,30 +40,19 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import java.sql.PreparedStatement;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.event.DocumentEvent;
 import org.bouncycastle.util.Strings;
-import simrskhanza.DlgCatatan;
-import simrskhanza.DlgIKBBayi;
-import simrskhanza.DlgKabupaten;
-import simrskhanza.DlgKecamatan;
-import simrskhanza.DlgKelurahan;
-import simrskhanza.DlgPenanggungJawab;
-import simrskhanza.DlgResumePerawatan;
 
 /**
  *
  * @author igos
  */
 public class DlgPasien extends javax.swing.JDialog {
-
     private final DefaultTableModel tabMode;
     private sekuel Sequel = new sekuel();
     private validasi Valid = new validasi();
@@ -84,7 +72,8 @@ public class DlgPasien extends javax.swing.JDialog {
     private String say = "", pengurutan = "", asalform = "", bulan = "", tahun = "", awalantahun = "", awalanbulan = "", posisitahun = "",
             no_ktp = "", tmp_lahir = "", nm_ibu = "", alamat = "", pekerjaan = "", no_tlp = "", umur = "", namakeluarga = "", no_peserta = "", 
             kelurahan = "", kecamatan = "", kabupaten = "", pekerjaanpj = "", alamatpj = "", kelurahanpj = "", kecamatanpj = "",
-            kabupatenpj = "", keterangan = "", kelurahanDom = "", kecamatanDom = "", kabupatenDom = "", alamatDom = "";
+            kabupatenpj = "", keterangan = "", kelurahanDom = "", kecamatanDom = "", kabupatenDom = "", alamatDom = "", kdkel = "", kdkec = "", kdkab = "",
+            kdkelDom = "", kdkecDom = "", kdkabDom = "";
     private PreparedStatement ps, pscariwilayah, pssetalamat, pskelengkapan;
     private ResultSet rs;
     private BPJSCekNIK cekViaBPJS = new BPJSCekNIK();
@@ -144,7 +133,7 @@ public class DlgPasien extends javax.swing.JDialog {
             if (z == 0) {
                 column.setPreferredWidth(25);
             } else if (z == 1) {
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(65);
             } else if (z == 2) {
                 column.setPreferredWidth(230);
             } else if (z == 3) {
@@ -214,7 +203,7 @@ public class DlgPasien extends javax.swing.JDialog {
         }
         tbPasien.setDefaultRenderer(Object.class, new WarnaTable());
 
-        TNo.setDocument(new batasInput((byte) 15).getKata(TNo));
+        TNoRM.setDocument(new batasInput((byte) 15).getKata(TNoRM));
         TNm.setDocument(new batasInput((int) 255).getKataBebas(TNm));
         NmIbu.setDocument(new batasInput((byte) 40).getKata(NmIbu));
         TKtp.setDocument(new batasInput((byte) 20).getKata(TKtp));
@@ -811,7 +800,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel12 = new widget.Label();
         Alamat = new widget.TextBox();
         TTlp = new widget.TextBox();
-        TNo = new widget.TextBox();
+        TNoRM = new widget.TextBox();
         jLabel15 = new widget.Label();
         TKtp = new widget.TextBox();
         DTPDaftar = new widget.Tanggal();
@@ -1558,9 +1547,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.setName("panelBiasa2"); // NOI18N
         panelBiasa2.setLayout(null);
 
-        BtnPrint2.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint2.setMnemonic('T');
         BtnPrint2.setText("Grafik");
         BtnPrint2.setToolTipText("Alt+T");
         BtnPrint2.setName("BtnPrint2"); // NOI18N
@@ -1573,9 +1560,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.add(BtnPrint2);
         BtnPrint2.setBounds(110, 110, 100, 30);
 
-        BtnKeluar2.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar2.setMnemonic('K');
         BtnKeluar2.setText("Keluar");
         BtnKeluar2.setToolTipText("Alt+K");
         BtnKeluar2.setName("BtnKeluar2"); // NOI18N
@@ -1588,15 +1573,12 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.add(BtnKeluar2);
         BtnKeluar2.setBounds(430, 110, 100, 30);
 
-        Kelurahan2.setForeground(new java.awt.Color(0, 0, 0));
         Kelurahan2.setHighlighter(null);
         Kelurahan2.setName("Kelurahan2"); // NOI18N
         panelBiasa2.add(Kelurahan2);
         Kelurahan2.setBounds(105, 70, 350, 23);
 
-        BtnSeek8.setForeground(new java.awt.Color(0, 0, 0));
         BtnSeek8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek8.setMnemonic('1');
         BtnSeek8.setToolTipText("ALt+1");
         BtnSeek8.setName("BtnSeek8"); // NOI18N
         BtnSeek8.addActionListener(new java.awt.event.ActionListener() {
@@ -1607,15 +1589,12 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.add(BtnSeek8);
         BtnSeek8.setBounds(460, 70, 28, 23);
 
-        Kecamatan2.setForeground(new java.awt.Color(0, 0, 0));
         Kecamatan2.setHighlighter(null);
         Kecamatan2.setName("Kecamatan2"); // NOI18N
         panelBiasa2.add(Kecamatan2);
         Kecamatan2.setBounds(105, 40, 350, 23);
 
-        BtnSeek9.setForeground(new java.awt.Color(0, 0, 0));
         BtnSeek9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek9.setMnemonic('1');
         BtnSeek9.setToolTipText("ALt+1");
         BtnSeek9.setName("BtnSeek9"); // NOI18N
         BtnSeek9.addActionListener(new java.awt.event.ActionListener() {
@@ -1626,15 +1605,12 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.add(BtnSeek9);
         BtnSeek9.setBounds(460, 40, 28, 23);
 
-        Kabupaten2.setForeground(new java.awt.Color(0, 0, 0));
         Kabupaten2.setHighlighter(null);
         Kabupaten2.setName("Kabupaten2"); // NOI18N
         panelBiasa2.add(Kabupaten2);
         Kabupaten2.setBounds(105, 10, 350, 23);
 
-        BtnSeek10.setForeground(new java.awt.Color(0, 0, 0));
         BtnSeek10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek10.setMnemonic('1');
         BtnSeek10.setToolTipText("ALt+1");
         BtnSeek10.setName("BtnSeek10"); // NOI18N
         BtnSeek10.addActionListener(new java.awt.event.ActionListener() {
@@ -1663,9 +1639,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelBiasa2.add(jLabel35);
         jLabel35.setBounds(0, 40, 100, 23);
 
-        BtnPrint3.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint3.setMnemonic('T');
         BtnPrint3.setText("Cetak");
         BtnPrint3.setToolTipText("Alt+T");
         BtnPrint3.setName("BtnPrint3"); // NOI18N
@@ -1693,9 +1667,7 @@ public class DlgPasien extends javax.swing.JDialog {
         internalFrame8.setWarnaBawah(new java.awt.Color(240, 245, 235));
         internalFrame8.setLayout(null);
 
-        BtnCloseIn6.setForeground(new java.awt.Color(0, 0, 0));
         BtnCloseIn6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn6.setMnemonic('P');
         BtnCloseIn6.setText("Tutup");
         BtnCloseIn6.setToolTipText("Alt+P");
         BtnCloseIn6.setName("BtnCloseIn6"); // NOI18N
@@ -1707,9 +1679,7 @@ public class DlgPasien extends javax.swing.JDialog {
         internalFrame8.add(BtnCloseIn6);
         BtnCloseIn6.setBounds(130, 87, 100, 30);
 
-        BtnSimpan6.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan6.setMnemonic('S');
         BtnSimpan6.setText("Simpan");
         BtnSimpan6.setToolTipText("Alt+S");
         BtnSimpan6.setName("BtnSimpan6"); // NOI18N
@@ -1728,7 +1698,6 @@ public class DlgPasien extends javax.swing.JDialog {
         internalFrame8.add(label40);
         label40.setBounds(0, 22, 105, 23);
 
-        NoRmTujuan.setForeground(new java.awt.Color(0, 0, 0));
         NoRmTujuan.setHighlighter(null);
         NoRmTujuan.setMaxLenth(7);
         NoRmTujuan.setName("NoRmTujuan"); // NOI18N
@@ -1741,7 +1710,6 @@ public class DlgPasien extends javax.swing.JDialog {
         NoRmTujuan.setBounds(108, 22, 90, 23);
 
         NmPasienTujuan.setEditable(false);
-        NmPasienTujuan.setForeground(new java.awt.Color(0, 0, 0));
         NmPasienTujuan.setHighlighter(null);
         NmPasienTujuan.setName("NmPasienTujuan"); // NOI18N
         internalFrame8.add(NmPasienTujuan);
@@ -1754,9 +1722,7 @@ public class DlgPasien extends javax.swing.JDialog {
         internalFrame8.add(label41);
         label41.setBounds(0, 52, 105, 23);
 
-        BtnCari1.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari1.setMnemonic('2');
         BtnCari1.setText("Tampilkan Data");
         BtnCari1.setToolTipText("Alt+2");
         BtnCari1.setName("BtnCari1"); // NOI18N
@@ -1838,9 +1804,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelGlass8.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        BtnSimpan.setForeground(new java.awt.Color(0, 0, 0));
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -1857,9 +1821,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnSimpan);
 
-        BtnBatal.setForeground(new java.awt.Color(0, 0, 0));
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -1876,9 +1838,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnBatal);
 
-        BtnHapus.setForeground(new java.awt.Color(0, 0, 0));
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
-        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -1895,9 +1855,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnHapus);
 
-        BtnEdit.setForeground(new java.awt.Color(0, 0, 0));
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -1914,9 +1872,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnEdit);
 
-        BtnPrint.setForeground(new java.awt.Color(0, 0, 0));
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
         BtnPrint.setEnabled(false);
@@ -1934,9 +1890,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnPrint);
 
-        BtnAll.setForeground(new java.awt.Color(0, 0, 0));
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua Data");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -1966,9 +1920,7 @@ public class DlgPasien extends javax.swing.JDialog {
         LCount.setPreferredSize(new java.awt.Dimension(72, 30));
         panelGlass8.add(LCount);
 
-        BtnKeluar.setForeground(new java.awt.Color(0, 0, 0));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -1997,7 +1949,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel11.setPreferredSize(new java.awt.Dimension(58, 23));
         panelGlass9.add(jLabel11);
 
-        Carialamat.setForeground(new java.awt.Color(0, 0, 0));
         Carialamat.setName("Carialamat"); // NOI18N
         Carialamat.setPreferredSize(new java.awt.Dimension(340, 23));
         Carialamat.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2021,7 +1972,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel7.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass9.add(jLabel7);
 
-        TCari.setForeground(new java.awt.Color(0, 0, 0));
         TCari.setName("TCari"); // NOI18N
         TCari.setPreferredSize(new java.awt.Dimension(180, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2031,9 +1981,7 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         panelGlass9.add(TCari);
 
-        BtnCari.setForeground(new java.awt.Color(0, 0, 0));
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('5');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+5");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -2056,7 +2004,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
 
-        cmbHlm.setForeground(new java.awt.Color(0, 0, 0));
         cmbHlm.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10", "50", "100", "200", "300", "400", "500", "1000", "Semua" }));
         cmbHlm.setName("cmbHlm"); // NOI18N
         cmbHlm.setPreferredSize(new java.awt.Dimension(80, 23));
@@ -2071,9 +2018,7 @@ public class DlgPasien extends javax.swing.JDialog {
         PanelInput.setPreferredSize(new java.awt.Dimension(560, 300));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkInput.setForeground(new java.awt.Color(0, 0, 0));
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
-        ChkInput.setMnemonic('I');
         ChkInput.setText(".: Input Data");
         ChkInput.setToolTipText("Alt+I");
         ChkInput.setBorderPainted(true);
@@ -2114,7 +2059,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel4);
         jLabel4.setBounds(4, 40, 95, 23);
 
-        TTmp.setForeground(new java.awt.Color(0, 0, 0));
         TTmp.setName("TTmp"); // NOI18N
         TTmp.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2124,7 +2068,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(TTmp);
         TTmp.setBounds(102, 98, 188, 23);
 
-        CmbJk.setForeground(new java.awt.Color(0, 0, 0));
         CmbJk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "LAKI-LAKI", "PEREMPUAN" }));
         CmbJk.setName("CmbJk"); // NOI18N
         CmbJk.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2135,7 +2078,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(CmbJk);
         CmbJk.setBounds(102, 69, 110, 23);
 
-        TNm.setForeground(new java.awt.Color(0, 0, 0));
         TNm.setHighlighter(null);
         TNm.setName("TNm"); // NOI18N
         TNm.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2155,7 +2097,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel8);
         jLabel8.setBounds(4, 69, 95, 23);
 
-        CMbGd.setForeground(new java.awt.Color(0, 0, 0));
         CMbGd.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "A", "B", "AB", "O" }));
         CMbGd.setName("CMbGd"); // NOI18N
         CMbGd.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2183,10 +2124,9 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel13);
         jLabel13.setBounds(4, 98, 95, 23);
 
-        DTPLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2025" }));
+        DTPLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2025" }));
         DTPLahir.setDisplayFormat("dd-MM-yyyy");
         DTPLahir.setName("DTPLahir"); // NOI18N
-        DTPLahir.setOpaque(false);
         DTPLahir.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 DTPLahirItemStateChanged(evt);
@@ -2207,7 +2147,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel18.setBounds(432, 12, 60, 23);
 
         cmbAgama.setBackground(new java.awt.Color(245, 253, 240));
-        cmbAgama.setForeground(new java.awt.Color(0, 0, 0));
         cmbAgama.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "ISLAM", "KRISTEN", "KATOLIK", "HINDU", "BUDHA", "KONG HU CHU", "-" }));
         cmbAgama.setLightWeightPopupEnabled(false);
         cmbAgama.setName("cmbAgama"); // NOI18N
@@ -2231,7 +2170,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel19.setBounds(629, 12, 120, 23);
 
         CmbStts.setBackground(new java.awt.Color(245, 253, 240));
-        CmbStts.setForeground(new java.awt.Color(0, 0, 0));
         CmbStts.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "BELUM MENIKAH", "MENIKAH", "JANDA", "DUDA" }));
         CmbStts.setLightWeightPopupEnabled(false);
         CmbStts.setName("CmbStts"); // NOI18N
@@ -2260,7 +2198,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel21);
         jLabel21.setBounds(402, 98, 90, 23);
 
-        Pekerjaan.setForeground(new java.awt.Color(0, 0, 0));
         Pekerjaan.setName("Pekerjaan"); // NOI18N
         Pekerjaan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2276,7 +2213,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel12);
         jLabel12.setBounds(402, 127, 90, 23);
 
-        Alamat.setForeground(new java.awt.Color(0, 0, 0));
         Alamat.setText("ALAMAT");
         Alamat.setHighlighter(null);
         Alamat.setName("Alamat"); // NOI18N
@@ -2298,7 +2234,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(Alamat);
         Alamat.setBounds(496, 156, 213, 23);
 
-        TTlp.setForeground(new java.awt.Color(0, 0, 0));
         TTlp.setToolTipText("Harus diisi dengan angka..!!!");
         TTlp.setName("TTlp"); // NOI18N
         TTlp.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2309,17 +2244,16 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(TTlp);
         TTlp.setBounds(496, 98, 150, 23);
 
-        TNo.setEditable(false);
-        TNo.setBackground(new java.awt.Color(245, 250, 240));
-        TNo.setForeground(new java.awt.Color(0, 0, 0));
-        TNo.setName("TNo"); // NOI18N
-        TNo.addKeyListener(new java.awt.event.KeyAdapter() {
+        TNoRM.setEditable(false);
+        TNoRM.setBackground(new java.awt.Color(245, 250, 240));
+        TNoRM.setName("TNoRM"); // NOI18N
+        TNoRM.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                TNoKeyPressed(evt);
+                TNoRMKeyPressed(evt);
             }
         });
-        FormInput.add(TNo);
-        TNo.setBounds(102, 12, 80, 23);
+        FormInput.add(TNoRM);
+        TNoRM.setBounds(102, 12, 80, 23);
 
         jLabel15.setForeground(new java.awt.Color(0, 0, 0));
         jLabel15.setText("No.KTP/SIM :");
@@ -2327,7 +2261,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel15);
         jLabel15.setBounds(628, 127, 80, 23);
 
-        TKtp.setForeground(new java.awt.Color(0, 0, 0));
         TKtp.setComponentPopupMenu(jPopupMenu2);
         TKtp.setName("TKtp"); // NOI18N
         TKtp.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2339,11 +2272,10 @@ public class DlgPasien extends javax.swing.JDialog {
         TKtp.setBounds(712, 127, 130, 23);
 
         DTPDaftar.setEditable(false);
-        DTPDaftar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2025" }));
+        DTPDaftar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2025" }));
         DTPDaftar.setDisplayFormat("dd-MM-yyyy");
         DTPDaftar.setEnabled(false);
         DTPDaftar.setName("DTPDaftar"); // NOI18N
-        DTPDaftar.setOpaque(false);
         DTPDaftar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 DTPDaftarKeyPressed(evt);
@@ -2370,7 +2302,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel23);
         jLabel23.setBounds(247, 127, 72, 23);
 
-        CMbPnd.setForeground(new java.awt.Color(0, 0, 0));
         CMbPnd.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "TS", "TK", "SD", "SMP", "SMA", "D1", "D2", "D3", "D4", "S1", "S2", "S3" }));
         CMbPnd.setName("CMbPnd"); // NOI18N
         CMbPnd.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2386,7 +2317,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(CMbPnd);
         CMbPnd.setBounds(322, 127, 70, 23);
 
-        Saudara.setForeground(new java.awt.Color(0, 0, 0));
         Saudara.setName("Saudara"); // NOI18N
         Saudara.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2403,7 +2333,6 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel24.setBounds(402, 40, 90, 23);
 
         Kdpnj.setEditable(false);
-        Kdpnj.setForeground(new java.awt.Color(0, 0, 0));
         Kdpnj.setText("-");
         Kdpnj.setHighlighter(null);
         Kdpnj.setName("Kdpnj"); // NOI18N
@@ -2416,15 +2345,12 @@ public class DlgPasien extends javax.swing.JDialog {
         Kdpnj.setBounds(496, 40, 80, 23);
 
         nmpnj.setEditable(false);
-        nmpnj.setForeground(new java.awt.Color(0, 0, 0));
         nmpnj.setText("-");
         nmpnj.setName("nmpnj"); // NOI18N
         FormInput.add(nmpnj);
         nmpnj.setBounds(578, 40, 265, 23);
 
-        BtnPenjab.setForeground(new java.awt.Color(0, 0, 0));
         BtnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPenjab.setMnemonic('1');
         BtnPenjab.setToolTipText("ALt+1");
         BtnPenjab.setName("BtnPenjab"); // NOI18N
         BtnPenjab.addActionListener(new java.awt.event.ActionListener() {
@@ -2436,7 +2362,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnPenjab.setBounds(845, 40, 28, 23);
 
         Kelurahan.setEditable(false);
-        Kelurahan.setForeground(new java.awt.Color(0, 0, 0));
         Kelurahan.setText("KELURAHAN");
         Kelurahan.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         Kelurahan.setEnabled(false);
@@ -2461,7 +2386,6 @@ public class DlgPasien extends javax.swing.JDialog {
         Kelurahan.setBounds(712, 156, 130, 23);
 
         Kecamatan.setEditable(false);
-        Kecamatan.setForeground(new java.awt.Color(0, 0, 0));
         Kecamatan.setText("KECAMATAN");
         Kecamatan.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         Kecamatan.setEnabled(false);
@@ -2486,7 +2410,6 @@ public class DlgPasien extends javax.swing.JDialog {
         Kecamatan.setBounds(496, 185, 130, 23);
 
         Kabupaten.setEditable(false);
-        Kabupaten.setForeground(new java.awt.Color(0, 0, 0));
         Kabupaten.setText("KABUPATEN");
         Kabupaten.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         Kabupaten.setEnabled(false);
@@ -2510,9 +2433,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(Kabupaten);
         Kabupaten.setBounds(663, 185, 130, 23);
 
-        BtnKelurahan.setForeground(new java.awt.Color(0, 0, 0));
         BtnKelurahan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKelurahan.setMnemonic('2');
         BtnKelurahan.setToolTipText("ALt+2");
         BtnKelurahan.setName("BtnKelurahan"); // NOI18N
         BtnKelurahan.addActionListener(new java.awt.event.ActionListener() {
@@ -2523,9 +2444,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(BtnKelurahan);
         BtnKelurahan.setBounds(845, 156, 28, 23);
 
-        BtnKecamatan.setForeground(new java.awt.Color(0, 0, 0));
         BtnKecamatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatan.setMnemonic('3');
         BtnKecamatan.setToolTipText("ALt+3");
         BtnKecamatan.setName("BtnKecamatan"); // NOI18N
         BtnKecamatan.addActionListener(new java.awt.event.ActionListener() {
@@ -2536,9 +2455,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(BtnKecamatan);
         BtnKecamatan.setBounds(629, 185, 28, 23);
 
-        BtnKabupaten.setForeground(new java.awt.Color(0, 0, 0));
         BtnKabupaten.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKabupaten.setMnemonic('4');
         BtnKabupaten.setToolTipText("ALt+4");
         BtnKabupaten.setName("BtnKabupaten"); // NOI18N
         BtnKabupaten.addActionListener(new java.awt.event.ActionListener() {
@@ -2550,7 +2467,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKabupaten.setBounds(796, 185, 28, 23);
 
         ChkDaftar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(175, 180, 170)));
-        ChkDaftar.setForeground(new java.awt.Color(0, 0, 0));
         ChkDaftar.setBorderPainted(true);
         ChkDaftar.setBorderPaintedFlat(true);
         ChkDaftar.setEnabled(false);
@@ -2577,7 +2493,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel14);
         jLabel14.setBounds(4, 156, 95, 23);
 
-        NmIbu.setForeground(new java.awt.Color(0, 0, 0));
         NmIbu.setName("NmIbu"); // NOI18N
         NmIbu.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2599,7 +2514,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel25);
         jLabel25.setBounds(4, 214, 95, 23);
 
-        PekerjaanPj.setForeground(new java.awt.Color(0, 0, 0));
         PekerjaanPj.setName("PekerjaanPj"); // NOI18N
         PekerjaanPj.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2621,7 +2535,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel27);
         jLabel27.setBounds(880, 69, 95, 23);
 
-        AlamatPj.setForeground(new java.awt.Color(0, 0, 0));
         AlamatPj.setText("ALAMAT");
         AlamatPj.setHighlighter(null);
         AlamatPj.setName("AlamatPj"); // NOI18N
@@ -2644,7 +2557,6 @@ public class DlgPasien extends javax.swing.JDialog {
         AlamatPj.setBounds(980, 69, 213, 23);
 
         KecamatanPj.setEditable(false);
-        KecamatanPj.setForeground(new java.awt.Color(0, 0, 0));
         KecamatanPj.setText("KECAMATAN");
         KecamatanPj.setHighlighter(null);
         KecamatanPj.setName("KecamatanPj"); // NOI18N
@@ -2666,9 +2578,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(KecamatanPj);
         KecamatanPj.setBounds(980, 127, 180, 23);
 
-        BtnKecamatanPj.setForeground(new java.awt.Color(0, 0, 0));
         BtnKecamatanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatanPj.setMnemonic('3');
         BtnKecamatanPj.setToolTipText("ALt+3");
         BtnKecamatanPj.setName("BtnKecamatanPj"); // NOI18N
         BtnKecamatanPj.addActionListener(new java.awt.event.ActionListener() {
@@ -2680,7 +2590,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKecamatanPj.setBounds(1162, 127, 28, 23);
 
         KabupatenPj.setEditable(false);
-        KabupatenPj.setForeground(new java.awt.Color(0, 0, 0));
         KabupatenPj.setText("KABUPATEN");
         KabupatenPj.setHighlighter(null);
         KabupatenPj.setName("KabupatenPj"); // NOI18N
@@ -2702,9 +2611,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(KabupatenPj);
         KabupatenPj.setBounds(980, 156, 180, 23);
 
-        BtnKabupatenPj.setForeground(new java.awt.Color(0, 0, 0));
         BtnKabupatenPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKabupatenPj.setMnemonic('4');
         BtnKabupatenPj.setToolTipText("ALt+4");
         BtnKabupatenPj.setName("BtnKabupatenPj"); // NOI18N
         BtnKabupatenPj.addActionListener(new java.awt.event.ActionListener() {
@@ -2715,9 +2622,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(BtnKabupatenPj);
         BtnKabupatenPj.setBounds(1162, 156, 28, 23);
 
-        BtnKelurahanPj.setForeground(new java.awt.Color(0, 0, 0));
         BtnKelurahanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKelurahanPj.setMnemonic('2');
         BtnKelurahanPj.setToolTipText("ALt+2");
         BtnKelurahanPj.setName("BtnKelurahanPj"); // NOI18N
         BtnKelurahanPj.addActionListener(new java.awt.event.ActionListener() {
@@ -2729,7 +2634,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKelurahanPj.setBounds(1162, 98, 28, 23);
 
         KelurahanPj.setEditable(false);
-        KelurahanPj.setForeground(new java.awt.Color(0, 0, 0));
         KelurahanPj.setText("KELURAHAN");
         KelurahanPj.setHighlighter(null);
         KelurahanPj.setName("KelurahanPj"); // NOI18N
@@ -2757,7 +2661,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel28);
         jLabel28.setBounds(392, 69, 100, 23);
 
-        TNoPeserta.setForeground(new java.awt.Color(0, 0, 0));
         TNoPeserta.setName("TNoPeserta"); // NOI18N
         TNoPeserta.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2768,7 +2671,6 @@ public class DlgPasien extends javax.swing.JDialog {
         TNoPeserta.setBounds(496, 69, 270, 23);
 
         ChkRM.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(175, 180, 170)));
-        ChkRM.setForeground(new java.awt.Color(0, 0, 0));
         ChkRM.setSelected(true);
         ChkRM.setBorderPainted(true);
         ChkRM.setBorderPaintedFlat(true);
@@ -2785,9 +2687,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(ChkRM);
         ChkRM.setBounds(185, 12, 23, 23);
 
-        BtnKelurahan1.setForeground(new java.awt.Color(0, 0, 0));
         BtnKelurahan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/011.png"))); // NOI18N
-        BtnKelurahan1.setMnemonic('2');
         BtnKelurahan1.setToolTipText("ALt+2");
         BtnKelurahan1.setComponentPopupMenu(jPopupMenu2);
         BtnKelurahan1.setName("BtnKelurahan1"); // NOI18N
@@ -2799,7 +2699,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(BtnKelurahan1);
         BtnKelurahan1.setBounds(845, 127, 28, 23);
 
-        TUmurTh.setForeground(new java.awt.Color(0, 0, 0));
         TUmurTh.setName("TUmurTh"); // NOI18N
         TUmurTh.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2815,7 +2714,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel31);
         jLabel31.setBounds(131, 127, 20, 23);
 
-        TUmurBl.setForeground(new java.awt.Color(0, 0, 0));
         TUmurBl.setName("TUmurBl"); // NOI18N
         TUmurBl.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2831,7 +2729,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel29);
         jLabel29.setBounds(178, 127, 20, 23);
 
-        TUmurHr.setForeground(new java.awt.Color(0, 0, 0));
         TUmurHr.setName("TUmurHr"); // NOI18N
         TUmurHr.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2854,13 +2751,11 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel32.setBounds(880, 12, 95, 23);
 
         nmsukubangsa.setEditable(false);
-        nmsukubangsa.setForeground(new java.awt.Color(0, 0, 0));
         nmsukubangsa.setName("nmsukubangsa"); // NOI18N
         FormInput.add(nmsukubangsa);
         nmsukubangsa.setBounds(980, 12, 150, 23);
 
         BtnSuku.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSuku.setMnemonic('1');
         BtnSuku.setToolTipText("ALt+1");
         BtnSuku.setName("BtnSuku"); // NOI18N
         BtnSuku.addActionListener(new java.awt.event.ActionListener() {
@@ -2877,13 +2772,11 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnSuku.setBounds(1135, 12, 28, 23);
 
         nmbahasa.setEditable(false);
-        nmbahasa.setForeground(new java.awt.Color(0, 0, 0));
         nmbahasa.setName("nmbahasa"); // NOI18N
         FormInput.add(nmbahasa);
         nmbahasa.setBounds(980, 40, 150, 23);
 
         BtnBahasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnBahasa.setMnemonic('1');
         BtnBahasa.setToolTipText("ALt+1");
         BtnBahasa.setName("BtnBahasa"); // NOI18N
         BtnBahasa.addActionListener(new java.awt.event.ActionListener() {
@@ -2900,7 +2793,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnBahasa.setBounds(1135, 40, 28, 23);
 
         ChkIbuAnak.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(175, 180, 170)));
-        ChkIbuAnak.setForeground(new java.awt.Color(0, 0, 0));
         ChkIbuAnak.setText("Duplikasikan dg. Data Pasien Lain");
         ChkIbuAnak.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         ChkIbuAnak.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -2916,7 +2808,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel37);
         jLabel37.setBounds(880, 40, 95, 23);
 
-        cmbPngJawab.setForeground(new java.awt.Color(0, 0, 0));
         cmbPngJawab.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SAUDARA", "AYAH", "IBU", "ANAK", "SUAMI", "ISTRI", "SEPUPU", "PASIEN SENDIRI", "PAMAN", "BIBI", "KAKEK", "NENEK", "TEMAN", "TETANGGA", "IPAR", "BESAN", "MENANTU", "MERTUA", "KEPONAKAN", "KAKAK", "ADIK", "CUCU" }));
         cmbPngJawab.setName("cmbPngJawab"); // NOI18N
         cmbPngJawab.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2938,7 +2829,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel36);
         jLabel36.setBounds(402, 214, 90, 23);
 
-        AlamatDomisili.setForeground(new java.awt.Color(0, 0, 0));
         AlamatDomisili.setText("ALAMAT");
         AlamatDomisili.setHighlighter(null);
         AlamatDomisili.setName("AlamatDomisili"); // NOI18N
@@ -2961,7 +2851,6 @@ public class DlgPasien extends javax.swing.JDialog {
         AlamatDomisili.setBounds(496, 214, 213, 23);
 
         KelurahanDom.setEditable(false);
-        KelurahanDom.setForeground(new java.awt.Color(0, 0, 0));
         KelurahanDom.setText("KELURAHAN");
         KelurahanDom.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         KelurahanDom.setEnabled(false);
@@ -2985,9 +2874,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(KelurahanDom);
         KelurahanDom.setBounds(712, 214, 130, 23);
 
-        BtnKelurahanDom.setForeground(new java.awt.Color(0, 0, 0));
         BtnKelurahanDom.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKelurahanDom.setMnemonic('2');
         BtnKelurahanDom.setToolTipText("ALt+2");
         BtnKelurahanDom.setName("BtnKelurahanDom"); // NOI18N
         BtnKelurahanDom.addActionListener(new java.awt.event.ActionListener() {
@@ -2999,7 +2886,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKelurahanDom.setBounds(845, 214, 28, 23);
 
         KecamatanDom.setEditable(false);
-        KecamatanDom.setForeground(new java.awt.Color(0, 0, 0));
         KecamatanDom.setText("KECAMATAN");
         KecamatanDom.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         KecamatanDom.setEnabled(false);
@@ -3023,9 +2909,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(KecamatanDom);
         KecamatanDom.setBounds(496, 243, 130, 23);
 
-        BtnKecamatanDom.setForeground(new java.awt.Color(0, 0, 0));
         BtnKecamatanDom.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatanDom.setMnemonic('3');
         BtnKecamatanDom.setToolTipText("ALt+3");
         BtnKecamatanDom.setName("BtnKecamatanDom"); // NOI18N
         BtnKecamatanDom.addActionListener(new java.awt.event.ActionListener() {
@@ -3037,7 +2921,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKecamatanDom.setBounds(629, 243, 28, 23);
 
         KabupatenDom.setEditable(false);
-        KabupatenDom.setForeground(new java.awt.Color(0, 0, 0));
         KabupatenDom.setText("KABUPATEN");
         KabupatenDom.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         KabupatenDom.setEnabled(false);
@@ -3061,9 +2944,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(KabupatenDom);
         KabupatenDom.setBounds(663, 243, 130, 23);
 
-        BtnKabupatenDom.setForeground(new java.awt.Color(0, 0, 0));
         BtnKabupatenDom.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKabupatenDom.setMnemonic('4');
         BtnKabupatenDom.setToolTipText("ALt+4");
         BtnKabupatenDom.setName("BtnKabupatenDom"); // NOI18N
         BtnKabupatenDom.addActionListener(new java.awt.event.ActionListener() {
@@ -3075,7 +2956,6 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnKabupatenDom.setBounds(796, 243, 28, 23);
 
         ChkSamakan.setBorder(null);
-        ChkSamakan.setForeground(new java.awt.Color(0, 0, 0));
         ChkSamakan.setText("Domisili Disamakan dg. Alamat KTP/KK");
         ChkSamakan.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         ChkSamakan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -3095,7 +2975,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel38);
         jLabel38.setBounds(232, 185, 50, 23);
 
-        umurPjawab.setForeground(new java.awt.Color(0, 0, 0));
         umurPjawab.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         umurPjawab.setName("umurPjawab"); // NOI18N
         umurPjawab.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3119,7 +2998,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel40);
         jLabel40.setBounds(845, 185, 130, 23);
 
-        notlpPJ.setForeground(new java.awt.Color(0, 0, 0));
         notlpPJ.setToolTipText("Harus diisi dengan angka..!!!");
         notlpPJ.setName("notlpPJ"); // NOI18N
         FormInput.add(notlpPJ);
@@ -3168,13 +3046,13 @@ private void tbPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 }//GEN-LAST:event_tbPasienKeyPressed
 
 private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-    if (TNo.getText().trim().equals("")) {
-        Valid.textKosong(TNo, "No.Rekam Medis");
+    if (TNoRM.getText().trim().equals("")) {
+        Valid.textKosong(TNoRM, "No.Rekam Medis");
     } else if (TNm.getText().trim().equals("")) {
         Valid.textKosong(TNm, "nama pasien");
-    } else if (nmpnj.getText().trim().equals("") || Kdpnj.getText().trim().equals("")) {
-        Valid.textKosong(Kdpnj, "Asuransi/Penanggung Jawab");
-    } else if (CmbJk.getSelectedItem().toString().equals(" ")) {
+    } else if (Kdpnj.getText().trim().equals("-")) {
+        Valid.textKosong(Kdpnj, "cara bayar");
+    } else if (CmbJk.getSelectedIndex() == 0) {
         Valid.textKosong(CmbJk, "jenis kelamin pasien");
     } else if (kdsuku.getText().trim().equals("") || kdbahasa.getText().trim().equals("")) {
         Valid.textKosong(kdsuku, "Suku atau bahasa Pasien");
@@ -3251,7 +3129,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             JOptionPane.showMessageDialog(null, "Data NIK tidak boleh terisi karakter titik..!!");
         } else if (TKtp.getText().equals("0")) {
             simpanData();
-        } else if (Sequel.cariInteger("select count(-1) from pasien where no_ktp='" + TKtp.getText() + "' and no_rkm_medis<>'" + TNo.getText() + "'") > 0) {
+        } else if (Sequel.cariInteger("select count(-1) from pasien where no_ktp='" + TKtp.getText() + "' and no_rkm_medis<>'" + TNoRM.getText() + "'") > 0) {
             JOptionPane.showMessageDialog(null, "Data NIK pasien sudah pernah tersimpan pada no. RM pasien lain..!!");
         } else {
             simpanData();
@@ -3307,14 +3185,14 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 }//GEN-LAST:event_BtnHapusKeyPressed
 
 private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
-    if (TNo.getText().trim().equals("")) {
-        Valid.textKosong(TNo, "No.Rekam Medis");
+    if (TNoRM.getText().trim().equals("")) {
+        Valid.textKosong(TNoRM, "No.Rekam Medis");
     } else if (TNm.getText().trim().equals("")) {
         Valid.textKosong(TNm, "nama pasien");
-    } else if (CmbJk.getSelectedItem().toString().equals(" ")) {
+    } else if (CmbJk.getSelectedIndex() == 0) {
         Valid.textKosong(CmbJk, "jenis kelamin pasien");
-    } else if (nmpnj.getText().trim().equals("") || Kdpnj.getText().trim().equals("")) {
-        Valid.textKosong(Kdpnj, "Asuransi/Penanggung Jawab");
+    } else if (Kdpnj.getText().trim().equals("-")) {
+        Valid.textKosong(Kdpnj, "cara bayar");
     } else if (kdsuku.getText().trim().equals("") || nmsukubangsa.getText().trim().equals("-")) {
         Valid.textKosong(kdsuku, "Suku/bangsa Pasien");
     } else if (kdbahasa.getText().trim().equals("") || nmbahasa.getText().trim().equals("-")) {
@@ -3383,7 +3261,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             JOptionPane.showMessageDialog(null, "Data NIK tidak boleh terisi karakter titik..!!");
         } else if (TKtp.getText().equals("0")) {
             gantiData();
-        } else if (Sequel.cariInteger("select count(-1) from pasien where no_ktp='" + TKtp.getText() + "' and no_rkm_medis<>'" + TNo.getText() + "'") > 0) {
+        } else if (Sequel.cariInteger("select count(-1) from pasien where no_ktp='" + TKtp.getText() + "' and no_rkm_medis<>'" + TNoRM.getText() + "'") > 0) {
             JOptionPane.showMessageDialog(null, "Data NIK pasien sudah pernah tersimpan pada no. RM pasien lain..!!");
         } else {
             gantiData();
@@ -3554,7 +3432,7 @@ private void TNmKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNmKe
         }
         CmbJk.requestFocus();
     } else if (evt.getKeyCode() == KeyEvent.VK_PAGE_UP) {
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (evt.getKeyCode() == KeyEvent.VK_DOWN) {
         TCari.requestFocus();
     }
@@ -3597,9 +3475,9 @@ private void TTlpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TTlp
     Valid.pindah(evt, TNoPeserta, Pekerjaan);
 }//GEN-LAST:event_TTlpKeyPressed
 
-private void TNoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoKeyPressed
+private void TNoRMKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoRMKeyPressed
     if (evt.getKeyCode() == KeyEvent.VK_PAGE_DOWN) {
-        TCari.setText(TNo.getText());
+        TCari.setText(TNoRM.getText());
         tampil();
     } else if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
         TNm.requestFocus();
@@ -3608,7 +3486,7 @@ private void TNoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoKe
     } else if (evt.getKeyCode() == KeyEvent.VK_DOWN) {
         TCari.requestFocus();
     }
-}//GEN-LAST:event_TNoKeyPressed
+}//GEN-LAST:event_TNoRMKeyPressed
 
 private void TKtpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKtpKeyPressed
     if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -3680,7 +3558,7 @@ private void MnBarcodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
 private void MnKartuStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKartuStatusActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3698,7 +3576,7 @@ private void MnKartuStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN
                 + "pasien.tmp_lahir, pasien.tgl_lahir, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat, pasien.gol_darah, pasien.pekerjaan,"
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
-                + "on pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                + "on pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
         this.setCursor(Cursor.getDefaultCursor());
     }
 }//GEN-LAST:event_MnKartuStatusActionPerformed
@@ -3744,7 +3622,7 @@ private void ppGrafikjkbayiActionPerformed(java.awt.event.ActionEvent evt) {//GE
 private void MnLaporanRMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanRMActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3764,14 +3642,14 @@ private void MnLaporanRMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                 + "inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
     }
 }//GEN-LAST:event_MnLaporanRMActionPerformed
 
 private void MnLaporanIGDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanIGDActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3781,21 +3659,21 @@ private void MnLaporanIGDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLaporanIGDActionPerformed
 
 private void ppKelahiranBayiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKelahiranBayiActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, table masih kosong...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
     } else {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         DlgIKBBayi resume = new DlgIKBBayi(null, false);
-        resume.setData(TNo.getText());
+        resume.setData(TNoRM.getText());
         resume.tampil();
         resume.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
         resume.setLocationRelativeTo(internalFrame1);
@@ -3807,7 +3685,7 @@ private void ppKelahiranBayiActionPerformed(java.awt.event.ActionEvent evt) {//G
 private void MnLembarKeluarMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarKeluarMasukActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3828,7 +3706,7 @@ private void MnLembarKeluarMasukActionPerformed(java.awt.event.ActionEvent evt) 
                 + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                 + "inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
         this.setCursor(Cursor.getDefaultCursor());
     }
 }//GEN-LAST:event_MnLembarKeluarMasukActionPerformed
@@ -3836,7 +3714,7 @@ private void MnLembarKeluarMasukActionPerformed(java.awt.event.ActionEvent evt) 
 private void MnLembarAnamNesaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarAnamNesaActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3846,14 +3724,14 @@ private void MnLembarAnamNesaActionPerformed(java.awt.event.ActionEvent evt) {//
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLembarAnamNesaActionPerformed
 
 private void MnLembarGrafikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarGrafikActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3863,14 +3741,14 @@ private void MnLembarGrafikActionPerformed(java.awt.event.ActionEvent evt) {//GE
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLembarGrafikActionPerformed
 
 private void MnLembarCatatanPerkembanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarCatatanPerkembanganActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3880,14 +3758,14 @@ private void MnLembarCatatanPerkembanganActionPerformed(java.awt.event.ActionEve
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLembarCatatanPerkembanganActionPerformed
 
 private void MnLembarCatatanKeperawatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarCatatanKeperawatanActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3897,14 +3775,14 @@ private void MnLembarCatatanKeperawatanActionPerformed(java.awt.event.ActionEven
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLembarCatatanKeperawatanActionPerformed
 
 private void MnLaporanAnestesiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanAnestesiaActionPerformed
     if (tabMode.getRowCount() == 0) {
         JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     } else if (TNm.getText().trim().equals("")) {
         JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
         tbPasien.requestFocus();
@@ -3914,7 +3792,7 @@ private void MnLaporanAnestesiaActionPerformed(java.awt.event.ActionEvent evt) {
                 + "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
                 + "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "
                 + "on pasien.kd_kel=kelurahan.kd_kel "
-                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
     }
 }//GEN-LAST:event_MnLaporanAnestesiaActionPerformed
 
@@ -3926,7 +3804,7 @@ private void CarialamatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
         TCari.requestFocus();
     } else if (evt.getKeyCode() == KeyEvent.VK_PAGE_UP) {
         BtnCariActionPerformed(null);
-        TNo.requestFocus();
+        TNoRM.requestFocus();
     }
 }//GEN-LAST:event_CarialamatKeyPressed
 
@@ -4270,7 +4148,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnIdentitas1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIdentitas1ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4291,7 +4169,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "CONCAT(IF(p.alamatpj='alamat','-',p.alamatpj),', ',IF(p.kelurahanpj='kelurahan','-',p.kelurahanpj),', ',IF(p.kecamatanpj='kecamatan','-', "
                     + "p.kecamatanpj),', ',IF(p.kabupatenpj='kabupaten','-',p.kabupatenpj)) alamatpj FROM pasien p INNER JOIN kelurahan kl ON kl.kd_kel=p.kd_kel "
                     + "INNER JOIN kecamatan kc ON kc.kd_kec=p.kd_kec INNER JOIN kabupaten kb ON kb.kd_kab=p.kd_kab "
-                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNo.getText() + "'", param);
+                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNoRM.getText() + "'", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnIdentitas1ActionPerformed
@@ -4311,7 +4189,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnPengantarHemodalisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPengantarHemodalisaActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4333,7 +4211,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
         }
     }//GEN-LAST:event_MnPengantarHemodalisaActionPerformed
 
@@ -4508,11 +4386,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 
     private void ChkRMItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ChkRMItemStateChanged
         if (ChkRM.isSelected() == true) {
-            TNo.setEditable(false);
-            TNo.setBackground(new Color(245, 250, 240));
+            TNoRM.setEditable(false);
+            TNoRM.setBackground(new Color(245, 250, 240));
         } else if (ChkRM.isSelected() == false) {
-            TNo.setEditable(true);
-            TNo.setBackground(new Color(250, 255, 245));
+            TNoRM.setEditable(true);
+            TNoRM.setBackground(new Color(250, 255, 245));
         }
     }//GEN-LAST:event_ChkRMItemStateChanged
 
@@ -4598,7 +4476,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnLaporanRM1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanRM1ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4619,7 +4497,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnLaporanRM1ActionPerformed
@@ -4627,14 +4505,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void ppRiwayatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppRiwayatBtnPrintActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             DlgResumePerawatan resume = new DlgResumePerawatan(null, true);
-            resume.setNoRm(TNo.getText(), TNm.getText());
+            resume.setNoRm(TNoRM.getText(), TNm.getText());
             resume.tampil();
             resume.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
             resume.setLocationRelativeTo(internalFrame1);
@@ -4646,7 +4524,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnIdentitas2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIdentitas2ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4667,7 +4545,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "CONCAT(IF(p.alamatpj='alamat','-',p.alamatpj),', ',IF(p.kelurahanpj='kelurahan','-',p.kelurahanpj),', ',IF(p.kecamatanpj='kecamatan','-', "
                     + "p.kecamatanpj),', ',IF(p.kabupatenpj='kabupaten','-',p.kabupatenpj)) alamatpj FROM pasien p INNER JOIN kelurahan kl ON kl.kd_kel=p.kd_kel "
                     + "INNER JOIN kecamatan kc ON kc.kd_kec=p.kd_kec INNER JOIN kabupaten kb ON kb.kd_kab=p.kd_kab "
-                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNo.getText() + "'", param);
+                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNoRM.getText() + "'", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnIdentitas2ActionPerformed
@@ -4675,7 +4553,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnLaporanRM2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanRM2ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4696,7 +4574,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnLaporanRM2ActionPerformed
@@ -4704,7 +4582,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnFormulirPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnFormulirPendaftaranActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4725,7 +4603,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnFormulirPendaftaranActionPerformed
@@ -4733,7 +4611,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnSCreeningActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSCreeningActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4754,7 +4632,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnSCreeningActionPerformed
@@ -4762,7 +4640,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnCopyResepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCopyResepActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4783,7 +4661,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnCopyResepActionPerformed
@@ -4791,7 +4669,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnLembarKeluarMasuk2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLembarKeluarMasuk2ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4812,7 +4690,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnLembarKeluarMasuk2ActionPerformed
@@ -4820,7 +4698,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnIdentitas3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIdentitas3ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
             tbPasien.requestFocus();
@@ -4841,7 +4719,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "CONCAT(IF(p.alamatpj='alamat','-',p.alamatpj),', ',IF(p.kelurahanpj='kelurahan','-',p.kelurahanpj),', ',IF(p.kecamatanpj='kecamatan','-', "
                     + "p.kecamatanpj),', ',IF(p.kabupatenpj='kabupaten','-',p.kabupatenpj)) alamatpj FROM pasien p INNER JOIN kelurahan kl ON kl.kd_kel=p.kd_kel "
                     + "INNER JOIN kecamatan kc ON kc.kd_kec=p.kd_kec INNER JOIN kabupaten kb ON kb.kd_kab=p.kd_kab "
-                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNo.getText() + "'", param);
+                    + "INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj WHERE p.no_rkm_medis='" + TNoRM.getText() + "'", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnIdentitas3ActionPerformed
@@ -4878,7 +4756,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnBarcodeRM1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBarcodeRM1ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
@@ -4899,7 +4777,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnBarcodeRM1ActionPerformed
@@ -4907,18 +4785,18 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnLabelRM1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLabelRM1ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Map<String, Object> param = new HashMap<>();
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptLabelRM.jasper", "report", "::[ LABEL BESAR IDENTITAS (Rekam Medis) ]::", 
-                    "select no_rkm_medis, nm_pasien from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnLabelRM1ActionPerformed
@@ -4926,14 +4804,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 	private void ppCatatanPasienBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCatatanPasienBtnPrintActionPerformed
             if (tabMode.getRowCount() == 0) {
                 JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-                TNo.requestFocus();
+                TNoRM.requestFocus();
             } else if (TNm.getText().trim().equals("")) {
                 JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien pada table...!!!");
                 TCari.requestFocus();
             } else {
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 DlgCatatan catatan = new DlgCatatan(null, true);
-                catatan.setNoRm(TNo.getText());
+                catatan.setNoRm(TNoRM.getText());
                 catatan.setSize(720, 330);
                 catatan.setLocationRelativeTo(internalFrame1);
                 catatan.setVisible(true);
@@ -4944,7 +4822,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 	private void MnCoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCoverActionPerformed
             if (tabMode.getRowCount() == 0) {
                 JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-                TNo.requestFocus();
+                TNoRM.requestFocus();
             } else if (TNm.getText().trim().equals("")) {
                 JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
                 tbPasien.requestFocus();
@@ -4964,7 +4842,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                         + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                         + "inner join kelurahan inner join kecamatan inner join kabupaten "
                         + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                        + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                        + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             }
     }//GEN-LAST:event_MnCoverActionPerformed
 
@@ -4972,7 +4850,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
-        } else if (TNo.getText().trim().equals("")) {
+        } else if (TNoRM.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu pasien yang mau digabung data rekam medisnya...!!!");
             TCari.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
@@ -4998,86 +4876,86 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             Valid.textKosong(NoRmTujuan, "No.R.M Tujuan masih kosong");
         } else if (NmPasienTujuan.getText().trim().equals("")) {
             Valid.textKosong(NmPasienTujuan, "Nama Pasien Tujuan");
-        } else if (NoRmTujuan.getText().trim().equals(TNo.getText().trim())) {
+        } else if (NoRmTujuan.getText().trim().equals(TNoRM.getText().trim())) {
             JOptionPane.showMessageDialog(rootPane, "No.R.M dan No.R.M. tujuan tidak boleh sama...!!");
         } else {
             if (Sequel.mengedittf("reg_periksa", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                NoRmTujuan.getText(), TNo.getText()
+                NoRmTujuan.getText(), TNoRM.getText()
             }) == true) {
                 Sequel.mengedit("bayar_piutang", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("catatan_pasien", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("pasien_bayi", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("pasien_mati", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("penjualan", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("piutang", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("piutang_pasien", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("retensi_pasien", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("returjual", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("returpiutang", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("rujukanranap_dokter_rs", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("sidikjaripasien", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("riwayat_obat_pasien", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_identitas_riwayat_pribadi", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_akhir_follow_up", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_follow_up_perawatan_dan_terapi", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_pemeriksaan_klinis_lab", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_pengobatan_tb", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_riwayat_keluarga", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_riwayat_terapi", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("hiv_terapi_antiretroviral", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("booking_registrasi", "no_rkm_medis=?", "no_rkm_medis=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("kelengkapan_booking_sep_bpjs", "nomr=?", "nomr=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
                 Sequel.mengedit("rme_file_upload", "nomr=?", "nomr=?", 2, new String[]{
-                    NoRmTujuan.getText(), TNo.getText()
+                    NoRmTujuan.getText(), TNoRM.getText()
                 });
 
-                Sequel.meghapus("pasien", "no_rkm_medis", TNo.getText());
+                Sequel.meghapus("pasien", "no_rkm_medis", TNoRM.getText());
                 tampil();
                 emptTeks();
                 WindowGabungRM.dispose();
@@ -5112,7 +4990,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnBarcodeRM2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBarcodeRM2ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
@@ -5133,7 +5011,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     + "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj) as alamatpj from pasien "
                     + "inner join kelurahan inner join kecamatan inner join kabupaten "
                     + "inner join penjab on pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "
-                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    + "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnBarcodeRM2ActionPerformed
@@ -5141,18 +5019,18 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnLabelRM2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLabelRM2ActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Map<String, Object> param = new HashMap<>();
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptLabelRM1.jasper", "report", "::[ LABEL KECIL IDENTITAS (Rekam Medis) ]::", 
-                    "select no_rkm_medis, nm_pasien from pasien where pasien.no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien from pasien where pasien.no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnLabelRM2ActionPerformed
@@ -5218,14 +5096,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnKartuUmumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKartuUmumActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Valid.MyReport("rptKartuBerobat.jasper", "report", "::[ Kartu Berobat Pasien (KIB) Umum ]::",
-                "select * from pasien where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                "select * from pasien where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnKartuUmumActionPerformed
@@ -5233,14 +5111,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void MnKartuNonUmumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKartuNonUmumActionPerformed
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data pasien sudah habis...!!!!");
-            TNo.requestFocus();
+            TNoRM.requestFocus();
         } else if (TNm.getText().trim().equals("")) {
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu data pasien dengan mengklik data pada tabel...!!!");
             tbPasien.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Valid.MyReport("rptKartuBerobatAsuransi.jasper", "report", "::[ Kartu Berobat Pasien (KIB) Non Umum ]::",
-                "select * from pasien where pasien.no_rkm_medis='" + TNo.getText() + "' ");
+                "select * from pasien where pasien.no_rkm_medis='" + TNoRM.getText() + "' ");
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnKartuNonUmumActionPerformed
@@ -5462,11 +5340,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             param.put("namars", akses.getnamars());
             param.put("kotars", akses.getkabupatenrs());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptGelangDewasa.jasper", "report", "::[ Gelang Pasien Dewasa/Anak (Laki-laki/Perempuan) ]::",
-                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnPrinterBaruActionPerformed
@@ -5488,11 +5366,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptBarcodeRM7.jasper", "report", "::[ Gelang Pasien Dewasa/Anak (Laki-laki/Perempuan) ]::",
-                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnPrinterLamaActionPerformed
@@ -5510,11 +5388,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             param.put("namars", akses.getnamars());
             param.put("kotars", akses.getkabupatenrs());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptGelangBayi2021.jasper", "report", "::[ Gelang Pasien Bayi (Laki-laki/Perempuan) ]::",
-                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnPrinterBaru1ActionPerformed
@@ -5536,11 +5414,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                    + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptGelangBayi.jasper", "report", "::[ Gelang Pasien Bayi (Laki-laki/Perempuan) ]::",
-                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                    "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnPrinterLama1ActionPerformed
@@ -5558,11 +5436,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             param.put("namars", akses.getnamars());
             param.put("kotars", akses.getkabupatenrs());
             param.put("logo", Sequel.cariGambar("select logo from setting"));
-            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'") + " "
-                + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNo.getText() + "'"));
+            param.put("tgl_lahir", Sequel.cariIsi("select date_format(tgl_lahir,'%d') from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                + Sequel.bulanINDONESIA("select month(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'") + " "
+                + Sequel.cariIsi("select year(tgl_lahir) from pasien where no_rkm_medis='" + TNoRM.getText() + "'"));
             Valid.MyReport("rptGelangBayi2022.jasper", "report", "::[ Gelang Pasien Bayi (Laki-laki/Perempuan) ]::",
-                "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNo.getText() + "' ", param);
+                "select no_rkm_medis, nm_pasien, jk from pasien where no_rkm_medis='" + TNoRM.getText() + "' ", param);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnPrinterBaru2ActionPerformed
@@ -5729,8 +5607,8 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     public widget.TextBox TCari;
     private widget.TextBox TKtp;
     private widget.TextBox TNm;
-    private widget.TextBox TNo;
     private widget.TextBox TNoPeserta;
+    private widget.TextBox TNoRM;
     private widget.TextBox TTlp;
     private widget.TextBox TTmp;
     private widget.TextBox TUmurBl;
@@ -5813,160 +5691,154 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 
     public void tampil() {
         Valid.tabelKosong(tabMode);
+
+        final String cariAlamat = Carialamat.getText().trim();
+        final String kataKunci = TCari.getText().trim();
+        final boolean semuaData = cmbHlm.getSelectedIndex() == 8;
         StringBuilder sb = new StringBuilder();
-        try {
-            if (cmbHlm.getSelectedIndex() == 8) {
-                sb.append("SELECT p.no_rkm_medis, p.nm_pasien, p.no_ktp, p.jk, p.tmp_lahir, p.tgl_lahir, p.nm_ibu, concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) AS alamat, ");
-                sb.append("p.gol_darah, p.pekerjaan, p.stts_nikah, p.agama, p.tgl_daftar, p.no_tlp, p.umur, p.pnd, p.keluarga, p.namakeluarga, pj.png_jawab, p.no_peserta, p.pekerjaanpj, ");
-                sb.append("concat(p.alamatpj,', ',p.kelurahanpj,', ',p.kecamatanpj,', ',p.kabupatenpj) almt_pj, sb.nama_suku_bangsa, bp.nama_bahasa, sb.id id_suku, bp.id id_bhs, ");
-                sb.append("concat(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab) AS alamat_dom, ifnull(p.umur_pj,'') umurpj, ");
-                sb.append("ifnull(p.no_tlp_pj,'') notlppj FROM pasien p INNER JOIN kelurahan kl1 ON kl1.kd_kel=p.kd_kel INNER JOIN kecamatan kc1 ON kc1.kd_kec=p.kd_kec INNER JOIN kabupaten kb1 ON kb1.kd_kab=p.kd_kab ");
-                sb.append("INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj INNER JOIN bahasa_pasien bp ON bp.id=p.bahasa_pasien INNER JOIN suku_bangsa sb ON sb.id=p.suku_bangsa ");
-                sb.append("INNER JOIN kelurahan kl2 ON kl2.kd_kel = p.kd_kel_domisili_pasien INNER JOIN kecamatan kc2 ON kc2.kd_kec = p.kd_kec_domisili_pasien INNER JOIN kabupaten kb2 ON kb2.kd_kab = p.kd_kab_domisili_pasien WHERE ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) LIKE ? AND p.no_rkm_medis LIKE ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.nm_pasien like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_ktp like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_peserta like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tmp_lahir like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tgl_lahir like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and pj.png_jawab like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.alamat like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.gol_darah like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.pekerjaan like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.stts_nikah like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.namakeluarga like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.agama like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.nm_ibu like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tgl_daftar like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and sb.nama_suku_bangsa like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and bp.nama_bahasa like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and concat(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab) like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_tlp like ? order by p.no_rkm_medis desc");
-                ps = koneksi.prepareStatement(sb.toString());
+
+        String[] kolomPencarian = {
+            "p.no_rkm_medis",
+            "p.nm_pasien",
+            "p.no_ktp",
+            "p.no_peserta",
+            "p.tmp_lahir",
+            "p.tgl_lahir",
+            "pj.png_jawab",
+            "p.alamat",
+            "p.gol_darah",
+            "p.pekerjaan",
+            "p.stts_nikah",
+            "p.namakeluarga",
+            "p.agama",
+            "p.nm_ibu",
+            "p.tgl_daftar",
+            "sb.nama_suku_bangsa",
+            "bp.nama_bahasa",
+            "CONCAT(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab)",
+            "p.no_tlp"
+        };
+
+        sb.append("SELECT p.no_rkm_medis, p.nm_pasien, p.no_ktp, p.jk, ");
+        sb.append("p.tmp_lahir, p.tgl_lahir, p.nm_ibu, ");
+        sb.append("CONCAT(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) AS alamat, ");
+        sb.append("p.gol_darah, p.pekerjaan, p.stts_nikah, p.agama, ");
+        sb.append("p.tgl_daftar, p.no_tlp, p.umur, p.pnd, p.keluarga, ");
+        sb.append("p.namakeluarga, pj.png_jawab, p.no_peserta, p.pekerjaanpj, ");
+        sb.append("CONCAT(p.alamatpj,', ',p.kelurahanpj,', ',p.kecamatanpj,', ',p.kabupatenpj) AS almt_pj, ");
+        sb.append("sb.nama_suku_bangsa, bp.nama_bahasa, ");
+        sb.append("sb.id AS id_suku, bp.id AS id_bhs, ");
+        sb.append("CONCAT(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab) AS alamat_dom, ");
+        sb.append("IFNULL(p.umur_pj,'') AS umurpj, ");
+        sb.append("IFNULL(p.no_tlp_pj,'') AS notlppj ");
+        sb.append("FROM pasien p ");
+        sb.append("INNER JOIN kelurahan kl1 ON kl1.kd_kel = p.kd_kel ");
+        sb.append("INNER JOIN kecamatan kc1 ON kc1.kd_kec = p.kd_kec ");
+        sb.append("INNER JOIN kabupaten kb1 ON kb1.kd_kab = p.kd_kab ");
+        sb.append("INNER JOIN penjab pj ON pj.kd_pj = p.kd_pj ");
+        sb.append("INNER JOIN bahasa_pasien bp ON bp.id = p.bahasa_pasien ");
+        sb.append("INNER JOIN suku_bangsa sb ON sb.id = p.suku_bangsa ");
+        sb.append("INNER JOIN kelurahan kl2 ON kl2.kd_kel = p.kd_kel_domisili_pasien ");
+        sb.append("INNER JOIN kecamatan kc2 ON kc2.kd_kec = p.kd_kec_domisili_pasien ");
+        sb.append("INNER JOIN kabupaten kb2 ON kb2.kd_kab = p.kd_kab_domisili_pasien ");
+
+        // Filter alamat hanya jika pencarian alamat terisi.
+        if (!cariAlamat.isEmpty()) {
+            sb.append("WHERE CONCAT(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) LIKE ? ");
+        }
+
+        // Filter kata kunci hanya jika pencarian terisi.
+        if (!kataKunci.isEmpty()) {
+            if (!cariAlamat.isEmpty()) {
+                sb.append("AND (");
             } else {
-                sb.append("SELECT p.no_rkm_medis, p.nm_pasien, p.no_ktp, p.jk, p.tmp_lahir, p.tgl_lahir, p.nm_ibu, concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) AS alamat, ");
-                sb.append("p.gol_darah, p.pekerjaan, p.stts_nikah, p.agama, p.tgl_daftar, p.no_tlp, p.umur, p.pnd, p.keluarga, p.namakeluarga, pj.png_jawab, p.no_peserta, p.pekerjaanpj, ");
-                sb.append("concat(p.alamatpj,', ',p.kelurahanpj,', ',p.kecamatanpj,', ',p.kabupatenpj) almt_pj, sb.nama_suku_bangsa, bp.nama_bahasa, sb.id id_suku, bp.id id_bhs, ");
-                sb.append("concat(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab) AS alamat_dom, ifnull(p.umur_pj,'') umurpj, ");
-                sb.append("ifnull(p.no_tlp_pj,'') notlppj FROM pasien p INNER JOIN kelurahan kl1 ON kl1.kd_kel=p.kd_kel INNER JOIN kecamatan kc1 ON kc1.kd_kec=p.kd_kec INNER JOIN kabupaten kb1 ON kb1.kd_kab=p.kd_kab ");
-                sb.append("INNER JOIN penjab pj ON pj.kd_pj=p.kd_pj INNER JOIN bahasa_pasien bp ON bp.id=p.bahasa_pasien INNER JOIN suku_bangsa sb ON sb.id=p.suku_bangsa ");
-                sb.append("INNER JOIN kelurahan kl2 ON kl2.kd_kel = p.kd_kel_domisili_pasien INNER JOIN kecamatan kc2 ON kc2.kd_kec = p.kd_kec_domisili_pasien INNER JOIN kabupaten kb2 ON kb2.kd_kab = p.kd_kab_domisili_pasien WHERE ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) LIKE ? AND p.no_rkm_medis like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.nm_pasien like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_ktp like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_peserta like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tmp_lahir like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tgl_lahir like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and pj.png_jawab like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.alamat like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.gol_darah like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.pekerjaan like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.stts_nikah like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.namakeluarga like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.agama like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.nm_ibu like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.tgl_daftar like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and sb.nama_suku_bangsa like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and bp.nama_bahasa like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and concat(p.alamat_domisili_pasien,', ',kl2.nm_kel,', ',kc2.nm_kec,', ',kb2.nm_kab) like ? or ");
-                sb.append("concat(p.alamat,', ',kl1.nm_kel,', ',kc1.nm_kec,', ',kb1.nm_kab) like ? and p.no_tlp like ? order by p.no_rkm_medis desc limit " + cmbHlm.getSelectedItem().toString() + "");
-                ps = koneksi.prepareStatement(sb.toString());
+                sb.append("WHERE (");
             }
-            try {
-                ps.setString(1, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(2, "%" + TCari.getText().trim() + "%");
-                ps.setString(3, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(4, "%" + TCari.getText().trim() + "%");
-                ps.setString(5, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(6, "%" + TCari.getText().trim() + "%");
-                ps.setString(7, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(8, "%" + TCari.getText().trim() + "%");
-                ps.setString(9, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(10, "%" + TCari.getText().trim() + "%");
-                ps.setString(11, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(12, "%" + TCari.getText().trim() + "%");
-                ps.setString(13, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(14, "%" + TCari.getText().trim() + "%");
-                ps.setString(15, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(16, "%" + TCari.getText().trim() + "%");
-                ps.setString(17, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(18, "%" + TCari.getText().trim() + "%");
-                ps.setString(19, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(20, "%" + TCari.getText().trim() + "%");
-                ps.setString(21, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(22, "%" + TCari.getText().trim() + "%");
-                ps.setString(23, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(24, "%" + TCari.getText().trim() + "%");
-                ps.setString(25, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(26, "%" + TCari.getText().trim() + "%");
-                ps.setString(27, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(28, "%" + TCari.getText().trim() + "%");
-                ps.setString(29, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(30, "%" + TCari.getText().trim() + "%");
-                ps.setString(31, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(32, "%" + TCari.getText().trim() + "%");
-                ps.setString(33, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(34, "%" + TCari.getText().trim() + "%");
-                ps.setString(35, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(36, "%" + TCari.getText().trim() + "%");
-                ps.setString(37, "%" + Carialamat.getText().trim() + "%");
-                ps.setString(38, "%" + TCari.getText().trim() + "%");
-                rs = ps.executeQuery();
-                while (rs.next()) {
-                    tabMode.addRow(new Object[]{
-                        false, 
-                        rs.getString("no_rkm_medis"),
-                        rs.getString("nm_pasien"),
-                        rs.getString("no_ktp"),
-                        rs.getString("jk"),
-                        rs.getString("tmp_lahir"),
-                        rs.getString("tgl_lahir"),
-                        rs.getString("nm_ibu"),
-                        rs.getString("alamat"),
-                        rs.getString("alamat_dom"),
-                        rs.getString("gol_darah"),
-                        rs.getString("pekerjaan"),
-                        rs.getString("stts_nikah"),
-                        rs.getString("agama"),
-                        rs.getString("tgl_daftar"),
-                        rs.getString("no_tlp"),
-                        rs.getString("umur"),
-                        rs.getString("pnd"),
-                        rs.getString("keluarga"),
-                        rs.getString("namakeluarga"),
-                        rs.getString("png_jawab"), 
-                        rs.getString("no_peserta"),
-                        "Klik Kanan, Tampilkan Banyak Daftar",
-                        rs.getString("pekerjaanpj"),
-                        rs.getString("almt_pj"),
-                        rs.getString("nama_suku_bangsa"),
-                        rs.getString("nama_bahasa"),
-                        rs.getString("id_suku"),
-                        rs.getString("id_bhs"),
-                        rs.getString("umurpj"),
-                        rs.getString("notlppj")
-                    });
-                }
-            } catch (Exception e) {
-                System.out.println("Notifikasi : " + e);
-            } finally {
-                if (rs != null) {
-                    rs.close();
+
+            for (int i = 0; i < kolomPencarian.length; i++) {
+                if (i > 0) {
+                    sb.append(" OR ");
                 }
 
-                if (ps != null) {
-                    ps.close();
+                sb.append(kolomPencarian[i]).append(" LIKE ?");
+            }
+            sb.append(") ");
+        }
+
+        sb.append("ORDER BY p.no_rkm_medis DESC ");
+
+        // Pembatas jumlah data sesuai pilihan cmbHlm.
+        if (!semuaData) {
+            sb.append("LIMIT ?");
+        }
+
+        try (java.sql.PreparedStatement pst = koneksi.prepareStatement(sb.toString())) {
+            int parameter = 1;
+
+            // Parameter pencarian alamat.
+            if (!cariAlamat.isEmpty()) {
+                pst.setString(parameter++, "%" + cariAlamat + "%");
+            }
+
+            // Parameter pencarian kata kunci.
+            if (!kataKunci.isEmpty()) {
+                String pencarian = "%" + kataKunci + "%";
+
+                for (int i = 0; i < kolomPencarian.length; i++) {
+                    pst.setString(parameter++, pencarian);
+                }
+            }
+
+            // Parameter LIMIT.
+            if (!semuaData) {
+                pst.setInt(parameter++, Integer.parseInt(cmbHlm.getSelectedItem().toString()));
+            }
+
+            try (java.sql.ResultSet hasil = pst.executeQuery()) {
+                while (hasil.next()) {
+                    tabMode.addRow(new Object[]{
+                        false,
+                        hasil.getString("no_rkm_medis"),
+                        hasil.getString("nm_pasien"),
+                        hasil.getString("no_ktp"),
+                        hasil.getString("jk"),
+                        hasil.getString("tmp_lahir"),
+                        hasil.getString("tgl_lahir"),
+                        hasil.getString("nm_ibu"),
+                        hasil.getString("alamat"),
+                        hasil.getString("alamat_dom"),
+                        hasil.getString("gol_darah"),
+                        hasil.getString("pekerjaan"),
+                        hasil.getString("stts_nikah"),
+                        hasil.getString("agama"),
+                        hasil.getString("tgl_daftar"),
+                        hasil.getString("no_tlp"),
+                        hasil.getString("umur"),
+                        hasil.getString("pnd"),
+                        hasil.getString("keluarga"),
+                        hasil.getString("namakeluarga"),
+                        hasil.getString("png_jawab"),
+                        hasil.getString("no_peserta"),
+                        "Klik Kanan, Tampilkan Banyak Daftar",
+                        hasil.getString("pekerjaanpj"),
+                        hasil.getString("almt_pj"),
+                        hasil.getString("nama_suku_bangsa"),
+                        hasil.getString("nama_bahasa"),
+                        hasil.getString("id_suku"),
+                        hasil.getString("id_bhs"),
+                        hasil.getString("umurpj"),
+                        hasil.getString("notlppj")
+                    });
                 }
             }
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Notifikasi tampil data pasien : " + e);
         }
-
-        LCount.setText("" + tabMode.getRowCount());
+        LCount.setText(String.valueOf(tabMode.getRowCount()));
     }
 
     public void emptTeks() {
-        TNo.setText("");
+        TNoRM.setText("");
         Kd2.setText("");
         TNm.setText("");
         CmbJk.setSelectedIndex(0);
@@ -6008,7 +5880,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 
         autoNomor();
 
-        TNo.requestFocus();
+        TNoRM.requestFocus();
 
         if (akses.getadmin() == true) {
             Kdpnj.setText("");
@@ -6027,7 +5899,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private void getData() {
         if (tbPasien.getSelectedRow() != -1) {
             try {
-                TNo.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 1).toString());
+                TNoRM.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 1).toString());
                 Kd2.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 1).toString());
                 TNm.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 2).toString());
                 TKtp.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 3).toString());
@@ -6090,7 +5962,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                 cmbAgama.setSelectedItem(tbPasien.getValueAt(tbPasien.getSelectedRow(), 13).toString());
                 TTlp.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 15).toString());
                 Saudara.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 19).toString());
-                Sequel.cariIsi("select kd_pj from pasien where no_rkm_medis='" + TNo.getText() + "'", Kdpnj);
+                Sequel.cariIsi("select kd_pj from pasien where no_rkm_medis='" + TNoRM.getText() + "'", Kdpnj);
                 nmpnj.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 20).toString());
                 TNoPeserta.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 21).toString());
                 NmIbu.setText(tbPasien.getValueAt(tbPasien.getSelectedRow(), 7).toString());
@@ -6185,12 +6057,12 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                 }
 
                 if (posisitahun.equals("Depan")) {
-                    TNo.setText(awalantahun + awalanbulan + NoRm.getText());
+                    TNoRM.setText(awalantahun + awalanbulan + NoRm.getText());
                 } else if (posisitahun.equals("Belakang")) {
                     if (!(awalanbulan + awalantahun).equals("")) {
-                        TNo.setText(NoRm.getText() + "-" + awalanbulan + awalantahun);
+                        TNoRM.setText(NoRm.getText() + "-" + awalanbulan + awalantahun);
                     } else {
-                        TNo.setText(NoRm.getText());
+                        TNoRM.setText(NoRm.getText());
                     }
                 }
             }
@@ -6202,16 +6074,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }
 
     public void cekValid() {
-        if (((!TNoPeserta.getText().equals("0")) && (!TNoPeserta.getText().equals("-")))) {
+        if (!TNoPeserta.getText().equals("0") || !TNoPeserta.getText().equals("-")) {
             cekPeserta = Sequel.cariInteger("select count(-1) from pasien where no_peserta ='" + TNoPeserta.getText() + "'");
-
         } else {
             cekPeserta = 0;
         }
 
-        if (((!TKtp.getText().equals("0")) && (!TKtp.getText().equals("-")))) {
+        if (!TKtp.getText().equals("0") || !TKtp.getText().equals("-")) {
             cekKTP = Sequel.cariInteger("select count(-1) from pasien where no_ktp ='" + TKtp.getText() + "'");
-
         } else {
             cekKTP = 0;
         }
@@ -6239,133 +6109,120 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 
     private void simpanData() {
         cekValid();
-        if (((!TNoPeserta.getText().equals("0")) && (!TNoPeserta.getText().equals("-"))) || ((!TKtp.getText().equals("0")) && (!TKtp.getText().equals("-")))) {
+        kdkel = "";
+        kdkec = "";
+        kdkab = "";
+        kdkelDom = "";
+        kdkecDom = "";
+        kdkabDom = "";
+        kdkel = Sequel.cariIsi("select kd_kel from kelurahan where nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-"));
+        kdkec = Sequel.cariIsi("select kd_kec from kecamatan where nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-"));
+        kdkab = Sequel.cariIsi("select kd_kab from kabupaten where nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-"));
+        kdkelDom = Sequel.cariIsi("select kd_kel from kelurahan where nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-"));
+        kdkecDom = Sequel.cariIsi("select kd_kec from kecamatan where nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-"));
+        kdkabDom = Sequel.cariIsi("select kd_kab from kabupaten where nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-"));
+        
+        if ((!TNoPeserta.getText().equals("0") && !TNoPeserta.getText().equals("-")) || (!TKtp.getText().equals("0") && !TKtp.getText().equals("-"))) {
             if (cekPeserta > 0 || cekKTP > 0) {
                 JOptionPane.showMessageDialog(null, "Pasien sudah terdaftar. Cari berdasarkan No. KTP / No. Kartu BPJS");
             } else {
                 Sequel.AutoComitFalse();
-
                 if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                    TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                    TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
                     Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
-                    Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                    DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                    Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                    cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                    AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                 }) == true) {
                     if (akses.getform().equals("DlgReg")) {
-                        TCari.setText(TNo.getText());
+                        TCari.setText(TNoRM.getText());
                     }
                     tampil();
                     if (ChkRM.isSelected() == true) {
                         Sequel.queryu2("delete from set_no_rkm_medis");
-                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                     }
                     emptTeks();
                 } else {
                     autoNomor();
                     if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                        TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                        Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                        Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                        DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                        TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                        Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                        Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                        Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                        PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                        Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                        Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                        Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                        TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                        Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                        Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                        TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                        cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                        PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                        AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                     }) == true) {
                         if (akses.getform().equals("DlgReg")) {
-                            TCari.setText(TNo.getText());
+                            TCari.setText(TNoRM.getText());
                         }
                         tampil();
                         if (ChkRM.isSelected() == true) {
                             Sequel.queryu2("delete from set_no_rkm_medis");
-                            Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                            Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                         }
                         emptTeks();
                     } else {
                         autoNomor();
                         if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                            TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                            Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                            Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                            DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                            TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                            Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                            Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                            PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                            Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                            Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                            TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                            Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                            Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                            TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                            cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                            PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                            AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                         }) == true) {
                             if (akses.getform().equals("DlgReg")) {
-                                TCari.setText(TNo.getText());
+                                TCari.setText(TNoRM.getText());
                             }
                             tampil();
                             if (ChkRM.isSelected() == true) {
                                 Sequel.queryu2("delete from set_no_rkm_medis");
-                                Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                                Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                             }
                             emptTeks();
                         } else {
                             autoNomor();
                             if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                                TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                                Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                                DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                                TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                                TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                                Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                                TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                                cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                                AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                             }) == true) {
                                 if (akses.getform().equals("DlgReg")) {
-                                    TCari.setText(TNo.getText());
+                                    TCari.setText(TNoRM.getText());
                                 }
                                 tampil();
                                 if (ChkRM.isSelected() == true) {
                                     Sequel.queryu2("delete from set_no_rkm_medis");
-                                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                                 }
                                 emptTeks();
                             } else {
                                 autoNomor();
                                 if (Sequel.menyimpantf("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                                    TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                                    Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                                    DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                                    TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                                    TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                                    Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                                    cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                                    AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                                 }) == true) {
                                     if (akses.getform().equals("DlgReg")) {
-                                        TCari.setText(TNo.getText());
+                                        TCari.setText(TNoRM.getText());
                                     }
                                     tampil();
                                     if (ChkRM.isSelected() == true) {
                                         Sequel.queryu2("delete from set_no_rkm_medis");
-                                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                                     }
                                     emptTeks();
                                 } else {
@@ -6385,126 +6242,101 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             Sequel.AutoComitFalse();
 
             if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
             }) == true) {
                 if (akses.getform().equals("DlgReg")) {
-                    TCari.setText(TNo.getText());
+                    TCari.setText(TNoRM.getText());
                 }
                 tampil();
                 if (ChkRM.isSelected() == true) {
                     Sequel.queryu2("delete from set_no_rkm_medis");
-                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                 }
                 emptTeks();
             } else {
                 autoNomor();
                 if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                    TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                    Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                    DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                    TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                    TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                    Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                    cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                    PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                    AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                 }) == true) {
                     if (akses.getform().equals("DlgReg")) {
-                        TCari.setText(TNo.getText());
+                        TCari.setText(TNoRM.getText());
                     }
                     tampil();
                     if (ChkRM.isSelected() == true) {
                         Sequel.queryu2("delete from set_no_rkm_medis");
-                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                        Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                     }
                     emptTeks();
                 } else {
                     autoNomor();
                     if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                        TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                        Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                        Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                        DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                        TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                        Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                        Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                        Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                        PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                        Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                        Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                        Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                        TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                        Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                        Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                        TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                        cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                        PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                        AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                     }) == true) {
                         if (akses.getform().equals("DlgReg")) {
-                            TCari.setText(TNo.getText());
+                            TCari.setText(TNoRM.getText());
                         }
                         tampil();
                         if (ChkRM.isSelected() == true) {
                             Sequel.queryu2("delete from set_no_rkm_medis");
-                            Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                            Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                         }
                         emptTeks();
                     } else {
                         autoNomor();
                         if (Sequel.menyimpantf2("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                            TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                            Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                            Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                            DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                            TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                            Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                            Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                            PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                            Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                            Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                            TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                            Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                            Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                            TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                            cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                            PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                            AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                         }) == true) {
                             if (akses.getform().equals("DlgReg")) {
-                                TCari.setText(TNo.getText());
+                                TCari.setText(TNoRM.getText());
                             }
                             tampil();
                             if (ChkRM.isSelected() == true) {
                                 Sequel.queryu2("delete from set_no_rkm_medis");
-                                Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                                Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                             }
                             emptTeks();
                         } else {
                             autoNomor();
                             if (Sequel.menyimpantf("pasien", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rekam Medis Pasien", 37, new String[]{
-                                TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(),
-                                Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                                DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                                TTlp.getText(), TUmurTh.getText() + " Th", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText().replaceAll("KELURAHAN", "-")),
-                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText().replaceAll("KECAMATAN", "-")),
-                                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText().replaceAll("KABUPATEN", "-")),
-                                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText().replaceAll("ALAMAT", ""),
-                                Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText().replaceAll("KELURAHAN", "-")),
-                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText().replaceAll("KECAMATAN", "-")),
-                                Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText().replaceAll("KABUPATEN", "-")), umurPjawab.getText(), notlpPJ.getText()
+                                TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                                Valid.SetTgl(DTPLahir.getSelectedItem() + ""), NmIbu.getText(), Alamat.getText().replaceAll("ALAMAT", ""), CMbGd.getSelectedItem().toString(),
+                                Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                                TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                                cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
+                                PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(), KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(),
+                                AlamatDomisili.getText().replaceAll("ALAMAT", ""), kdkelDom, kdkecDom, kdkabDom, umurPjawab.getText(), notlpPJ.getText()
                             }) == true) {
                                 if (akses.getform().equals("DlgReg")) {
-                                    TCari.setText(TNo.getText());
+                                    TCari.setText(TNoRM.getText());
                                 }
                                 tampil();
                                 if (ChkRM.isSelected() == true) {
                                     Sequel.queryu2("delete from set_no_rkm_medis");
-                                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNo.getText()});
+                                    Sequel.queryu2("insert into set_no_rkm_medis values(?)", 1, new String[]{TNoRM.getText()});
                                 }
                                 emptTeks();
                             } else {
@@ -6517,33 +6349,39 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             }
             Sequel.menyimpan("history_user", "Now(),'-','" + akses.getkode() + "','" + keterangan + "','Simpan'");
             Sequel.AutoComitTrue();
-
         }
     }
     
     private void gantiData() {
+        kdkel = "";
+        kdkec = "";
+        kdkab = "";
+        kdkelDom = "";
+        kdkecDom = "";
+        kdkabDom = "";
+        kdkel = Sequel.cariIsi("select kd_kel from kelurahan where nm_kel=?", Kelurahan.getText());
+        kdkec = Sequel.cariIsi("select kd_kec from kecamatan where nm_kec=?", Kecamatan.getText());
+        kdkab = Sequel.cariIsi("select kd_kab from kabupaten where nm_kab=?", Kabupaten.getText());
+        kdkelDom = Sequel.cariIsi("select kd_kel from kelurahan where nm_kel=?", KelurahanDom.getText());
+        kdkecDom = Sequel.cariIsi("select kd_kec from kecamatan where nm_kec=?", KecamatanDom.getText());
+        kdkabDom = Sequel.cariIsi("select kd_kab from kabupaten where nm_kab=?", KabupatenDom.getText());
+
         Sequel.AutoComitFalse();
         Valid.editTable(tabMode, "pasien", "no_rkm_medis", "?", "no_rkm_medis=?,nm_pasien=?,no_ktp=?,jk=?,tmp_lahir=?,"
                 + "tgl_lahir=?,alamat=?,gol_darah=?,pekerjaan=?,stts_nikah=?,agama=?,tgl_daftar=?,no_tlp=?,umur=?"
                 + ",pnd=?,keluarga=?,namakeluarga=?,kd_pj=?,no_peserta=?,kd_kel=?,kd_kec=?,kd_kab=?,nm_ibu=?,pekerjaanpj=?,"
                 + "alamatpj=?,kelurahanpj=?,kecamatanpj=?,kabupatenpj=?,tinggi_badan=?,suku_bangsa=?,bahasa_pasien=?,"
                 + "alamat_domisili_pasien=?,kd_kel_domisili_pasien=?,kd_kec_domisili_pasien=?,kd_kab_domisili_pasien=?,umur_pj=?,no_tlp_pj=?", 38,
-                new String[]{TNo.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
-                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""),
-                    Alamat.getText(), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(), CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(),
-                    DTPDaftar.getSelectedItem().toString().substring(6, 10) + "-" + DTPDaftar.getSelectedItem().toString().substring(3, 5) + "-" + DTPDaftar.getSelectedItem().toString().substring(0, 2),
-                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(), cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", Kelurahan.getText()),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", Kecamatan.getText()),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", Kabupaten.getText()),
+                new String[]{TNoRM.getText(), TNm.getText(), TKtp.getText(), CmbJk.getSelectedItem().toString().substring(0, 1), TTmp.getText(),
+                    Valid.SetTgl(DTPLahir.getSelectedItem() + ""), Alamat.getText(), CMbGd.getSelectedItem().toString(), Pekerjaan.getText(),
+                    CmbStts.getSelectedItem().toString(), cmbAgama.getSelectedItem().toString(), Valid.SetTgl(DTPDaftar.getSelectedItem() + ""),
+                    TTlp.getText(), TUmurTh.getText() + " Th " + TUmurBl.getText() + " Bl " + TUmurHr.getText() + " Hr", CMbPnd.getSelectedItem().toString(),
+                    cmbPngJawab.getSelectedItem().toString(), Saudara.getText(), Kdpnj.getText(), TNoPeserta.getText(), kdkel, kdkec, kdkab,
                     NmIbu.getText(), PekerjaanPj.getText(), AlamatPj.getText(), KelurahanPj.getText(), KecamatanPj.getText(),
-                    KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText(),
-                    Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?", KelurahanDom.getText()),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?", KecamatanDom.getText()),
-                    Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?", KabupatenDom.getText()),
+                    KabupatenPj.getText(), "0", kdsuku.getText(), kdbahasa.getText(), AlamatDomisili.getText(), kdkelDom, kdkecDom, kdkabDom,
                     umurPjawab.getText(), notlpPJ.getText(), Kd2.getText()});
 
-        Sequel.mengedit("bridging_sep", "nomr='" + TNo.getText() + "'", "tanggal_lahir='" + Valid.SetTgl(DTPLahir.getSelectedItem() + "") + "'");
+        Sequel.mengedit("bridging_sep", "nomr='" + TNoRM.getText() + "'", "tanggal_lahir='" + Valid.SetTgl(DTPLahir.getSelectedItem() + "") + "'");
         Sequel.AutoComitTrue();
         if (tabMode.getRowCount() != 0) {
             tampil();

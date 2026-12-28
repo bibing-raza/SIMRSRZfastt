@@ -896,6 +896,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -913,6 +914,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
+        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -930,6 +932,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnBatal);
 
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
+        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -947,6 +950,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnHapus);
 
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -978,7 +982,6 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
-        BtnPrint.setEnabled(false);
         BtnPrint.setName("BtnPrint"); // NOI18N
         BtnPrint.setPreferredSize(new java.awt.Dimension(100, 30));
         BtnPrint.addActionListener(new java.awt.event.ActionListener() {
@@ -994,6 +997,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnPrint);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
+        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -1011,6 +1015,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass8.add(BtnAll);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
+        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -1086,6 +1091,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         TnmDiisi.setBounds(115, 2268, 390, 23);
 
         BtnDiisi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnDiisi.setMnemonic('2');
         BtnDiisi.setToolTipText("Alt+2");
         BtnDiisi.setName("BtnDiisi"); // NOI18N
         BtnDiisi.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -1130,7 +1136,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         jLabel12.setBounds(0, 66, 110, 23);
 
         Ttanggal.setEditable(false);
-        Ttanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        Ttanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         Ttanggal.setDisplayFormat("dd-MM-yyyy");
         Ttanggal.setName("Ttanggal"); // NOI18N
         Ttanggal.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2577,7 +2583,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         chkTglGizi.setBounds(115, 1186, 70, 23);
 
         TtglGizi.setEditable(false);
-        TtglGizi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        TtglGizi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         TtglGizi.setDisplayFormat("dd-MM-yyyy");
         TtglGizi.setName("TtglGizi"); // NOI18N
         TtglGizi.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2668,6 +2674,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         scrollPane4.setBounds(115, 1270, 615, 180);
 
         BtnPasteHasil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/paste.png"))); // NOI18N
+        BtnPasteHasil.setMnemonic('L');
         BtnPasteHasil.setText("Paste");
         BtnPasteHasil.setToolTipText("Alt+L");
         BtnPasteHasil.setName("BtnPasteHasil"); // NOI18N
@@ -3267,11 +3274,10 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         jLabel19.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel19);
 
-        DTPCari1.setEditable(false);
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel21.setForeground(new java.awt.Color(0, 0, 0));
@@ -3281,11 +3287,10 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass9.add(jLabel21);
 
-        DTPCari2.setEditable(false);
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
@@ -3304,6 +3309,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
         panelGlass9.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCari.setMnemonic('T');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+T");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -3349,6 +3355,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
             Valid.textKosong(TNoRw, "Nama Pasien");
         } else {
             cekData();
+            hitungSkorIndex();
             if (Sequel.menyimpantf("asesmen_awal_keperawatan_hemodialisis", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
                     + "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
                     + "?,?,?,?,?", "No.Rawat", 125, new String[]{
@@ -3431,6 +3438,7 @@ public final class RMAsesmenKeperawatanHemodialisis extends javax.swing.JDialog 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if (tbAsesmen.getSelectedRow() > -1) {
             cekData();
+            hitungSkorIndex();
             if (Sequel.mengedittf("asesmen_awal_keperawatan_hemodialisis", "no_rawat=?", "tgl_asesmen=?, jam_asesmen=?, no_mesin=?, hemodialisis_ke=?, tipe_dialisiser=?, "
                     + "diagnosa_medis=?, riwayat_alergi=?, ket_riwayat_alergi=?, sesak_nafas=?, mual_muntah=?, gatal=?, lain_lain=?, ket_lain_lain=?, nyeri_vas_scale=?, "
                     + "skala_nyeri=?, ket_kronik=?, keadaan_umum=?, ket_keadaan_umum=?, kesadaran=?, td=?, reguler=?, ireguler=?, nadi_frekuensi=?, normal=?, kusmaul=?, "

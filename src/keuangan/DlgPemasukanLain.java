@@ -36,7 +36,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import javafx.scene.paint.Stop;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.Timer;
@@ -45,7 +44,6 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import laporan.DlgKirimWhatsapp;
-import org.apache.poi.hssf.record.PageBreakRecord;
 
 /**
  *
@@ -59,12 +57,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
     private Jurnal jur = new Jurnal();
     private PreparedStatement ps, ps1, ps2, ps3, ps4, ps5, ps6, psakun, psSEP, psTem, psTem1;
     private ResultSet rs, rs1, rs2, rs3, rs4, rs5, rs6, rsSEP, rsTem, rsTem1;
-    private DlgCariPetugas petugas = new DlgCariPetugas(null, false);
+    private DlgCariPetugas petugas;
+    private DlgCariDokter dokter;
     private DlgKategoriPemasukan kategori = new DlgKategoriPemasukan(null, false);
     private double total = 0, totTagihan = 0, sdhByr = 0, sisaTagihan = 0, byrKe = 0, stlhByr = 0,
             rumus1 = 0, rumus2 = 0, rumus3 = 0, hasilrumus = 0, hasilmaksimal = 0, tarifAmbulan = 0;
-    private int cekData = 0, x = 0;
-    private String norw = "", ambulanDibayar = "", tte = "", isi = "", nmpetugas = "";
+    private int cekData = 0, x = 0, pilihan = 0;
+    private String norw = "", ambulanDibayar = "", tte = "", isi = "", nmpetugas = "", nipPerawat1 = "", nipPerawat2 = "", nipDokter = "", nipSopir = "";
 
     /**
      * Creates new form DlgResepObat
@@ -90,7 +89,10 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             "ruang_inap", "kode_inacbg", "trf_kls1", "trf_kls2", "trf_kls3",
             "hak_kls", "naik_kls", "lama_rwt", "persen", "rumus", "Total Byr. Selisih Tarif",
             "Nominal Pajak Sewa", "Total Byr. Sewa",
-            "Sudah dibayar", "Sisa Tagihan", "Jumlh. Dibayar", "Sisa Stlah Bayar", "jlhnominal"
+            "Sudah dibayar", "Sisa Tagihan", "Jumlh. Dibayar", "Sisa Stlah Bayar", "jlhnominal",
+            "Perawat Pendamping 1", "Perawat Pendamping 2", "Dokter Pendamping", "Sopir Ambulance",
+            "nip_perawat1", "nip_perawat2", "nip_dokter", "nip_sopir"
+            
         };
         tabMode = new DefaultTableModel(null, row) {
             @Override
@@ -108,7 +110,10 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                 java.lang.String.class, java.lang.Double.class, java.lang.String.class,
                 java.lang.Double.class, java.lang.Double.class, java.lang.Double.class,                
                 java.lang.Double.class, java.lang.Double.class, java.lang.Double.class,
-                java.lang.Double.class, java.lang.String.class
+                java.lang.Double.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class
             };
 
             @Override
@@ -121,7 +126,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         tbPemasukan.setPreferredScrollableViewportSize(new Dimension(500, 500));
         tbPemasukan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < 40; i++) {
             TableColumn column = tbPemasukan.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setPreferredWidth(100);
@@ -205,6 +210,26 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             } else if (i == 30) {
                 column.setPreferredWidth(90);
             } else if (i == 31) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 32) {
+                column.setPreferredWidth(220);
+            } else if (i == 33) {
+                column.setPreferredWidth(220);
+            } else if (i == 34) {
+                column.setPreferredWidth(220);
+            } else if (i == 35) {
+                column.setPreferredWidth(220);
+            } else if (i == 36) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 37) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 38) {
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            } else if (i == 39) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }
@@ -342,43 +367,6 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jam();
         autoNomorTransaksi();
 
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if (akses.getform().equals("DlgPemasukanLain")) {
-                    if (petugas.getTable().getSelectedRow() != -1) {
-                        KdPtg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 0).toString());
-                        NmPtg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 1).toString());
-                        pemasukan.requestFocus();
-                    }
-                }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
-            }
-        });
-
         kategori.getTabel().addKeyListener(new KeyListener() {
             @Override
             public void keyTyped(KeyEvent e) {
@@ -443,7 +431,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                             nominalSewa.setVisible(true);
 
                         } else if (KdKategori.getText().equals("AMBLN")) {
-                            WindowAmbulan.setSize(609, 347);
+                            WindowAmbulan.setSize(625, 463);
                             WindowAmbulan.setLocationRelativeTo(internalFrame1);
                             WindowAmbulan.setVisible(true);
                             label_pajak.setVisible(false);
@@ -621,6 +609,18 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel32 = new widget.Label();
         TjlhBiayaPihak3 = new widget.TextBox();
         BtnHitung = new widget.Button();
+        jLabel4 = new widget.Label();
+        TnmDokter = new widget.TextBox();
+        btnDokter = new widget.Button();
+        jLabel5 = new widget.Label();
+        TnmPerawat1 = new widget.TextBox();
+        btnPerawat1 = new widget.Button();
+        jLabel10 = new widget.Label();
+        TnmPerawat2 = new widget.TextBox();
+        btnPerawat2 = new widget.Button();
+        jLabel17 = new widget.Label();
+        TnmSopir = new widget.TextBox();
+        btnSopir = new widget.Button();
         internalFrame11 = new widget.InternalFrame();
         BtnSimpan4 = new widget.Button();
         BtnCloseIn4 = new widget.Button();
@@ -1517,68 +1517,68 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel23.setText("Tarif PerBup : Rp.");
         jLabel23.setName("jLabel23"); // NOI18N
         internalFrame6.add(jLabel23);
-        jLabel23.setBounds(373, 94, 100, 23);
+        jLabel23.setBounds(373, 206, 100, 23);
 
         Ttarif.setEditable(false);
         Ttarif.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         Ttarif.setName("Ttarif"); // NOI18N
         internalFrame6.add(Ttarif);
-        Ttarif.setBounds(477, 94, 100, 23);
+        Ttarif.setBounds(477, 206, 100, 23);
 
         jLabel24.setForeground(new java.awt.Color(0, 0, 0));
         jLabel24.setText("Penghitungan Jumlah Bayar = Biaya Selisih Jarak + Tarif Standar PerBup : Rp.");
         jLabel24.setName("jLabel24"); // NOI18N
         internalFrame6.add(jLabel24);
-        jLabel24.setBounds(0, 178, 473, 23);
+        jLabel24.setBounds(0, 290, 473, 23);
 
         TjlhBayar.setEditable(false);
         TjlhBayar.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         TjlhBayar.setName("TjlhBayar"); // NOI18N
         internalFrame6.add(TjlhBayar);
-        TjlhBayar.setBounds(477, 178, 100, 23);
+        TjlhBayar.setBounds(477, 290, 100, 23);
 
         jLabel25.setForeground(new java.awt.Color(0, 0, 0));
         jLabel25.setText("Selisih Jarak Dari Tarif Standar PerBup (Jarak < 15 km) : ");
         jLabel25.setName("jLabel25"); // NOI18N
         internalFrame6.add(jLabel25);
-        jLabel25.setBounds(0, 122, 473, 23);
+        jLabel25.setBounds(0, 234, 473, 23);
 
         TselisihJrk.setEditable(false);
         TselisihJrk.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TselisihJrk.setName("TselisihJrk"); // NOI18N
         internalFrame6.add(TselisihJrk);
-        TselisihJrk.setBounds(477, 122, 50, 23);
+        TselisihJrk.setBounds(477, 234, 50, 23);
 
         jLabel27.setForeground(new java.awt.Color(0, 0, 0));
         jLabel27.setText("Penghitungan Biaya Selisih Jarak = Selisih Jarak (Km.) X Tarif PerBup : Rp.");
         jLabel27.setName("jLabel27"); // NOI18N
         internalFrame6.add(jLabel27);
-        jLabel27.setBounds(0, 150, 473, 23);
+        jLabel27.setBounds(0, 262, 473, 23);
 
         TtarifSelisihJrk.setEditable(false);
         TtarifSelisihJrk.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         TtarifSelisihJrk.setName("TtarifSelisihJrk"); // NOI18N
         internalFrame6.add(TtarifSelisihJrk);
-        TtarifSelisihJrk.setBounds(477, 150, 100, 23);
+        TtarifSelisihJrk.setBounds(477, 262, 100, 23);
 
         jLabel28.setForeground(new java.awt.Color(0, 0, 0));
         jLabel28.setText("Rp.");
         jLabel28.setName("jLabel28"); // NOI18N
         internalFrame6.add(jLabel28);
-        jLabel28.setBounds(443, 234, 30, 23);
+        jLabel28.setBounds(443, 346, 30, 23);
 
         TtotBayar.setEditable(false);
         TtotBayar.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         TtotBayar.setName("TtotBayar"); // NOI18N
         internalFrame6.add(TtotBayar);
-        TtotBayar.setBounds(477, 234, 100, 23);
+        TtotBayar.setBounds(477, 346, 100, 23);
 
         jLabel30.setForeground(new java.awt.Color(0, 0, 0));
         jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel30.setText("Km.");
         jLabel30.setName("jLabel30"); // NOI18N
         internalFrame6.add(jLabel30);
-        jLabel30.setBounds(532, 122, 30, 23);
+        jLabel30.setBounds(532, 234, 30, 23);
 
         jLabel26.setForeground(new java.awt.Color(0, 0, 0));
         jLabel26.setText("Pasien/An. : ");
@@ -1624,7 +1624,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel32.setText("Jumlah Biaya Dibayar Oleh Pihak Ke 3 : Rp.");
         jLabel32.setName("jLabel32"); // NOI18N
         internalFrame6.add(jLabel32);
-        jLabel32.setBounds(0, 206, 473, 23);
+        jLabel32.setBounds(0, 318, 473, 23);
 
         TjlhBiayaPihak3.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         TjlhBiayaPihak3.setName("TjlhBiayaPihak3"); // NOI18N
@@ -1634,7 +1634,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         internalFrame6.add(TjlhBiayaPihak3);
-        TjlhBiayaPihak3.setBounds(477, 206, 100, 23);
+        TjlhBiayaPihak3.setBounds(477, 318, 100, 23);
 
         BtnHitung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
         BtnHitung.setMnemonic('H');
@@ -1649,7 +1649,99 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         internalFrame6.add(BtnHitung);
-        BtnHitung.setBounds(300, 234, 150, 26);
+        BtnHitung.setBounds(300, 346, 150, 26);
+
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setText("Dokter Pendamping :");
+        jLabel4.setName("jLabel4"); // NOI18N
+        internalFrame6.add(jLabel4);
+        jLabel4.setBounds(0, 94, 140, 23);
+
+        TnmDokter.setEditable(false);
+        TnmDokter.setName("TnmDokter"); // NOI18N
+        internalFrame6.add(TnmDokter);
+        TnmDokter.setBounds(146, 94, 394, 23);
+
+        btnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnDokter.setMnemonic('3');
+        btnDokter.setToolTipText("Alt+3");
+        btnDokter.setName("btnDokter"); // NOI18N
+        btnDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDokterActionPerformed(evt);
+            }
+        });
+        internalFrame6.add(btnDokter);
+        btnDokter.setBounds(547, 94, 28, 23);
+
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Perawat Pendamping 1 :");
+        jLabel5.setName("jLabel5"); // NOI18N
+        internalFrame6.add(jLabel5);
+        jLabel5.setBounds(0, 122, 140, 23);
+
+        TnmPerawat1.setEditable(false);
+        TnmPerawat1.setName("TnmPerawat1"); // NOI18N
+        internalFrame6.add(TnmPerawat1);
+        TnmPerawat1.setBounds(146, 122, 394, 23);
+
+        btnPerawat1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPerawat1.setMnemonic('3');
+        btnPerawat1.setToolTipText("Alt+3");
+        btnPerawat1.setName("btnPerawat1"); // NOI18N
+        btnPerawat1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPerawat1ActionPerformed(evt);
+            }
+        });
+        internalFrame6.add(btnPerawat1);
+        btnPerawat1.setBounds(547, 122, 28, 23);
+
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel10.setText("Perawat Pendamping 2 :");
+        jLabel10.setName("jLabel10"); // NOI18N
+        internalFrame6.add(jLabel10);
+        jLabel10.setBounds(0, 150, 140, 23);
+
+        TnmPerawat2.setEditable(false);
+        TnmPerawat2.setName("TnmPerawat2"); // NOI18N
+        internalFrame6.add(TnmPerawat2);
+        TnmPerawat2.setBounds(146, 150, 394, 23);
+
+        btnPerawat2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPerawat2.setMnemonic('3');
+        btnPerawat2.setToolTipText("Alt+3");
+        btnPerawat2.setName("btnPerawat2"); // NOI18N
+        btnPerawat2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPerawat2ActionPerformed(evt);
+            }
+        });
+        internalFrame6.add(btnPerawat2);
+        btnPerawat2.setBounds(547, 150, 28, 23);
+
+        jLabel17.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel17.setText("Sopir Ambulance :");
+        jLabel17.setName("jLabel17"); // NOI18N
+        internalFrame6.add(jLabel17);
+        jLabel17.setBounds(0, 178, 140, 23);
+
+        TnmSopir.setEditable(false);
+        TnmSopir.setName("TnmSopir"); // NOI18N
+        internalFrame6.add(TnmSopir);
+        TnmSopir.setBounds(146, 178, 394, 23);
+
+        btnSopir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnSopir.setMnemonic('3');
+        btnSopir.setToolTipText("Alt+3");
+        btnSopir.setName("btnSopir"); // NOI18N
+        btnSopir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSopirActionPerformed(evt);
+            }
+        });
+        internalFrame6.add(btnSopir);
+        btnSopir.setBounds(547, 178, 28, 23);
 
         internalFrame5.add(internalFrame6, java.awt.BorderLayout.CENTER);
 
@@ -1786,7 +1878,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel101.setPreferredSize(new java.awt.Dimension(80, 23));
         internalFrame17.add(jLabel101);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
         DTPCari3.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1799,7 +1891,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel102.setPreferredSize(new java.awt.Dimension(23, 23));
         internalFrame17.add(jLabel102);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
         DTPCari4.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2135,7 +2227,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         panelGlass8.add(jLabel29);
 
         tglNota.setEditable(false);
-        tglNota.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        tglNota.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         tglNota.setDisplayFormat("dd-MM-yyyy");
         tglNota.setName("tglNota"); // NOI18N
         panelGlass8.add(tglNota);
@@ -2152,11 +2244,10 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
 
-        DTPCari1.setEditable(false);
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel21.setForeground(new java.awt.Color(0, 0, 0));
@@ -2166,11 +2257,10 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
         panelGlass9.add(jLabel21);
 
-        DTPCari2.setEditable(false);
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
@@ -2212,7 +2302,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(440, 265));
+        PanelInput.setPreferredSize(new java.awt.Dimension(440, 270));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         FormInput.setName("FormInput"); // NOI18N
@@ -2222,24 +2312,24 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         KdPtg.setEditable(false);
         KdPtg.setName("KdPtg"); // NOI18N
         FormInput.add(KdPtg);
-        KdPtg.setBounds(85, 70, 100, 23);
+        KdPtg.setBounds(126, 70, 102, 23);
 
         NmPtg.setEditable(false);
         NmPtg.setName("NmPtg"); // NOI18N
         FormInput.add(NmPtg);
-        NmPtg.setBounds(188, 70, 420, 23);
+        NmPtg.setBounds(233, 70, 355, 23);
 
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Keterangan :");
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
-        jLabel3.setBounds(0, 100, 80, 23);
+        jLabel3.setBounds(0, 100, 120, 23);
 
         jLabel13.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel13.setText("Petugas :");
+        jLabel13.setText("Petugas Kasir :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(0, 70, 80, 23);
+        jLabel13.setBounds(0, 70, 120, 23);
 
         btnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPetugas.setMnemonic('3');
@@ -2256,7 +2346,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnPetugas);
-        btnPetugas.setBounds(610, 70, 28, 23);
+        btnPetugas.setBounds(595, 70, 28, 23);
 
         KdKategori.setEditable(false);
         KdKategori.setName("KdKategori"); // NOI18N
@@ -2266,13 +2356,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdKategori);
-        KdKategori.setBounds(85, 40, 70, 23);
+        KdKategori.setBounds(126, 40, 72, 23);
 
         NmKategori.setEditable(false);
         NmKategori.setHighlighter(null);
         NmKategori.setName("NmKategori"); // NOI18N
         FormInput.add(NmKategori);
-        NmKategori.setBounds(158, 40, 451, 23);
+        NmKategori.setBounds(203, 40, 385, 23);
 
         btnKategori.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnKategori.setMnemonic('3');
@@ -2289,10 +2379,10 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnKategori);
-        btnKategori.setBounds(610, 40, 28, 23);
+        btnKategori.setBounds(595, 40, 28, 23);
 
         Tanggal.setEditable(false);
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-12-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setPreferredSize(new java.awt.Dimension(100, 23));
@@ -2302,19 +2392,19 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(Tanggal);
-        Tanggal.setBounds(255, 10, 90, 23);
+        Tanggal.setBounds(310, 10, 90, 23);
 
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Tanggal :");
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
-        jLabel8.setBounds(200, 10, 50, 23);
+        jLabel8.setBounds(236, 10, 67, 23);
 
         jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setText("Telah terima dari (An./Pasien) :");
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
-        jLabel11.setBounds(750, 100, 170, 23);
+        jLabel11.setBounds(790, 100, 170, 23);
 
         pemasukan.setText("0");
         pemasukan.setToolTipText("Khusus utk. pembayaran sewa kantin isikan harga sewanya saja, pajaknya sdh dihitung otomatis...!!!");
@@ -2328,13 +2418,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(pemasukan);
-        pemasukan.setBounds(925, 40, 139, 23);
+        pemasukan.setBounds(965, 40, 139, 23);
 
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel9.setText("Jam :");
+        jLabel9.setText("Jam : ");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(350, 10, 35, 23);
+        jLabel9.setBounds(415, 10, 40, 23);
 
         CmbJam.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         CmbJam.setName("CmbJam"); // NOI18N
@@ -2344,7 +2434,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbJam);
-        CmbJam.setBounds(390, 10, 48, 23);
+        CmbJam.setBounds(460, 10, 48, 23);
 
         CmbMenit.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         CmbMenit.setName("CmbMenit"); // NOI18N
@@ -2354,7 +2444,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbMenit);
-        CmbMenit.setBounds(440, 10, 48, 23);
+        CmbMenit.setBounds(515, 10, 48, 23);
 
         CmbDetik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         CmbDetik.setName("CmbDetik"); // NOI18N
@@ -2364,7 +2454,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbDetik);
-        CmbDetik.setBounds(490, 10, 48, 23);
+        CmbDetik.setBounds(570, 10, 48, 23);
 
         ChkJln.setBackground(new java.awt.Color(235, 255, 235));
         ChkJln.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(195, 215, 195)));
@@ -2376,25 +2466,25 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         ChkJln.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         ChkJln.setName("ChkJln"); // NOI18N
         FormInput.add(ChkJln);
-        ChkJln.setBounds(540, 10, 23, 23);
+        ChkJln.setBounds(624, 10, 23, 23);
 
         jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setText("No. Transaksi :");
         jLabel12.setToolTipText("");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(0, 10, 80, 23);
+        jLabel12.setBounds(0, 10, 120, 23);
 
         noTransaksi.setEditable(false);
         noTransaksi.setName("noTransaksi"); // NOI18N
         FormInput.add(noTransaksi);
-        noTransaksi.setBounds(85, 10, 110, 23);
+        noTransaksi.setBounds(126, 10, 110, 23);
 
         jLabel15.setForeground(new java.awt.Color(0, 0, 0));
         jLabel15.setText("Jumlah Nominal : Rp.");
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
-        jLabel15.setBounds(750, 40, 170, 23);
+        jLabel15.setBounds(790, 40, 170, 23);
 
         telahTerimaPAS.setName("telahTerimaPAS"); // NOI18N
         telahTerimaPAS.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2403,7 +2493,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
             }
         });
         FormInput.add(telahTerimaPAS);
-        telahTerimaPAS.setBounds(925, 100, 315, 23);
+        telahTerimaPAS.setBounds(965, 100, 315, 23);
 
         Scroll3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         Scroll3.setName("Scroll3"); // NOI18N
@@ -2421,44 +2511,44 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         Scroll3.setViewportView(Keterangan);
 
         FormInput.add(Scroll3);
-        Scroll3.setBounds(85, 100, 660, 130);
+        Scroll3.setBounds(126, 100, 660, 130);
 
         jLabel14.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel14.setText("Kategori : ");
+        jLabel14.setText("Kategori Transaksi :");
         jLabel14.setToolTipText("");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(0, 40, 80, 23);
+        jLabel14.setBounds(0, 40, 120, 23);
 
         labelSewa.setForeground(new java.awt.Color(0, 0, 0));
         labelSewa.setText("Jumlah Bayar Sewa : Rp.");
         labelSewa.setName("labelSewa"); // NOI18N
         FormInput.add(labelSewa);
-        labelSewa.setBounds(750, 70, 170, 23);
+        labelSewa.setBounds(790, 70, 170, 23);
 
         nominalSewa.setEditable(false);
         nominalSewa.setText("0");
         nominalSewa.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         nominalSewa.setName("nominalSewa"); // NOI18N
         FormInput.add(nominalSewa);
-        nominalSewa.setBounds(925, 70, 139, 23);
+        nominalSewa.setBounds(965, 70, 139, 23);
 
         jLabel16.setForeground(new java.awt.Color(0, 0, 0));
         jLabel16.setText("Telah terima (Atas Nama Lain) :");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
-        jLabel16.setBounds(750, 128, 170, 23);
+        jLabel16.setBounds(790, 128, 170, 23);
 
         telahTerimaAN.setName("telahTerimaAN"); // NOI18N
         FormInput.add(telahTerimaAN);
-        telahTerimaAN.setBounds(925, 128, 315, 23);
+        telahTerimaAN.setBounds(965, 128, 315, 23);
 
         label_pajak.setForeground(new java.awt.Color(0, 0, 0));
         label_pajak.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         label_pajak.setText("pajak");
         label_pajak.setName("label_pajak"); // NOI18N
         FormInput.add(label_pajak);
-        label_pajak.setBounds(1070, 70, 280, 23);
+        label_pajak.setBounds(1110, 70, 280, 23);
 
         label_nominal.setForeground(new java.awt.Color(0, 0, 0));
         label_nominal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -2466,7 +2556,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         label_nominal.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         label_nominal.setName("label_nominal"); // NOI18N
         FormInput.add(label_nominal);
-        label_nominal.setBounds(1070, 40, 280, 23);
+        label_nominal.setBounds(1110, 40, 280, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -2679,6 +2769,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_btnPetugasKeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
+        pilihan = 0;
+        pilihan = 1;
+        initPetugas();
         akses.setform("DlgPemasukanLain");
         petugas.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
         petugas.isCek();
@@ -2734,7 +2827,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_telahTerimaPASKeyPressed
 
     private void KeteranganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganKeyPressed
-        Valid.pindah(evt, telahTerimaPAS, BtnSimpan);
+        Valid.pindah(evt, telahTerimaPAS, btnDokter);
     }//GEN-LAST:event_KeteranganKeyPressed
 
     private void BtnCloseIn6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseIn6ActionPerformed
@@ -2788,7 +2881,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 try {
                     stlhByr = sisaTagihan - Double.parseDouble(jlhdibayar.getText());
                     
-                    Sequel.menyimpan("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 27, new String[]{
+                    Sequel.menyimpan("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 31, new String[]{
                         Valid.SetTgl(Tanggal.getSelectedItem() + ""),
                         KdKategori.getText(), pemasukan.getText(), KdPtg.getText(), Keterangan.getText(),
                         CmbJam.getSelectedItem() + ":" + CmbMenit.getSelectedItem() + ":" + CmbDetik.getSelectedItem(),
@@ -2796,7 +2889,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         NoSEP.getText(), norm.getText(), nokartu.getText(), norawat.getText(), tglmsk.getText(),
                         tglklr.getText(), rginap.getText(), kdINACBG.getText(), tarifkls1.getText(),
                         tarifkls2.getText(), tarifkls3.getText(), hakkelas.getText(), cmbNaikKls.getSelectedItem().toString(), lmrawat.getText(),
-                        persenSELISIH.getText(), rumusbayar.getText(), jlhdibayar.getText(), nominalPajakSewa.getText(), totalbyrsewa.getText()
+                        persenSELISIH.getText(), rumusbayar.getText(), jlhdibayar.getText(), nominalPajakSewa.getText(), totalbyrsewa.getText(), "-", "-", "-", "-"
                     });
 
                     Sequel.menyimpan("biaya_naik_kelas_bpjs", "?,?,?,?,?,?,?,?,?,?,?,?", "Biaya", 12, new String[]{
@@ -3746,6 +3839,49 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }//GEN-LAST:event_MnKirimKeWaNota2ActionPerformed
 
+    private void btnPerawat1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPerawat1ActionPerformed
+        pilihan = 0;
+        pilihan = 2;
+        initPetugas();
+        akses.setform("DlgPemasukanLain");
+        petugas.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        petugas.isCek();
+        petugas.setLocationRelativeTo(internalFrame1);
+        petugas.setVisible(true);
+    }//GEN-LAST:event_btnPerawat1ActionPerformed
+
+    private void btnPerawat2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPerawat2ActionPerformed
+        pilihan = 0;
+        pilihan = 3;
+        initPetugas();
+        akses.setform("DlgPemasukanLain");
+        petugas.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        petugas.isCek();
+        petugas.setLocationRelativeTo(internalFrame1);
+        petugas.setVisible(true);
+    }//GEN-LAST:event_btnPerawat2ActionPerformed
+
+    private void btnSopirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSopirActionPerformed
+        pilihan = 0;
+        pilihan = 4;
+        initPetugas();
+        akses.setform("DlgPemasukanLain");
+        petugas.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        petugas.isCek();
+        petugas.setLocationRelativeTo(internalFrame1);
+        petugas.setVisible(true);
+    }//GEN-LAST:event_btnSopirActionPerformed
+
+    private void btnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDokterActionPerformed
+        initDokter();
+        akses.setform("DlgPemasukanLain");
+        dokter.isCek();
+        dokter.setSize(1041, internalFrame1.getHeight() - 40);
+        dokter.setLocationRelativeTo(internalFrame1);
+        dokter.setAlwaysOnTop(false);
+        dokter.setVisible(true);
+    }//GEN-LAST:event_btnDokterActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -3835,6 +3971,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.TextBox TjlhBayar;
     private widget.TextBox TjlhBiayaPihak3;
     private widget.TextBox TketHapus;
+    private widget.TextBox TnmDokter;
+    private widget.TextBox TnmPerawat1;
+    private widget.TextBox TnmPerawat2;
+    private widget.TextBox TnmSopir;
     private widget.TextBox Tnmpasien;
     private widget.TextBox TnoPanjar;
     private widget.TextBox TnominalPanjar;
@@ -3852,8 +3992,12 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private javax.swing.JDialog WindowSelisihTarif;
     private widget.TextBox bayarKe;
     private widget.TextBox belumDibayar;
+    private widget.Button btnDokter;
     private widget.Button btnKategori;
+    private widget.Button btnPerawat1;
+    private widget.Button btnPerawat2;
     private widget.Button btnPetugas;
+    private widget.Button btnSopir;
     private widget.TextBox byrSimpan;
     private widget.TextBox cekNoSEP;
     private widget.TextBox cekNoTransaksi;
@@ -3878,6 +4022,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.InternalFrame internalFrame7;
     private widget.InternalFrame internalFrame8;
     private widget.InternalFrame internalFrame9;
+    private widget.Label jLabel10;
     private widget.Label jLabel101;
     private widget.Label jLabel102;
     private widget.Label jLabel103;
@@ -3887,6 +4032,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Label jLabel14;
     private widget.Label jLabel15;
     private widget.Label jLabel16;
+    private widget.Label jLabel17;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
     private widget.Label jLabel20;
@@ -3909,6 +4055,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Label jLabel37;
     private widget.Label jLabel38;
     private widget.Label jLabel39;
+    private widget.Label jLabel4;
     private widget.Label jLabel40;
     private widget.Label jLabel41;
     private widget.Label jLabel43;
@@ -3918,6 +4065,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Label jLabel47;
     private widget.Label jLabel48;
     private widget.Label jLabel49;
+    private widget.Label jLabel5;
     private widget.Label jLabel50;
     private widget.Label jLabel51;
     private widget.Label jLabel52;
@@ -3987,8 +4135,11 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     + "IFNULL(pl.telah_terima_dari,'-') pembayar, pl.no_sep, pl.no_rkm_medis, pl.no_kartu, pl.no_rawat, pl.tgl_masuk, pl.tgl_pulang, "
                     + "pl.ruang_inap, pl.kode_inacbg, pl.trf_kls1, pl.trf_kls2, pl.trf_kls3, pl.hak_kelas, pl.naik_kelas, pl.lm_rawat, pl.persen_tambahan, pl.rumus_selisih_tarif, "
                     + "pl.total_byr, pl.nominal_pajak_sewa, pl.nominal_sewa, IFNULL(b.sudah_dibayar,'0') sdb_dibyr, IFNULL(b.sisa_tagihan,'0') sisa_tag, "
-                    + "IFNULL(b.jumlah_byr,'0') jlh_byr, IFNULL(b.sisa_setelah_byr,'0') sisa_stlh_byr FROM pemasukan_lain pl INNER JOIN petugas p ON p.nip=pl.nip "
-                    + "INNER JOIN kategori_pemasukan_lain kpl ON kpl.kode_kategori=pl.kode_kategori LEFT JOIN biaya_naik_kelas_bpjs b ON b.no_transaksi=pl.no_transaksi WHERE "
+                    + "IFNULL(b.jumlah_byr,'0') jlh_byr, IFNULL(b.sisa_setelah_byr,'0') sisa_stlh_byr, pl.nip_perawat1, pl.nip_perawat2, pl.nip_dokter, pl.nip_sopir, "
+                    + "pg1.nama nmPerawat1, pg2.nama nmPerawat2, pg3.nama nmDokter, pg4.nama nmSopir FROM pemasukan_lain pl INNER JOIN petugas p ON p.nip=pl.nip "
+                    + "INNER JOIN kategori_pemasukan_lain kpl ON kpl.kode_kategori=pl.kode_kategori INNER JOIN pegawai pg1 on pg1.nik=pl.nip_perawat1 "
+                    + "INNER JOIN pegawai pg2 on pg2.nik=pl.nip_perawat2 INNER JOIN pegawai pg3 on pg3.nik=pl.nip_dokter INNER JOIN pegawai pg4 on pg4.nik=pl.nip_sopir "
+                    + "LEFT JOIN biaya_naik_kelas_bpjs b ON b.no_transaksi=pl.no_transaksi WHERE "
                     + "pl.tanggal between ? and ? and pl.keterangan like ? or "
                     + "pl.tanggal between ? and ? and pl.nip like ? or "
                     + "pl.tanggal between ? and ? and p.nama like ? or "
@@ -4072,7 +4223,15 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs.getDouble(29),
                         rs.getDouble(30),
                         rs.getDouble(31),
-                        rs.getString("besar")
+                        rs.getString("besar"),
+                        rs.getString("nmPerawat1"),
+                        rs.getString("nmPerawat2"),
+                        rs.getString("nmDokter"),
+                        rs.getString("nmSopir"),
+                        rs.getString("nip_perawat1"),
+                        rs.getString("nip_perawat2"),
+                        rs.getString("nip_dokter"),
+                        rs.getString("nip_sopir")
                     });
                     total = total + rs.getDouble(6);
                 }
@@ -4127,11 +4286,24 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         jLabel53.setVisible(true);
         ChkSesuaiTagihan.setVisible(true);
         jlhdibayar.setVisible(true);
+        
+        nipDokter = "-";
+        nipPerawat1 = "-";
+        nipPerawat2 = "-";
+        nipSopir = "-";
+        TnmDokter.setText("-");
+        TnmPerawat1.setText("-");
+        TnmPerawat2.setText("-");
+        TnmSopir.setText("-");
     }
 
     private void getData() {
         ChkJln.setSelected(false);
         norw = "";
+        nipPerawat1 = "";
+        nipPerawat2 = "";
+        nipDokter = "";
+        nipSopir = "";
         if (tbPemasukan.getSelectedRow() != -1) {
             noTransaksi.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 0).toString());
             NmKategori.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 3).toString());
@@ -4153,6 +4325,15 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             Sequel.cariIsi("select no_rawat from biaya_naik_kelas_bpjs where no_transaksi=? ", dataSelisihTarif, noTransaksi.getText());
             norw = Sequel.cariIsi("select no_rawat from biaya_naik_kelas_bpjs where no_transaksi='" + noTransaksi.getText() + "'");
             telahTerimaAN.setText(Sequel.cariIsi("select p_jawab from reg_periksa where no_rawat='" + norw + "'"));
+            
+            TnmPerawat1.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 32).toString());
+            TnmPerawat2.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 33).toString());
+            TnmDokter.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 34).toString());
+            TnmSopir.setText(tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 35).toString());
+            nipPerawat1 = tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 36).toString();
+            nipPerawat2 = tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 37).toString();
+            nipDokter = tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 38).toString();
+            nipSopir = tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 39).toString();
 
             if (pemasukan.getText().equals("0") || pemasukan.getText().equals("")) {
                 label_nominal.setText("Rp. 0");
@@ -4208,7 +4389,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void isForm() {
         if (ChkInput.isSelected() == true) {
             ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH, 265));
+            PanelInput.setPreferredSize(new Dimension(WIDTH, 270));
             FormInput.setVisible(true);
             ChkInput.setVisible(true);
         } else if (ChkInput.isSelected() == false) {
@@ -4723,22 +4904,22 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     public void simpanpemasukan() {
         try {
             if (KdKategori.getText().equals("AMBLN")) {
-                if (Sequel.menyimpantf("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 27, new String[]{
+                if (Sequel.menyimpantf("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 31, new String[]{
                     Valid.SetTgl(Tanggal.getSelectedItem() + ""),
                     KdKategori.getText(), ambulanDibayar, KdPtg.getText(), Keterangan.getText(),
                     CmbJam.getSelectedItem() + ":" + CmbMenit.getSelectedItem() + ":" + CmbDetik.getSelectedItem(),
                     noTransaksi.getText(), telahTerimaPAS.getText(), "-", Tnorm.getText(), "-", "-", "-", "-", "-", "-", "0", "0",
-                    TjlhBiayaPihak3.getText(), "-", "-", "-", "0", "-", ambulanDibayar, "0", "0"
+                    TjlhBiayaPihak3.getText(), "-", "-", "-", "0", "-", ambulanDibayar, "0", "0", nipPerawat1, nipPerawat2, nipDokter, nipSopir
                 }) == true) {
                     WindowAmbulan.dispose();
                 }                
             } else {
-                Sequel.menyimpan("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 27, new String[]{
+                Sequel.menyimpan("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan", 31, new String[]{
                     Valid.SetTgl(Tanggal.getSelectedItem() + ""),
                     KdKategori.getText(), pemasukan.getText(), KdPtg.getText(), Keterangan.getText(),
                     CmbJam.getSelectedItem() + ":" + CmbMenit.getSelectedItem() + ":" + CmbDetik.getSelectedItem(),
                     noTransaksi.getText(), telahTerimaPAS.getText(), "-", "-", "-", "-", "-", "-", "-", "-", "0", "0", "0", "-", "-", "-", "0", "-", "0",
-                    nominalPajakSewa.getText(), totalbyrsewa.getText()
+                    nominalPajakSewa.getText(), totalbyrsewa.getText(), "-", "-", "-", "-"
                 });
             }
 
@@ -4814,13 +4995,13 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             koneksi.setAutoCommit(false);
             Sequel.queryu2("delete from temporary_bayar_ranap");
 
-            psTem = koneksi.prepareStatement("SELECT DATE_FORMAT(pemasukan_lain.tanggal,'%d-%m-%Y') tanggal, pemasukan_lain.keterangan, "
-                    + "format(pemasukan_lain.besar,0) besar, pemasukan_lain.nip, petugas.nama, pemasukan_lain.no_transaksi, pemasukan_lain.jam_penerimaan, "
-                    + "kategori_pemasukan_lain.nama_kategori, IF(pemasukan_lain.telah_terima_dari IS NULL,'-',pemasukan_lain.telah_terima_dari) pasienya "
-                    + "FROM pemasukan_lain INNER JOIN petugas INNER JOIN kategori_pemasukan_lain ON pemasukan_lain.nip = petugas.nip "
-                    + "AND pemasukan_lain.kode_kategori = kategori_pemasukan_lain.kode_kategori "
-                    + "WHERE pemasukan_lain.no_transaksi = '" + noTransaksi.getText() + "'");
-
+            psTem = koneksi.prepareStatement("SELECT DATE_FORMAT(pl.tanggal,'%d-%m-%Y') tanggal, pl.keterangan, format(pl.besar,0) besar, pl.nip, pt.nama, "
+                    + "pl.no_transaksi, pl.jam_penerimaan, kp.nama_kategori, IF(pl.telah_terima_dari IS NULL,'-',pl.telah_terima_dari) pasienya, "
+                    + "pg1.nama nmPerawat1, pg2.nama nmPerawat2, pg3.nama nmDokter, pg4.nama nmSopir FROM pemasukan_lain pl "
+                    + "INNER JOIN petugas pt on pt.nip=pl.nip INNER JOIN kategori_pemasukan_lain kp ON pl.kode_kategori = kp.kode_kategori "
+                    + "INNER JOIN pegawai pg1 on pg1.nik=pl.nip_perawat1 INNER JOIN pegawai pg2 on pg2.nik=pl.nip_perawat2 "
+                    + "INNER JOIN pegawai pg3 on pg3.nik=pl.nip_dokter INNER JOIN pegawai pg4 on pg4.nik=pl.nip_sopir "
+                    + "WHERE pl.no_transaksi = '" + noTransaksi.getText() + "'");
             try {
                 rsTem = psTem.executeQuery();
                 while (rsTem.next()) {
@@ -4829,14 +5010,18 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     Sequel.menyimpan("temporary_bayar_ranap",
                             "'0','"
                             + rsTem.getString("tanggal") + "','"
-                            + rsTem.getString("keterangan") + "','"
+                            + rsTem.getString("keterangan").replaceAll("\n", "<br>") + "','"
                             + rsTem.getString("besar") + "','"
                             + rsTem.getString("nip") + "','"
                             + rsTem.getString("nama") + "','"
                             + rsTem.getString("no_transaksi") + "','"
                             + rsTem.getString("jam_penerimaan") + "','"
                             + rsTem.getString("nama_kategori") + "','"
-                            + rsTem.getString("pasienya").replaceAll("'", "") + "','','','','','','','',''", "Kwitansi Pemasukan Lain-lain");
+                            + rsTem.getString("pasienya").replaceAll("'", "") + "','"
+                            + rsTem.getString("nmPerawat1") + "','"
+                            + rsTem.getString("nmPerawat2") + "','"
+                            + rsTem.getString("nmDokter") + "','"
+                            + rsTem.getString("nmSopir") + "','','','',''", "Kwitansi Pemasukan Lain-lain");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : " + e);
@@ -5089,7 +5274,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         nipHapus = akses.getkode();
                     }
 
-                    if (Sequel.menyimpantf("pemasukan_lain_histori", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan Lain-lain Histori", 30, new String[]{
+                    if (Sequel.menyimpantf("pemasukan_lain_histori", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "Pemasukan Lain-lain Histori", 34, new String[]{
                         rs1.getString("tanggal"),
                         rs1.getString("kode_kategori"),
                         rs1.getString("besar"),
@@ -5117,7 +5302,13 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs1.getString("total_byr"),
                         rs1.getString("nominal_pajak_sewa"),
                         rs1.getString("nominal_sewa"),
-                        TketHapus.getText(), nipHapus, waktusimpan
+                        TketHapus.getText(), 
+                        nipHapus, 
+                        waktusimpan,
+                        rs1.getString("nip_perawat1"),
+                        rs1.getString("nip_perawat2"),
+                        rs1.getString("nip_dokter"),
+                        rs1.getString("nip_sopir")
                     }) == true) {
                         if (Sequel.queryu2tf("delete from pemasukan_lain where no_transaksi=?", 1, new String[]{
                             tbPemasukan.getValueAt(tbPemasukan.getSelectedRow(), 0).toString()
@@ -5233,14 +5424,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void tampilRiwayat() {
         Valid.tabelKosong(tabMode1);
         try {
-            ps3 = koneksi.prepareStatement("SELECT IF(pg.nama='-','Admin Utama',pg.nama) pelaku, pl.no_transaksi, pl.no_rawat, p.no_rkm_medis, p.nm_pasien, "
+            ps3 = koneksi.prepareStatement("SELECT IF(pg.nama='-','Admin Utama',pg.nama) pelaku, pl.no_transaksi, pl.no_rawat, pl.no_rkm_medis, p.nm_pasien, "
                     + "date_format(pl.waktu_hapus,'%d-%m-%Y') tglHapus, time(pl.waktu_hapus) jamHapus, pl.ket_hapus, date_format(pl.waktu_hapus,'%Y-%m-%d %H:%i:%s') waktu_hapus, "
                     + "concat(pl.kode_kategori,' - ',kp.nama_kategori) nmkategori FROM pemasukan_lain_histori pl "
-                    + "INNER JOIN reg_periksa rp ON rp.no_rawat = pl.no_rawat INNER JOIN pasien p ON p.no_rkm_medis = rp.no_rkm_medis "
-                    + "INNER JOIN pegawai pg ON pg.nik = pl.nip_penghapus inner join kategori_pemasukan_lain kp on kp.kode_kategori=pl.kode_kategori WHERE "
+                    + "inner join pegawai pg ON pg.nik = pl.nip_penghapus inner join kategori_pemasukan_lain kp on kp.kode_kategori=pl.kode_kategori "
+                    + "inner join pasien p on p.no_rkm_medis=pl.no_rkm_medis WHERE "
                     + "date(pl.waktu_hapus) between ? and ? and pg.nama like ? or "
                     + "date(pl.waktu_hapus) between ? and ? and pl.no_rawat like ? or "
-                    + "date(pl.waktu_hapus) between ? and ? and p.no_rkm_medis like ? or "
+                    + "date(pl.waktu_hapus) between ? and ? and pl.no_rkm_medis like ? or "
                     + "date(pl.waktu_hapus) between ? and ? and p.nm_pasien like ? order by pl.waktu_hapus desc");
             try {
                 ps3.setString(1, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
@@ -5248,7 +5439,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 ps3.setString(3, "%" + TCari2.getText().trim() + "%");
                 ps3.setString(4, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
                 ps3.setString(5, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
-                ps3.setString(6, "%" + TCari2.getText().trim() + "%");
+                ps3.setString(6, "%" + TCari2.getText().trim() + "%");                
                 ps3.setString(7, Valid.SetTgl(DTPCari3.getSelectedItem() + ""));
                 ps3.setString(8, Valid.SetTgl(DTPCari4.getSelectedItem() + ""));
                 ps3.setString(9, "%" + TCari2.getText().trim() + "%");
@@ -5342,7 +5533,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             try {
                 rs5 = ps5.executeQuery();
                 while (rs5.next()) {
-                    if (Sequel.menyimpantf("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 27, new String[]{
+                    if (Sequel.menyimpantf("pemasukan_lain", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "No.Rawat", 31, new String[]{
                         rs5.getString("tanggal"),
                         rs5.getString("kode_kategori"),
                         rs5.getString("besar"),
@@ -5369,7 +5560,11 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         rs5.getString("rumus_selisih_tarif"),
                         rs5.getString("total_byr"),
                         rs5.getString("nominal_pajak_sewa"),
-                        rs5.getString("nominal_sewa")
+                        rs5.getString("nominal_sewa"),
+                        rs5.getString("nip_perawat1"),
+                        rs5.getString("nip_perawat2"),
+                        rs5.getString("nip_dokter"),
+                        rs5.getString("nip_sopir")
                     }) == true) {
                         if (rs5.getString("kode_kategori").equals("SBPJS")) {
                             kembalikanDataNaikKelas();
@@ -5744,5 +5939,111 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             tampil();
         }
         this.setCursor(Cursor.getDefaultCursor());        
+    }
+    
+    private void initPetugas() {
+        if (petugas == null) {
+            petugas = new DlgCariPetugas(null, false);
+
+            petugas.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPemasukanLain")) {
+                        if (pilihan == 1) {
+                            if (petugas.getTable().getSelectedRow() != -1) {
+                                KdPtg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 0).toString());
+                                NmPtg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 1).toString());
+                                pemasukan.requestFocus();
+                            }
+                        } else if (pilihan == 2) {
+                            if (petugas.getTable().getSelectedRow() != -1) {
+                                nipPerawat1 = petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 0).toString();
+                                TnmPerawat1.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 1).toString());
+                                btnPerawat1.requestFocus();
+                            }
+                        } else if (pilihan == 3) {
+                            if (petugas.getTable().getSelectedRow() != -1) {
+                                nipPerawat2 = petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 0).toString();
+                                TnmPerawat2.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 1).toString());
+                                btnPerawat2.requestFocus();
+                            }
+                        } else if (pilihan == 4) {
+                            if (petugas.getTable().getSelectedRow() != -1) {
+                                nipSopir = petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 0).toString();
+                                TnmSopir.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(), 1).toString());
+                                btnSopir.requestFocus();
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
+    }
+    
+    private void initDokter() {
+        if (dokter == null) {
+            dokter = new DlgCariDokter(null, false);
+
+            dokter.addWindowListener(new WindowListener() {
+                @Override
+                public void windowOpened(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosing(WindowEvent e) {
+                }
+
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (akses.getform().equals("DlgPemasukanLain")) {
+                        if (dokter.getTable().getSelectedRow() != -1) {
+                            nipDokter = dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString();
+                            TnmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
+                            btnDokter.requestFocus();
+                        }
+                    }
+                }
+
+                @Override
+                public void windowIconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeiconified(WindowEvent e) {
+                }
+
+                @Override
+                public void windowActivated(WindowEvent e) {
+                }
+
+                @Override
+                public void windowDeactivated(WindowEvent e) {
+                }
+            });
+        }
     }
 }

@@ -1468,11 +1468,13 @@ public class DlgKirimWhatsapp extends javax.swing.JDialog {
             koneksi.setAutoCommit(false);
             Sequel.queryu2("delete from temporary_bayar_ranap");
 
-            ps = koneksi.prepareStatement("SELECT DATE_FORMAT(pemasukan_lain.tanggal,'%d-%m-%Y') tanggal, pemasukan_lain.keterangan, "
-                    + "format(pemasukan_lain.besar,0) besar, pemasukan_lain.nip, petugas.nama, pemasukan_lain.no_transaksi, pemasukan_lain.jam_penerimaan, "
-                    + "kategori_pemasukan_lain.nama_kategori, IF(pemasukan_lain.telah_terima_dari IS NULL,'-',pemasukan_lain.telah_terima_dari) pasienya "
-                    + "FROM pemasukan_lain INNER JOIN petugas INNER JOIN kategori_pemasukan_lain ON pemasukan_lain.nip = petugas.nip "
-                    + "AND pemasukan_lain.kode_kategori = kategori_pemasukan_lain.kode_kategori WHERE pemasukan_lain.no_transaksi = '" + noTelpJT + "'");
+            ps = koneksi.prepareStatement("SELECT DATE_FORMAT(pl.tanggal,'%d-%m-%Y') tanggal, pl.keterangan, format(pl.besar,0) besar, pl.nip, pt.nama, "
+                    + "pl.no_transaksi, pl.jam_penerimaan, kp.nama_kategori, IF(pl.telah_terima_dari IS NULL,'-',pl.telah_terima_dari) pasienya, "
+                    + "pg1.nama nmPerawat1, pg2.nama nmPerawat2, pg3.nama nmDokter, pg4.nama nmSopir FROM pemasukan_lain pl "
+                    + "INNER JOIN petugas pt on pt.nip=pl.nip INNER JOIN kategori_pemasukan_lain kp ON pl.kode_kategori = kp.kode_kategori "
+                    + "INNER JOIN pegawai pg1 on pg1.nik=pl.nip_perawat1 INNER JOIN pegawai pg2 on pg2.nik=pl.nip_perawat2 "
+                    + "INNER JOIN pegawai pg3 on pg3.nik=pl.nip_dokter INNER JOIN pegawai pg4 on pg4.nik=pl.nip_sopir "
+                    + "WHERE pl.no_transaksi = '" + noTelpJT + "'");
             try {
                 rs = ps.executeQuery();
                 while (rs.next()) {
@@ -1480,14 +1482,18 @@ public class DlgKirimWhatsapp extends javax.swing.JDialog {
                     Sequel.menyimpan("temporary_bayar_ranap",
                             "'0','"
                             + rs.getString("tanggal") + "','"
-                            + rs.getString("keterangan") + "','"
+                            + rs.getString("keterangan").replaceAll("\n", "<br>") + "','"
                             + rs.getString("besar") + "','"
                             + rs.getString("nip") + "','"
                             + rs.getString("nama") + "','"
                             + rs.getString("no_transaksi") + "','"
                             + rs.getString("jam_penerimaan") + "','"
                             + rs.getString("nama_kategori") + "','"
-                            + rs.getString("pasienya").replaceAll("'", "") + "','','','','','','','',''", "Kwitansi Pemasukan Lain-lain");
+                            + rs.getString("pasienya").replaceAll("'", "") + "','"
+                            + rs.getString("nmPerawat1") + "','"
+                            + rs.getString("nmPerawat2") + "','"
+                            + rs.getString("nmDokter") + "','"
+                            + rs.getString("nmSopir") + "','','','',''", "Kwitansi Pemasukan Lain-lain");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : " + e);
