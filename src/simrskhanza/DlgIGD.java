@@ -36,8 +36,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.Writer;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -517,6 +515,9 @@ public final class DlgIGD extends javax.swing.JDialog {
         kelaminPersalinan = new widget.TextBox();
         cekDataPersalinan = new widget.TextBox();
         norwSurat = new widget.TextBox();
+        kdpnj = new widget.TextBox();
+        kddokter = new widget.TextBox();
+        kddrINAP = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbregistrasiIGD = new widget.Table();
@@ -558,12 +559,10 @@ public final class DlgIGD extends javax.swing.JDialog {
         TPasien = new widget.TextBox();
         jLabel22 = new widget.Label();
         THbngn = new widget.TextBox();
-        kddokter = new widget.TextBox();
         BtnDokter = new widget.Button();
         jLabel30 = new widget.Label();
         TStatus = new widget.TextBox();
         jLabel18 = new widget.Label();
-        kdpnj = new widget.TextBox();
         nmpnj = new widget.TextBox();
         btnPenjab = new widget.Button();
         AsalRujukan = new widget.TextBox();
@@ -592,11 +591,9 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnAlasanAPS = new widget.Button();
         tulisan_tanggal = new widget.Label();
         jLabel14 = new widget.Label();
-        kddrINAP = new widget.TextBox();
         TDrINAP = new widget.TextBox();
         BtnDokterINAP = new widget.Button();
         jLabel16 = new widget.Label();
-        jLabel19 = new widget.Label();
         TRencanaRuang = new widget.TextBox();
         ChkInput = new widget.CekBox();
 
@@ -2069,7 +2066,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel41.setBounds(10, 20, 120, 23);
 
         TglMati.setEditable(false);
-        TglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        TglMati.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         TglMati.setDisplayFormat("dd-MM-yyyy");
         TglMati.setName("TglMati"); // NOI18N
         TglMati.addItemListener(new java.awt.event.ItemListener() {
@@ -2282,7 +2279,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel28.setBounds(0, 20, 110, 23);
 
         TglSurat.setEditable(false);
-        TglSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        TglSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         TglSurat.setDisplayFormat("dd-MM-yyyy");
         TglSurat.setName("TglSurat"); // NOI18N
         TglSurat.addItemListener(new java.awt.event.ItemListener() {
@@ -2405,7 +2402,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel45.setBounds(0, 20, 110, 23);
 
         TglSurat1.setEditable(false);
-        TglSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        TglSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         TglSurat1.setDisplayFormat("dd-MM-yyyy");
         TglSurat1.setName("TglSurat1"); // NOI18N
         TglSurat1.addItemListener(new java.awt.event.ItemListener() {
@@ -2588,7 +2585,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel59.setBounds(0, 20, 70, 23);
 
         Ttgl_lahir.setEditable(false);
-        Ttgl_lahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        Ttgl_lahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         Ttgl_lahir.setDisplayFormat("dd-MM-yyyy");
         Ttgl_lahir.setName("Ttgl_lahir"); // NOI18N
         internalFrame10.add(Ttgl_lahir);
@@ -2669,6 +2666,21 @@ public final class DlgIGD extends javax.swing.JDialog {
 
         norwSurat.setName("norwSurat"); // NOI18N
         norwSurat.setPreferredSize(new java.awt.Dimension(207, 23));
+
+        kdpnj.setEditable(false);
+        kdpnj.setHighlighter(null);
+        kdpnj.setName("kdpnj"); // NOI18N
+        kdpnj.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                kdpnjKeyPressed(evt);
+            }
+        });
+
+        kddokter.setEditable(false);
+        kddokter.setName("kddokter"); // NOI18N
+
+        kddrINAP.setEditable(false);
+        kddrINAP.setName("kddrINAP"); // NOI18N
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -2870,7 +2882,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass7.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2883,7 +2895,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass7.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2950,7 +2962,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TDokter.setEditable(false);
         TDokter.setName("TDokter"); // NOI18N
         FormInput.add(TDokter);
-        TDokter.setBounds(154, 72, 225, 23);
+        TDokter.setBounds(81, 72, 295, 23);
 
         TNoRw.setName("TNoRw"); // NOI18N
         TNoRw.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2959,7 +2971,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRw);
-        TNoRw.setBounds(225, 12, 155, 23);
+        TNoRw.setBounds(225, 12, 125, 23);
 
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Tgl. Reg. :");
@@ -2975,10 +2987,10 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel13.getAccessibleContext().setAccessibleDescription("");
 
         jLabel20.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel20.setText("Png. Jawab :");
+        jLabel20.setText("Penanggung Jawab :");
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
-        jLabel20.setBounds(396, 42, 100, 23);
+        jLabel20.setBounds(366, 42, 130, 23);
 
         jLabel21.setForeground(new java.awt.Color(0, 0, 0));
         jLabel21.setText("Almt Png. Jwb :");
@@ -2994,7 +3006,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TPngJwb);
-        TPngJwb.setBounds(500, 42, 180, 23);
+        TPngJwb.setBounds(500, 42, 250, 23);
 
         TNoID.setName("TNoID"); // NOI18N
         TNoID.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3029,7 +3041,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TAlmt);
-        TAlmt.setBounds(500, 72, 240, 23);
+        TAlmt.setBounds(500, 72, 250, 23);
 
         BtnPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPasien.setMnemonic('1');
@@ -3053,7 +3065,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel22.setText("Hubungan :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
-        jLabel22.setBounds(648, 42, 98, 23);
+        jLabel22.setBounds(755, 42, 70, 23);
 
         THbngn.setHighlighter(null);
         THbngn.setName("THbngn"); // NOI18N
@@ -3063,12 +3075,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(THbngn);
-        THbngn.setBounds(750, 42, 130, 23);
-
-        kddokter.setEditable(false);
-        kddokter.setName("kddokter"); // NOI18N
-        FormInput.add(kddokter);
-        kddokter.setBounds(81, 72, 70, 23);
+        THbngn.setBounds(830, 42, 130, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter.setMnemonic('3');
@@ -3086,13 +3093,13 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel30.setText("Status :");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(735, 72, 50, 23);
+        jLabel30.setBounds(755, 72, 70, 23);
 
         TStatus.setEditable(false);
         TStatus.setHighlighter(null);
         TStatus.setName("TStatus"); // NOI18N
         FormInput.add(TStatus);
-        TStatus.setBounds(790, 72, 90, 23);
+        TStatus.setBounds(830, 72, 90, 23);
 
         jLabel18.setForeground(new java.awt.Color(0, 0, 0));
         jLabel18.setText("Jenis Bayar :");
@@ -3100,21 +3107,10 @@ public final class DlgIGD extends javax.swing.JDialog {
         FormInput.add(jLabel18);
         jLabel18.setBounds(416, 102, 80, 23);
 
-        kdpnj.setEditable(false);
-        kdpnj.setHighlighter(null);
-        kdpnj.setName("kdpnj"); // NOI18N
-        kdpnj.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                kdpnjKeyPressed(evt);
-            }
-        });
-        FormInput.add(kdpnj);
-        kdpnj.setBounds(500, 102, 70, 23);
-
         nmpnj.setEditable(false);
         nmpnj.setName("nmpnj"); // NOI18N
         FormInput.add(nmpnj);
-        nmpnj.setBounds(572, 102, 279, 23);
+        nmpnj.setBounds(500, 102, 250, 23);
 
         btnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPenjab.setMnemonic('2');
@@ -3126,7 +3122,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnPenjab);
-        btnPenjab.setBounds(852, 102, 28, 23);
+        btnPenjab.setBounds(755, 102, 28, 23);
 
         AsalRujukan.setEditable(false);
         AsalRujukan.setName("AsalRujukan"); // NOI18N
@@ -3136,7 +3132,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(AsalRujukan);
-        AsalRujukan.setBounds(500, 132, 351, 23);
+        AsalRujukan.setBounds(500, 132, 250, 23);
 
         jLabel23.setForeground(new java.awt.Color(0, 0, 0));
         jLabel23.setText("Asal Rujukan :");
@@ -3154,13 +3150,13 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnPenjab1);
-        btnPenjab1.setBounds(852, 132, 28, 23);
+        btnPenjab1.setBounds(755, 132, 28, 23);
 
         jLabel26.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel26.setText("Tindkn. Lanjut :");
+        jLabel26.setText("Tindak Lanjut :");
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
-        jLabel26.setBounds(890, 102, 80, 23);
+        jLabel26.setBounds(920, 102, 100, 23);
 
         cmbTindakan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "PRAKTEK DOKTER", "RAWAT JALAN", "RAWAT INAP", "DI RUJUK", "MENINGGAL DI IGD", "D.O.A", "APS" }));
         cmbTindakan.setName("cmbTindakan"); // NOI18N
@@ -3170,18 +3166,18 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbTindakan);
-        cmbTindakan.setBounds(975, 102, 125, 23);
+        cmbTindakan.setBounds(1025, 102, 125, 23);
 
         jLabel27.setForeground(new java.awt.Color(0, 0, 0));
         jLabel27.setText("Spesialisasi :");
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
-        jLabel27.setBounds(900, 72, 70, 23);
+        jLabel27.setBounds(920, 72, 100, 23);
 
         cmbTrauma.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "KLL", "K. KERJA", "K. RT", "LAIN - LAIN" }));
         cmbTrauma.setName("cmbTrauma"); // NOI18N
         FormInput.add(cmbTrauma);
-        cmbTrauma.setBounds(975, 42, 110, 23);
+        cmbTrauma.setBounds(1025, 42, 110, 23);
 
         ChkDtgSendiri.setBackground(new java.awt.Color(255, 255, 250));
         ChkDtgSendiri.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 250)));
@@ -3203,18 +3199,18 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel38.setText("Trauma :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(900, 42, 70, 23);
+        jLabel38.setBounds(960, 42, 60, 23);
 
         cmbNonTrauma.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "P. DALAM", "BEDAH", "ANAK", "PARU", "SYARAF", "JANTUNG", "THT", "MATA", "KEBIDANAN", "KULIT & KELAMIN", "JIWA" }));
         cmbNonTrauma.setName("cmbNonTrauma"); // NOI18N
         FormInput.add(cmbNonTrauma);
-        cmbNonTrauma.setBounds(975, 72, 120, 23);
+        cmbNonTrauma.setBounds(1025, 72, 120, 23);
 
         jLabel39.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel39.setText("Ket. Tindk Lnjt. :");
+        jLabel39.setText("Keterangan Tindak Lanjut :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(890, 132, 80, 23);
+        jLabel39.setBounds(870, 132, 150, 23);
 
         cmbKet.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "PULANG", "DIRAWAT", "OBSERVASI" }));
         cmbKet.setName("cmbKet"); // NOI18N
@@ -3224,7 +3220,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbKet);
-        cmbKet.setBounds(975, 132, 90, 23);
+        cmbKet.setBounds(1025, 132, 90, 23);
 
         JnsnoID.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "No. Rekam Medik", "No. Kartu BPJS", "NIK KTP" }));
         JnsnoID.setName("JnsnoID"); // NOI18N
@@ -3301,22 +3297,22 @@ public final class DlgIGD extends javax.swing.JDialog {
         jLabel42.setText("Alasan APS :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(700, 162, 100, 23);
+        jLabel42.setBounds(725, 162, 100, 23);
 
         jLabel43.setForeground(new java.awt.Color(0, 0, 0));
         jLabel43.setText("Keterangan APS :");
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
-        jLabel43.setBounds(700, 190, 100, 23);
+        jLabel43.setBounds(725, 190, 100, 23);
 
         alasanAPS.setEditable(false);
         alasanAPS.setName("alasanAPS"); // NOI18N
         FormInput.add(alasanAPS);
-        alasanAPS.setBounds(803, 162, 300, 23);
+        alasanAPS.setBounds(830, 162, 300, 23);
 
         ketAPS.setName("ketAPS"); // NOI18N
         FormInput.add(ketAPS);
-        ketAPS.setBounds(803, 190, 300, 23);
+        ketAPS.setBounds(830, 190, 300, 23);
 
         BtnAlasanAPS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnAlasanAPS.setMnemonic('1');
@@ -3333,7 +3329,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAlasanAPS);
-        BtnAlasanAPS.setBounds(1105, 162, 28, 23);
+        BtnAlasanAPS.setBounds(1135, 162, 28, 23);
 
         tulisan_tanggal.setForeground(new java.awt.Color(0, 0, 0));
         tulisan_tanggal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -3348,15 +3344,10 @@ public final class DlgIGD extends javax.swing.JDialog {
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 102, 77, 23);
 
-        kddrINAP.setEditable(false);
-        kddrINAP.setName("kddrINAP"); // NOI18N
-        FormInput.add(kddrINAP);
-        kddrINAP.setBounds(81, 102, 70, 23);
-
         TDrINAP.setEditable(false);
         TDrINAP.setName("TDrINAP"); // NOI18N
         FormInput.add(TDrINAP);
-        TDrINAP.setBounds(154, 102, 225, 23);
+        TDrINAP.setBounds(81, 102, 295, 23);
 
         BtnDokterINAP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokterINAP.setMnemonic('3');
@@ -3371,16 +3362,10 @@ public final class DlgIGD extends javax.swing.JDialog {
         BtnDokterINAP.setBounds(380, 102, 28, 23);
 
         jLabel16.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel16.setText("Rencana :");
+        jLabel16.setText("<html><div style=\"text-align: right;\">Rencana :<br>Ruang&nbsp;&nbsp;<br>R. Inap&nbsp;&nbsp;</div></html>");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
-        jLabel16.setBounds(0, 132, 77, 23);
-
-        jLabel19.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel19.setText("Rg. Rawat  ");
-        jLabel19.setName("jLabel19"); // NOI18N
-        FormInput.add(jLabel19);
-        jLabel19.setBounds(0, 147, 77, 23);
+        jLabel16.setBounds(0, 132, 77, 50);
 
         TRencanaRuang.setEditable(false);
         TRencanaRuang.setName("TRencanaRuang"); // NOI18N
@@ -6552,7 +6537,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Label jLabel16;
     private widget.Label jLabel17;
     private widget.Label jLabel18;
-    private widget.Label jLabel19;
     private widget.Label jLabel20;
     private widget.Label jLabel21;
     private widget.Label jLabel22;

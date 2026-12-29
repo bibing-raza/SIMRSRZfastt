@@ -44,12 +44,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import java.io.BufferedReader;
 import java.io.FileInputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.Writer;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -135,15 +130,11 @@ public final class DlgReg extends javax.swing.JDialog {
     private int pilihan = 0, i = 0, cekRujuk = 0, cekSEP = 0, cekjampersal = 0, cekjamkesda = 0,
             diagnosa_cek = 0, cekUmur = 0, x = 0, panggilan = 0, nomorpasien = 0, hasilantrian = 0,
             cekPangBPJS = 0, cekPangUmum = 0, cekPangKhusus = 0, cekPangInap = 0, pilihanPasien = 0;
-    private Date cal = new Date();
     private String nosisrute = "", URUTNOREG = "", alamatperujuk = "-", URL = "", utc = "", noka = "", wktPanggil = "", wktAmbilNomor = "", panggilanFix = "",
             aktifjadwal = "", IPPRINTERTRACER = "", umur = "0", sttsumur = "Th", cekSEPboking = "", diagnosa_ok = "", noPangAkhir = "", noRwNew = "",
-            tglDaftar = "", tglnoRW = "", sttsumur1 = "", nipPetugas = "",
-//            validasiregistrasi = Sequel.cariIsi("select wajib_closing_kasir from set_validasi_registrasi"),
-            noakhirbpjs = "", noakhirumum = "", noakhirkhusus = "", noakhirranap = "", cekAntrianKhusus = "", link = "", nik = "", nokartu = "",
-            poliIter = "", tglKelamaan = "", kodeITER = "", noSEPITER = "", noKARTUITER = "", noRMITER = "", noRAWATITER = "", tglEXPRUJUKANITER = "", 
-            poliKEITER = "", ketLanjutIter = "", noSEP = "", noSepTerakhir = "";
-    private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
+            tglDaftar = "", tglnoRW = "", sttsumur1 = "", nipPetugas = "", noakhirbpjs = "", noakhirumum = "", noakhirkhusus = "", noakhirranap = "",
+            cekAntrianKhusus = "", link = "", nik = "", nokartu = "", poliIter = "", tglKelamaan = "", kodeITER = "", noSEPITER = "", noKARTUITER = "",
+            noRMITER = "", noRAWATITER = "", tglEXPRUJUKANITER = "", poliKEITER = "", ketLanjutIter = "", noSEP = "", noSepTerakhir = "";
     private DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
     private Date tglSekarang = new Date();
     private Date tglSudahLama = new Date();
@@ -3023,7 +3014,6 @@ public final class DlgReg extends javax.swing.JDialog {
         jLabel31.setBounds(297, 10, 110, 23);
 
         BtnPrint2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint2.setMnemonic('T');
         BtnPrint2.setText("Cetak");
         BtnPrint2.setToolTipText("Alt+T");
         BtnPrint2.setName("BtnPrint2"); // NOI18N
@@ -3037,7 +3027,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnPrint2.setBounds(10, 50, 100, 30);
 
         BtnKeluar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar2.setMnemonic('K');
         BtnKeluar2.setText("Keluar");
         BtnKeluar2.setToolTipText("Alt+K");
         BtnKeluar2.setName("BtnKeluar2"); // NOI18N
@@ -3092,7 +3081,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa3.setLayout(null);
 
         BtnPrint3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint3.setMnemonic('G');
         BtnPrint3.setText("Grafik");
         BtnPrint3.setToolTipText("Alt+G");
         BtnPrint3.setName("BtnPrint3"); // NOI18N
@@ -3111,7 +3099,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnPrint3.setBounds(110, 110, 100, 30);
 
         BtnKeluar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar3.setMnemonic('K');
         BtnKeluar3.setText("Keluar");
         BtnKeluar3.setToolTipText("Alt+K");
         BtnKeluar3.setName("BtnKeluar3"); // NOI18N
@@ -3140,7 +3127,6 @@ public final class DlgReg extends javax.swing.JDialog {
         Kelurahan2.setBounds(105, 70, 350, 23);
 
         btnKel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnKel.setMnemonic('1');
         btnKel.setToolTipText("ALt+1");
         btnKel.setName("btnKel"); // NOI18N
         btnKel.addActionListener(new java.awt.event.ActionListener() {
@@ -3162,7 +3148,6 @@ public final class DlgReg extends javax.swing.JDialog {
         Kecamatan2.setBounds(105, 40, 350, 23);
 
         btnKec.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnKec.setMnemonic('1');
         btnKec.setToolTipText("ALt+1");
         btnKec.setName("btnKec"); // NOI18N
         btnKec.addActionListener(new java.awt.event.ActionListener() {
@@ -3184,7 +3169,6 @@ public final class DlgReg extends javax.swing.JDialog {
         Kabupaten2.setBounds(105, 10, 350, 23);
 
         btnKab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnKab.setMnemonic('1');
         btnKab.setToolTipText("ALt+1");
         btnKab.setName("btnKab"); // NOI18N
         btnKab.addActionListener(new java.awt.event.ActionListener() {
@@ -3214,7 +3198,6 @@ public final class DlgReg extends javax.swing.JDialog {
         jLabel36.setBounds(0, 40, 100, 23);
 
         BtnPrint4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint4.setMnemonic('T');
         BtnPrint4.setText("Cetak");
         BtnPrint4.setToolTipText("Alt+T");
         BtnPrint4.setName("BtnPrint4"); // NOI18N
@@ -3247,7 +3230,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame6.setLayout(null);
 
         BtnCloseIn1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn1.setMnemonic('U');
         BtnCloseIn1.setText("Tutup");
         BtnCloseIn1.setToolTipText("Alt+U");
         BtnCloseIn1.setName("BtnCloseIn1"); // NOI18N
@@ -3265,7 +3247,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnCloseIn1.setBounds(340, 80, 100, 30);
 
         BtnSimpan1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan1.setMnemonic('S');
         BtnSimpan1.setText("Simpan");
         BtnSimpan1.setToolTipText("Alt+S");
         BtnSimpan1.setName("BtnSimpan1"); // NOI18N
@@ -3322,7 +3303,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TglSurat.setBounds(120, 50, 100, 23);
 
         BtnGantijkd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnGantijkd.setMnemonic('G');
         BtnGantijkd.setText("Ganti");
         BtnGantijkd.setToolTipText("Alt+G");
         BtnGantijkd.setName("BtnGantijkd"); // NOI18N
@@ -3340,7 +3320,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnGantijkd.setBounds(120, 80, 100, 30);
 
         BtnCtkJkd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnCtkJkd.setMnemonic('C');
         BtnCtkJkd.setText("Cetak SEP");
         BtnCtkJkd.setToolTipText("Alt+C");
         BtnCtkJkd.setName("BtnCtkJkd"); // NOI18N
@@ -3370,7 +3349,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame7.setLayout(null);
 
         BtnCloseIn2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn2.setMnemonic('U');
         BtnCloseIn2.setText("Tutup");
         BtnCloseIn2.setToolTipText("Alt+U");
         BtnCloseIn2.setName("BtnCloseIn2"); // NOI18N
@@ -3388,7 +3366,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnCloseIn2.setBounds(340, 80, 100, 30);
 
         BtnSimpan2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan2.setMnemonic('S');
         BtnSimpan2.setText("Simpan");
         BtnSimpan2.setToolTipText("Alt+S");
         BtnSimpan2.setName("BtnSimpan2"); // NOI18N
@@ -3445,7 +3422,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TglSurat1.setBounds(120, 50, 100, 23);
 
         BtnGantijmp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnGantijmp.setMnemonic('G');
         BtnGantijmp.setText("Ganti");
         BtnGantijmp.setToolTipText("Alt+G");
         BtnGantijmp.setName("BtnGantijmp"); // NOI18N
@@ -3463,7 +3439,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnGantijmp.setBounds(120, 80, 100, 30);
 
         BtnCtkJmp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnCtkJmp.setMnemonic('C');
         BtnCtkJmp.setText("Cetak SEP");
         BtnCtkJmp.setToolTipText("Alt+C");
         BtnCtkJmp.setName("BtnCtkJmp"); // NOI18N
@@ -3493,7 +3468,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame8.setLayout(null);
 
         BtnCloseIn3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn3.setMnemonic('U');
         BtnCloseIn3.setText("Tutup");
         BtnCloseIn3.setToolTipText("Alt+U");
         BtnCloseIn3.setName("BtnCloseIn3"); // NOI18N
@@ -3519,7 +3493,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TglReg.setBounds(115, 25, 100, 23);
 
         BtnGantiTgl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnGantiTgl.setMnemonic('G');
         BtnGantiTgl.setText("Ganti");
         BtnGantiTgl.setToolTipText("Alt+G");
         BtnGantiTgl.setName("BtnGantiTgl"); // NOI18N
@@ -3582,7 +3555,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa5.setLayout(null);
 
         BtnSimpanRujuk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpanRujuk.setMnemonic('S');
         BtnSimpanRujuk.setText("Simpan");
         BtnSimpanRujuk.setToolTipText("Alt+S");
         BtnSimpanRujuk.setName("BtnSimpanRujuk"); // NOI18N
@@ -3596,7 +3568,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnSimpanRujuk.setBounds(340, 145, 90, 30);
 
         BtnKeluar5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar5.setMnemonic('K');
         BtnKeluar5.setText("Keluar");
         BtnKeluar5.setToolTipText("Alt+K");
         BtnKeluar5.setName("BtnKeluar5"); // NOI18N
@@ -3653,7 +3624,6 @@ public final class DlgReg extends javax.swing.JDialog {
         nmDokterRujuk.setBounds(224, 116, 310, 23);
 
         BtnPoliRujuk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPoliRujuk.setMnemonic('3');
         BtnPoliRujuk.setToolTipText("ALt+3");
         BtnPoliRujuk.setName("BtnPoliRujuk"); // NOI18N
         BtnPoliRujuk.addActionListener(new java.awt.event.ActionListener() {
@@ -3665,7 +3635,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnPoliRujuk.setBounds(535, 89, 28, 23);
 
         BtnDokterRujuk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnDokterRujuk.setMnemonic('3');
         BtnDokterRujuk.setToolTipText("ALt+3");
         BtnDokterRujuk.setName("BtnDokterRujuk"); // NOI18N
         BtnDokterRujuk.addActionListener(new java.awt.event.ActionListener() {
@@ -3725,7 +3694,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame10.setLayout(null);
 
         BtnCloseIn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseIn4.setMnemonic('U');
         BtnCloseIn4.setText("Tutup");
         BtnCloseIn4.setToolTipText("Alt+U");
         BtnCloseIn4.setName("BtnCloseIn4"); // NOI18N
@@ -3763,7 +3731,6 @@ public final class DlgReg extends javax.swing.JDialog {
         Ttgl_lahir.setBounds(331, 20, 100, 23);
 
         BtnGantiUmur.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnGantiUmur.setMnemonic('G');
         BtnGantiUmur.setText("Ganti");
         BtnGantiUmur.setToolTipText("Alt+G");
         BtnGantiUmur.setName("BtnGantiUmur"); // NOI18N
@@ -3801,7 +3768,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa4.setLayout(null);
 
         BtnPrint5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint5.setMnemonic('T');
         BtnPrint5.setText("Cetak");
         BtnPrint5.setToolTipText("Alt+T");
         BtnPrint5.setName("BtnPrint5"); // NOI18N
@@ -3815,7 +3781,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnPrint5.setBounds(100, 130, 100, 30);
 
         BtnKeluar8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar8.setMnemonic('K');
         BtnKeluar8.setText("Keluar");
         BtnKeluar8.setToolTipText("Alt+K");
         BtnKeluar8.setName("BtnKeluar8"); // NOI18N
@@ -3917,7 +3882,6 @@ public final class DlgReg extends javax.swing.JDialog {
         Tpengambilan.setBounds(420, 94, 160, 23);
 
         BtnPasienIter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPasienIter.setMnemonic('1');
         BtnPasienIter.setToolTipText("Alt+1");
         BtnPasienIter.setName("BtnPasienIter"); // NOI18N
         BtnPasienIter.addActionListener(new java.awt.event.ActionListener() {
@@ -4022,7 +3986,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa6.add(LCount1);
 
         BtnCari4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari4.setMnemonic('2');
         BtnCari4.setText("Tampilkan Data");
         BtnCari4.setName("BtnCari4"); // NOI18N
         BtnCari4.setPreferredSize(new java.awt.Dimension(130, 23));
@@ -4039,7 +4002,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa6.add(BtnCari4);
 
         BtnAll1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll1.setMnemonic('M');
         BtnAll1.setText("Semua");
         BtnAll1.setToolTipText("Alt+M");
         BtnAll1.setName("BtnAll1"); // NOI18N
@@ -4057,7 +4019,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelBiasa6.add(BtnAll1);
 
         BtnKeluar9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar9.setMnemonic('K');
         BtnKeluar9.setText("Keluar");
         BtnKeluar9.setToolTipText("Alt+K");
         BtnKeluar9.setName("BtnKeluar9"); // NOI18N
@@ -4212,7 +4173,7 @@ public final class DlgReg extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRw);
-        TNoRw.setBounds(81, 42, 190, 23);
+        TNoRw.setBounds(81, 42, 125, 23);
 
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Tgl. Reg. :");
@@ -4277,7 +4238,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TAlmt.setBounds(500, 72, 250, 23);
 
         BtnPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPasien.setMnemonic('1');
         BtnPasien.setToolTipText("ALt+1");
         BtnPasien.setName("BtnPasien"); // NOI18N
         BtnPasien.addActionListener(new java.awt.event.ActionListener() {
@@ -4322,7 +4282,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TPoli.setBounds(81, 100, 282, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnDokter.setMnemonic('3');
         BtnDokter.setToolTipText("ALt+3");
         BtnDokter.setName("BtnDokter"); // NOI18N
         BtnDokter.addActionListener(new java.awt.event.ActionListener() {
@@ -4334,7 +4293,6 @@ public final class DlgReg extends javax.swing.JDialog {
         BtnDokter.setBounds(370, 130, 28, 23);
 
         BtnUnit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnUnit.setMnemonic('4');
         BtnUnit.setToolTipText("ALt+4");
         BtnUnit.setName("BtnUnit"); // NOI18N
         BtnUnit.addActionListener(new java.awt.event.ActionListener() {
@@ -4380,7 +4338,6 @@ public final class DlgReg extends javax.swing.JDialog {
         nmpnj.setBounds(572, 102, 279, 23);
 
         btnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnPenjab.setMnemonic('2');
         btnPenjab.setToolTipText("ALt+2");
         btnPenjab.setName("btnPenjab"); // NOI18N
         btnPenjab.addActionListener(new java.awt.event.ActionListener() {
@@ -4408,7 +4365,6 @@ public final class DlgReg extends javax.swing.JDialog {
         AsalRujukan.setBounds(500, 132, 351, 23);
 
         btnPenjab1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnPenjab1.setMnemonic('2');
         btnPenjab1.setToolTipText("ALt+2");
         btnPenjab1.setName("btnPenjab1"); // NOI18N
         btnPenjab1.addActionListener(new java.awt.event.ActionListener() {
@@ -4458,7 +4414,6 @@ public final class DlgReg extends javax.swing.JDialog {
         nmsuku.setBounds(990, 42, 160, 23);
 
         BtnSuku.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSuku.setMnemonic('1');
         BtnSuku.setToolTipText("ALt+1");
         BtnSuku.setName("BtnSuku"); // NOI18N
         BtnSuku.addActionListener(new java.awt.event.ActionListener() {
@@ -4480,7 +4435,6 @@ public final class DlgReg extends javax.swing.JDialog {
         nmbahasa.setBounds(990, 72, 160, 23);
 
         BtnBahasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnBahasa.setMnemonic('1');
         BtnBahasa.setToolTipText("ALt+1");
         BtnBahasa.setName("BtnBahasa"); // NOI18N
         BtnBahasa.addActionListener(new java.awt.event.ActionListener() {
@@ -4566,7 +4520,6 @@ public final class DlgReg extends javax.swing.JDialog {
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
-        ChkInput.setMnemonic('I');
         ChkInput.setText(".: Input Data");
         ChkInput.setToolTipText("Alt+I");
         ChkInput.setBorderPainted(true);
@@ -4665,7 +4618,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass8.add(CrDokter);
 
         BtnSeek3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek3.setMnemonic('6');
         BtnSeek3.setToolTipText("ALt+6");
         BtnSeek3.setName("BtnSeek3"); // NOI18N
         BtnSeek3.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -4688,7 +4640,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass8.add(CrPoli);
 
         BtnSeek4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek4.setMnemonic('5');
         BtnSeek4.setToolTipText("ALt+5");
         BtnSeek4.setName("BtnSeek4"); // NOI18N
         BtnSeek4.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -4746,7 +4697,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass7.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('7');
         BtnCari.setText("Tampilkan Data");
         BtnCari.setToolTipText("Alt+7");
         BtnCari.setName("BtnCari"); // NOI18N
@@ -4770,7 +4720,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpan.setMnemonic('S');
         BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
@@ -4788,7 +4737,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(BtnSimpan);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal.setMnemonic('B');
         BtnBatal.setText("Baru");
         BtnBatal.setToolTipText("Alt+B");
         BtnBatal.setName("BtnBatal"); // NOI18N
@@ -4806,7 +4754,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(BtnBatal);
 
         BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnEdit.setMnemonic('G');
         BtnEdit.setText("Ganti");
         BtnEdit.setToolTipText("Alt+G");
         BtnEdit.setName("BtnEdit"); // NOI18N
@@ -4824,7 +4771,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(BtnEdit);
 
         BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
-        BtnHapus.setMnemonic('H');
         BtnHapus.setText("Hapus");
         BtnHapus.setToolTipText("Alt+H");
         BtnHapus.setName("BtnHapus"); // NOI18N
@@ -4842,7 +4788,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(BtnHapus);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
         BtnPrint.setName("BtnPrint"); // NOI18N
@@ -4860,7 +4805,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(BtnPrint);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('M');
         BtnAll.setText("Semua Data");
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
@@ -4891,7 +4835,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass6.add(LCount);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -5078,7 +5021,6 @@ public final class DlgReg extends javax.swing.JDialog {
         cmbAntrian.setBounds(615, 20, 110, 23);
 
         BtnSetNomor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
-        BtnSetNomor.setMnemonic('N');
         BtnSetNomor.setText("Set Nomor");
         BtnSetNomor.setToolTipText("Alt+N");
         BtnSetNomor.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -5418,7 +5360,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass14.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpanOperator.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/man1-24.png"))); // NOI18N
-        BtnSimpanOperator.setMnemonic('O');
         BtnSimpanOperator.setText("Simpan Operator");
         BtnSimpanOperator.setToolTipText("Alt+O");
         BtnSimpanOperator.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -5433,7 +5374,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass14.add(BtnSimpanOperator);
 
         BtnCekAudio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/icons8-audio-24.png"))); // NOI18N
-        BtnCekAudio.setMnemonic('U');
         BtnCekAudio.setText("Cek Audio");
         BtnCekAudio.setToolTipText("Alt+U");
         BtnCekAudio.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -5448,7 +5388,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass14.add(BtnCekAudio);
 
         BtnKeluar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar1.setMnemonic('K');
         BtnKeluar1.setText("Keluar");
         BtnKeluar1.setToolTipText("Alt+K");
         BtnKeluar1.setName("BtnKeluar1"); // NOI18N
@@ -5644,7 +5583,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame31.add(TCari1);
 
         BtnCari3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari3.setMnemonic('7');
         BtnCari3.setText("Tampilkan Data");
         BtnCari3.setToolTipText("Alt+7");
         BtnCari3.setName("BtnCari3"); // NOI18N
@@ -5664,7 +5602,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame32.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 9));
 
         BtnBatal1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBatal1.setMnemonic('B');
         BtnBatal1.setText("Baru");
         BtnBatal1.setToolTipText("Alt+B");
         BtnBatal1.setName("BtnBatal1"); // NOI18N
@@ -5682,7 +5619,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame32.add(BtnBatal1);
 
         BtnEdit1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
-        BtnEdit1.setMnemonic('G');
         BtnEdit1.setText("Ganti");
         BtnEdit1.setToolTipText("Alt+G");
         BtnEdit1.setName("BtnEdit1"); // NOI18N
@@ -5700,7 +5636,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame32.add(BtnEdit1);
 
         BtnAll3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll3.setMnemonic('M');
         BtnAll3.setText("Semua Data");
         BtnAll3.setToolTipText("Alt+M");
         BtnAll3.setName("BtnAll3"); // NOI18N
@@ -5713,7 +5648,6 @@ public final class DlgReg extends javax.swing.JDialog {
         internalFrame32.add(BtnAll3);
 
         BtnKeluar7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar7.setMnemonic('K');
         BtnKeluar7.setText("Keluar");
         BtnKeluar7.setToolTipText("Alt+K");
         BtnKeluar7.setName("BtnKeluar7"); // NOI18N
@@ -5928,7 +5862,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass11.add(tglB);
 
         BtnCari1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari1.setMnemonic('7');
         BtnCari1.setText("Tampilkan Data");
         BtnCari1.setToolTipText("Alt+7");
         BtnCari1.setName("BtnCari1"); // NOI18N
@@ -5946,7 +5879,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass11.add(BtnCari1);
 
         BtnRestor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/42a.png"))); // NOI18N
-        BtnRestor.setMnemonic('7');
         BtnRestor.setText("Restore Diproses");
         BtnRestor.setToolTipText("Alt+7");
         BtnRestor.setIconTextGap(8);
@@ -5960,7 +5892,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass11.add(BtnRestor);
 
         BtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/34.png"))); // NOI18N
-        BtnReset.setMnemonic('N');
         BtnReset.setText("Reset Nomor");
         BtnReset.setToolTipText("Alt+N");
         BtnReset.setIconTextGap(8);
@@ -5974,7 +5905,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass11.add(BtnReset);
 
         BtnKeluar6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar6.setMnemonic('K');
         BtnKeluar6.setText("Keluar");
         BtnKeluar6.setToolTipText("Alt+K");
         BtnKeluar6.setName("BtnKeluar6"); // NOI18N
@@ -6027,7 +5957,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass15.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 9));
 
         BtnCari2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari2.setMnemonic('7');
         BtnCari2.setText("Tampilkan Data");
         BtnCari2.setToolTipText("Alt+7");
         BtnCari2.setName("BtnCari2"); // NOI18N
@@ -6040,7 +5969,6 @@ public final class DlgReg extends javax.swing.JDialog {
         panelGlass15.add(BtnCari2);
 
         BtnKeluar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar4.setMnemonic('K');
         BtnKeluar4.setText("Keluar");
         BtnKeluar4.setToolTipText("Alt+K");
         BtnKeluar4.setName("BtnKeluar4"); // NOI18N

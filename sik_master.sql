@@ -11,7 +11,7 @@
  Target Server Version : 100131 (10.1.31-MariaDB)
  File Encoding         : 65001
 
- Date: 28/12/2026 16:40:08
+ Date: 29/12/2026 15:34:59
 */
 
 SET NAMES utf8mb4;
@@ -246720,7 +246720,6 @@ CREATE TABLE `master_pemeriksaan_laboratorium_medqlab`  (
 -- ----------------------------
 -- Records of master_pemeriksaan_laboratorium_medqlab
 -- ----------------------------
-INSERT INTO `master_pemeriksaan_laboratorium_medqlab` VALUES ('1', 'Paket', '', '');
 INSERT INTO `master_pemeriksaan_laboratorium_medqlab` VALUES ('10', 'URINALISA', '', '');
 INSERT INTO `master_pemeriksaan_laboratorium_medqlab` VALUES ('100', 'Elektrolit + Kalsium', 'PKP0006', '');
 INSERT INTO `master_pemeriksaan_laboratorium_medqlab` VALUES ('101', 'Total Protein', 'PK00077', '');
@@ -438868,6 +438867,76 @@ INSERT INTO `rme_jenis_pemeriksaan` VALUES ('USG', 'Ultrasonografi (USG)');
 INSERT INTO `rme_jenis_pemeriksaan` VALUES ('USK', 'USG Kandungan');
 
 -- ----------------------------
+-- Table structure for rme_mpp_jawaban
+-- ----------------------------
+DROP TABLE IF EXISTS `rme_mpp_jawaban`;
+CREATE TABLE `rme_mpp_jawaban`  (
+  `kode_transaksi` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `kode_pertanyaan` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `kode_field` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'utama',
+  `urutan_jawaban` smallint UNSIGNED NOT NULL DEFAULT 1,
+  `jawaban` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  PRIMARY KEY (`kode_transaksi`, `kode_pertanyaan`, `kode_field`, `urutan_jawaban`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of rme_mpp_jawaban
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for rme_mpp_pertanyaan
+-- ----------------------------
+DROP TABLE IF EXISTS `rme_mpp_pertanyaan`;
+CREATE TABLE `rme_mpp_pertanyaan`  (
+  `kode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `pertanyaan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `form` enum('A','B','C') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `column_form` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `jenis_input` enum('checkbox','radio','select','text','textarea','number','date','datetime','checkbox_group','label') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'checkbox',
+  `komponen` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `aturan_tampil` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `opsi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `no_urut` int NOT NULL DEFAULT 0,
+  `parent_kode` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `wajib` tinyint(1) NOT NULL DEFAULT 0,
+  `aktif` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`kode`) USING BTREE,
+  INDEX `idx_form_column`(`form` ASC, `column_form` ASC, `aktif` ASC, `no_urut` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of rme_mpp_pertanyaan
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for rme_mpp_transaksi
+-- ----------------------------
+DROP TABLE IF EXISTS `rme_mpp_transaksi`;
+CREATE TABLE `rme_mpp_transaksi`  (
+  `kode_transaksi` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `tgl_transaksi` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `nip_petugas` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `status_rawat` enum('Ralan','Ranap') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `ruang_rawat` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `status` enum('draft','proses','selesai','ditandatangani','dibatalkan') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'draft',
+  `tanggal_ttd` datetime NULL DEFAULT NULL,
+  `nip_penandatangan` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `catatan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `waktu_simpan` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`kode_transaksi`) USING BTREE,
+  INDEX `idx_no_rawat`(`no_rawat` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE,
+  INDEX `idx_tgl_transaksi`(`tgl_transaksi` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of rme_mpp_transaksi
+-- ----------------------------
+
+-- ----------------------------
 -- Table structure for rujuk
 -- ----------------------------
 DROP TABLE IF EXISTS `rujuk`;
@@ -439016,6 +439085,326 @@ CREATE TABLE `runtext`  (
 
 -- ----------------------------
 -- Records of runtext
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_allergy_intolerance
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_allergy_intolerance`;
+CREATE TABLE `satu_sehat_2027_allergy_intolerance`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `alergi` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `id_allergy_intolerance` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID AllergyIntolerance dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per alergi pasien' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_allergy_intolerance
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_condition
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_condition`;
+CREATE TABLE `satu_sehat_2027_condition`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kd_penyakit` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `id_condition` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Condition dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per diagnosis (ICD-10)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_condition
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_kunjungan
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_kunjungan`;
+CREATE TABLE `satu_sehat_2027_kunjungan`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kode_ruang_layanan` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'kd_poli (ralan/igd) atau kd_bangsal terakhir (ranap)',
+  `id_encounter` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Encounter dari SATUSEHAT',
+  `id_encounter_selesai` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID EncounterSelesai dari SATUSEHAT',
+  `id_service_request_ranap` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ServiceRequest dari SATUSEHAT',
+  `id_composition` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Composition dari SATUSEHAT',
+  `id_patient_bayi` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Patient dari SATUSEHAT',
+  `id_related_person_ibu` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID RelatedPerson dari SATUSEHAT',
+  `id_encounter_asal` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID EncounterAsal dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE,
+  INDEX `ix_ruang`(`layanan` ASC, `kode_ruang_layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per kunjungan: Encounter, penutupan, permintaan rawat inap (asal masuk), resume, bayi baru lahir' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_kunjungan
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_lab
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_lab`;
+CREATE TABLE `satu_sehat_2027_lab`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kd_jenis_prw` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `tgl_periksa` date NULL DEFAULT NULL,
+  `jam_periksa` time NULL DEFAULT NULL,
+  `id_service_request` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ServiceRequest dari SATUSEHAT',
+  `id_specimen` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Specimen dari SATUSEHAT',
+  `id_diagnostic_report` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID DiagnosticReport dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per pemeriksaan laboratorium: ServiceRequest, Specimen, DiagnosticReport' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_lab
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_lab_item
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_lab_item`;
+CREATE TABLE `satu_sehat_2027_lab_item`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kd_jenis_prw` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `tgl_periksa` date NULL DEFAULT NULL,
+  `jam_periksa` time NULL DEFAULT NULL,
+  `item` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'id_template / kode LIS',
+  `id_service_request` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ServiceRequest dari SATUSEHAT',
+  `id_specimen` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Specimen dari SATUSEHAT',
+  `id_observation` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ObservationHasil dari SATUSEHAT',
+  `id_diagnostic_report` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID DiagnosticReport dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per item hasil laboratorium (skema beberapa: permintaan & laporan per item untuk hasil LIS)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_lab_item
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_obat
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_obat`;
+CREATE TABLE `satu_sehat_2027_obat`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `tgl_perawatan` date NULL DEFAULT NULL,
+  `jam` time NULL DEFAULT NULL,
+  `kode_brng` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `id_medication` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Medication dari SATUSEHAT',
+  `id_medication_request` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID MedicationRequest dari SATUSEHAT',
+  `id_medication_dispense` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID MedicationDispense dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per obat: Medication, MedicationRequest (resep), MedicationDispense (diserahkan farmasi)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_obat
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_observation_ttv
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_observation_ttv`;
+CREATE TABLE `satu_sehat_2027_observation_ttv`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `momen` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'masuk / harian / pulang / periksa / triase',
+  `waktu_ukur` datetime NULL DEFAULT NULL,
+  `kode_loinc` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `id_observation` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Observation dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per tanda vital (per kode LOINC: suhu, tensi, nadi, napas, TB, BB, ...)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_observation_ttv
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_pengaturan
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_pengaturan`;
+CREATE TABLE `satu_sehat_2027_pengaturan`  (
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `kunci` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `nilai` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `waktu` datetime NOT NULL,
+  PRIMARY KEY (`lingkungan`, `kunci`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_pengaturan
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_pengguna
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_pengguna`;
+CREATE TABLE `satu_sehat_2027_pengguna`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nama_pengguna` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `nama_lengkap` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `peran` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `hash` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `aktif` tinyint NOT NULL DEFAULT 1,
+  `wajib_ganti` tinyint NOT NULL DEFAULT 1,
+  `versi` int NOT NULL DEFAULT 1,
+  `dibuat` datetime NULL DEFAULT NULL,
+  `diubah` datetime NULL DEFAULT NULL,
+  `login_terakhir` datetime NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `nama_pengguna`(`nama_pengguna` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_pengguna
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_procedure
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_procedure`;
+CREATE TABLE `satu_sehat_2027_procedure`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kode` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `id_procedure` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID Procedure dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per tindakan (ICD-9-CM)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_procedure
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_radiologi
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_radiologi`;
+CREATE TABLE `satu_sehat_2027_radiologi`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci_baris` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'penanda unik baris (dipakai aplikasi)',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat (JOIN ke reg_periksa)',
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `kd_jenis_prw` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `tgl_periksa` date NULL DEFAULT NULL,
+  `jam_periksa` time NULL DEFAULT NULL,
+  `id_service_request` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ServiceRequest dari SATUSEHAT',
+  `id_imaging_study` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ImagingStudy dari SATUSEHAT',
+  `id_observation` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID ObservationHasil dari SATUSEHAT',
+  `id_diagnostic_report` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID DiagnosticReport dari SATUSEHAT',
+  `diubah` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_baris`(`lingkungan` ASC, `kunci_baris` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC, `layanan` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'SATUSEHAT per pemeriksaan radiologi: ServiceRequest, ImagingStudy, Observation (bacaan), DiagnosticReport' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_radiologi
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_status
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_status`;
+CREATE TABLE `satu_sehat_2027_status`  (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'staging / production',
+  `kunci` varchar(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'item: Resource|No.Rawat|...',
+  `id_kunjungan` varchar(24) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'No. Rawat, + #RJ / #IGD untuk rawat jalan / IGD',
+  `no_rawat` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `layanan` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ranap / ralan / igd',
+  `resource` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `tabel_sik` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'tabel ID di sik tempat id_fhir ditulis',
+  `status` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'ok | gagal | lewat (belum bisa dikirim)',
+  `id_fhir` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'ID dari SATUSEHAT (sama dengan kolom id_ di sik)',
+  `pesan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT 'alasan tertahan / pesan error SATUSEHAT',
+  `http` int NULL DEFAULT NULL,
+  `coba` int NOT NULL DEFAULT 0 COMMENT 'jumlah percobaan',
+  `sidik` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'hash request terakhir yang diterima (deteksi perubahan)',
+  `berubah` tinyint NOT NULL DEFAULT 0 COMMENT '1 data SIMRS berubah (perlu PUT), 2 sudah tidak ada di SIMRS',
+  `waktu_awal` datetime NOT NULL,
+  `waktu_akhir` datetime NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_kunci`(`lingkungan` ASC, `kunci` ASC) USING BTREE,
+  INDEX `ix_kunjungan`(`lingkungan` ASC, `id_kunjungan` ASC) USING BTREE,
+  INDEX `ix_status`(`lingkungan` ASC, `status` ASC, `resource` ASC) USING BTREE,
+  INDEX `ix_rawat`(`no_rawat` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = 'Keadaan terakhir tiap item SATUSEHAT (JANGAN dihapus berkala)' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_status
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for satu_sehat_2027_status_resource
+-- ----------------------------
+DROP TABLE IF EXISTS `satu_sehat_2027_status_resource`;
+CREATE TABLE `satu_sehat_2027_status_resource`  (
+  `lingkungan` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `no_rawat` varchar(24) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `resource` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `urut` int NOT NULL,
+  `keadaan` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `jumlah_data` int NOT NULL DEFAULT 0,
+  `ok` int NOT NULL DEFAULT 0,
+  `alasan` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `waktu` datetime NOT NULL,
+  PRIMARY KEY (`lingkungan`, `no_rawat`, `resource`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of satu_sehat_2027_status_resource
 -- ----------------------------
 
 -- ----------------------------

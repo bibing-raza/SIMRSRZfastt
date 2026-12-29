@@ -44,7 +44,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
 
         tabMode = new DefaultTableModel(null, new String[]{
             "kd_jenis_prw", "Kategori Pemeriksaan", "id_template", "Nama Pemeriksaan Lab.", "kdsatset", "Display Pemeriksaan",
-            "kdSpes", "Spesimen Display Pemeriksaan", "kd_mapping"
+            "kdSpes", "Spesimen Display Pemeriksaan", "kd_mapping", "Permintaan / Hasil", "Satuan", "Satuan Ucum"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -56,7 +56,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         tbLabRs.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbLabRs.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < 12; i++) {
             TableColumn column = tbLabRs.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setMinWidth(0);
@@ -81,13 +81,19 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (i == 8) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
+            } else if (i == 9) {
+                column.setPreferredWidth(130);
+            } else if (i == 10) {
+                column.setPreferredWidth(80);
+            } else if (i == 11) {
+                column.setPreferredWidth(120);
             }
         }
         tbLabRs.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabMode1 = new DefaultTableModel(null, new String[]{
-            "Kategori", "Nama Pemeriksaan", "permintaan_hasil", "Kode Satusehat", "Display Pemeriksaan", "Spesimen", "Kode Spesimen",
-            "Nama Display Spesiman", "satuan", "satuan_ucum", "Metode Analisis", "Tipe Hasil", "Komponen", "Property", "timing", "scale", "Method", "kd_mapping"
+            "Kategori", "Nama Pemeriksaan", "Permintaan / Hasil", "Kode Satusehat", "Display Pemeriksaan", "Spesimen", "Kode Spesimen",
+            "Nama Display Spesiman", "Satuan", "Satuan Ucum", "Metode Analisis", "Tipe Hasil", "Komponen", "Property", "timing", "scale", "Method", "kd_mapping"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -106,8 +112,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (i == 1) {
                 column.setPreferredWidth(350);
             } else if (i == 2) {
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
+                column.setPreferredWidth(130);
             } else if (i == 3) {
                 column.setPreferredWidth(100);
             } else if (i == 4) {
@@ -119,11 +124,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (i == 7) {
                 column.setPreferredWidth(350);
             } else if (i == 8) {
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
+                column.setPreferredWidth(80);
             } else if (i == 9) {
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
+                column.setPreferredWidth(120);
             } else if (i == 10) {
                 column.setPreferredWidth(200);
             } else if (i == 11) {
@@ -149,7 +152,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         
         tabMode2 = new DefaultTableModel(null, new String[]{
             "id", "Nama Pemeriksaan Lab. (Medqlab)", "kdsatset", "Display Pemeriksaan", "kdSpes", "Spesimen Display Pemeriksaan",
-            "kd_mapping", "name"
+            "kd_mapping", "name", "Permintaan / Hasil", "Satuan", "Satuan Ucum"
         }) {
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex) {
@@ -161,7 +164,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         tbLabMed.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbLabMed.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < 11; i++) {
             TableColumn column = tbLabMed.getColumnModel().getColumn(i);
             if (i == 0) {
                 column.setMinWidth(0);
@@ -184,7 +187,13 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (i == 7) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
-            } 
+            } else if (i == 8) {
+                column.setPreferredWidth(130);
+            } else if (i == 9) {
+                column.setPreferredWidth(80);
+            } else if (i == 10) {
+                column.setPreferredWidth(120);
+            }
         }
         tbLabMed.setDefaultRenderer(Object.class, new WarnaTable());
         
@@ -242,6 +251,12 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TkdSpesimen = new widget.TextBox();
         jLabel20 = new widget.Label();
         TnmDisplaySpesimen = new widget.TextBox();
+        jLabel21 = new widget.Label();
+        Tpermintaan = new widget.TextBox();
+        jLabel22 = new widget.Label();
+        Tsatuan = new widget.TextBox();
+        jLabel23 = new widget.Label();
+        TsatuanUcum = new widget.TextBox();
         panelGlass10 = new widget.panelisi();
         TabLab = new javax.swing.JTabbedPane();
         panelGlass11 = new widget.panelisi();
@@ -321,7 +336,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TnmKategori.setEditable(false);
         TnmKategori.setName("TnmKategori"); // NOI18N
         PanelInput.add(TnmKategori);
-        TnmKategori.setBounds(360, 10, 520, 23);
+        TnmKategori.setBounds(360, 10, 420, 23);
 
         jLabel15.setForeground(new java.awt.Color(0, 0, 0));
         jLabel15.setText("Kode Pemeriksaan :");
@@ -343,7 +358,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TnmPemeriksaan.setEditable(false);
         TnmPemeriksaan.setName("TnmPemeriksaan"); // NOI18N
         PanelInput.add(TnmPemeriksaan);
-        TnmPemeriksaan.setBounds(360, 38, 520, 23);
+        TnmPemeriksaan.setBounds(360, 38, 420, 23);
 
         jLabel17.setForeground(new java.awt.Color(0, 0, 0));
         jLabel17.setText("Kode Satu Sehat :");
@@ -365,7 +380,7 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TnmDisplay.setEditable(false);
         TnmDisplay.setName("TnmDisplay"); // NOI18N
         PanelInput.add(TnmDisplay);
-        TnmDisplay.setBounds(360, 66, 520, 23);
+        TnmDisplay.setBounds(360, 66, 420, 23);
 
         jLabel19.setForeground(new java.awt.Color(0, 0, 0));
         jLabel19.setText("<html><div style=\"text-align: right;\">Kode Spesimen :<br>Satu Sehat&nbsp;&nbsp;</div></html>");
@@ -387,7 +402,40 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TnmDisplaySpesimen.setEditable(false);
         TnmDisplaySpesimen.setName("TnmDisplaySpesimen"); // NOI18N
         PanelInput.add(TnmDisplaySpesimen);
-        TnmDisplaySpesimen.setBounds(360, 94, 520, 23);
+        TnmDisplaySpesimen.setBounds(360, 94, 420, 23);
+
+        jLabel21.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel21.setText("Permintaan/Hasil :");
+        jLabel21.setName("jLabel21"); // NOI18N
+        PanelInput.add(jLabel21);
+        jLabel21.setBounds(780, 66, 110, 23);
+
+        Tpermintaan.setEditable(false);
+        Tpermintaan.setName("Tpermintaan"); // NOI18N
+        PanelInput.add(Tpermintaan);
+        Tpermintaan.setBounds(895, 66, 200, 23);
+
+        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel22.setText("Satuan :");
+        jLabel22.setName("jLabel22"); // NOI18N
+        PanelInput.add(jLabel22);
+        jLabel22.setBounds(780, 94, 110, 23);
+
+        Tsatuan.setEditable(false);
+        Tsatuan.setName("Tsatuan"); // NOI18N
+        PanelInput.add(Tsatuan);
+        Tsatuan.setBounds(895, 94, 100, 23);
+
+        jLabel23.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel23.setText("Satuan Ucum :");
+        jLabel23.setName("jLabel23"); // NOI18N
+        PanelInput.add(jLabel23);
+        jLabel23.setBounds(995, 94, 94, 23);
+
+        TsatuanUcum.setEditable(false);
+        TsatuanUcum.setName("TsatuanUcum"); // NOI18N
+        PanelInput.add(TsatuanUcum);
+        TsatuanUcum.setBounds(1095, 94, 190, 23);
 
         internalFrame1.add(PanelInput, java.awt.BorderLayout.PAGE_START);
 
@@ -1096,6 +1144,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
     private widget.TextBox TnmDisplaySpesimen;
     private widget.TextBox TnmKategori;
     private widget.TextBox TnmPemeriksaan;
+    private widget.TextBox Tpermintaan;
+    private widget.TextBox Tsatuan;
+    private widget.TextBox TsatuanUcum;
     private widget.ComboBox cmbMaping;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel10;
@@ -1109,6 +1160,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
     private widget.Label jLabel18;
     private widget.Label jLabel19;
     private widget.Label jLabel20;
+    private widget.Label jLabel21;
+    private widget.Label jLabel22;
+    private widget.Label jLabel23;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
@@ -1132,7 +1186,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             if (cmbMaping.getSelectedIndex() == 0) {
                 ps = koneksi.prepareStatement("select jpl.kd_jenis_prw, jpl.nm_perawatan, tl.id_template, tl.Pemeriksaan, if(tl.kode_satusehat='','',tl.kode_satusehat) kdSatset, "
                         + "if(tl.kode_satusehat='','',ssmpl.display) nmdisplay, if(tl.spesimen_kode='','',tl.spesimen_kode) kdSpes, "
-                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping from jns_perawatan_lab jpl "
+                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping, "
+                        + "if(tl.kode_satusehat='','',ssmpl.permintaan_hasil) permintaan, if(tl.kode_satusehat='','',ssmpl.satuan) satuan, "
+                        + "if(tl.kode_satusehat='','',ssmpl.satuan_ucum) satuanUcum from jns_perawatan_lab jpl "
                         + "inner join template_laboratorium tl on tl.kd_jenis_prw=jpl.kd_jenis_prw "
                         + "left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=tl.kd_mapping where "
                         + "jpl.status='1' and jpl.nm_perawatan like ? or "
@@ -1143,7 +1199,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (cmbMaping.getSelectedIndex() == 1) {
                 ps = koneksi.prepareStatement("select jpl.kd_jenis_prw, jpl.nm_perawatan, tl.id_template, tl.Pemeriksaan, if(tl.kode_satusehat='','',tl.kode_satusehat) kdSatset, "
                         + "if(tl.kode_satusehat='','',ssmpl.display) nmdisplay, if(tl.spesimen_kode='','',tl.spesimen_kode) kdSpes, "
-                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping from jns_perawatan_lab jpl "
+                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping, "
+                        + "if(tl.kode_satusehat='','',ssmpl.permintaan_hasil) permintaan, if(tl.kode_satusehat='','',ssmpl.satuan) satuan, "
+                        + "if(tl.kode_satusehat='','',ssmpl.satuan_ucum) satuanUcum from jns_perawatan_lab jpl "
                         + "inner join template_laboratorium tl on tl.kd_jenis_prw=jpl.kd_jenis_prw "
                         + "left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=tl.kd_mapping where "
                         + "jpl.status='1' and tl.spesimen_kode='' and jpl.nm_perawatan like ? or "
@@ -1154,7 +1212,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             } else if (cmbMaping.getSelectedIndex() == 2) {
                 ps = koneksi.prepareStatement("select jpl.kd_jenis_prw, jpl.nm_perawatan, tl.id_template, tl.Pemeriksaan, if(tl.kode_satusehat='','',tl.kode_satusehat) kdSatset, "
                         + "if(tl.kode_satusehat='','',ssmpl.display) nmdisplay, if(tl.spesimen_kode='','',tl.spesimen_kode) kdSpes, "
-                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping from jns_perawatan_lab jpl "
+                        + "if(tl.spesimen_kode='','',concat(ssmpl.spesimen_display,' (',ssmpl.spesimen,')')) nmSpesimen, tl.kd_mapping, "
+                        + "if(tl.kode_satusehat='','',ssmpl.permintaan_hasil) permintaan, if(tl.kode_satusehat='','',ssmpl.satuan) satuan, "
+                        + "if(tl.kode_satusehat='','',ssmpl.satuan_ucum) satuanUcum from jns_perawatan_lab jpl "
                         + "inner join template_laboratorium tl on tl.kd_jenis_prw=jpl.kd_jenis_prw "
                         + "left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=tl.kd_mapping where "
                         + "jpl.status='1' and tl.spesimen_kode<>'' and jpl.nm_perawatan like ? or "
@@ -1179,7 +1239,10 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
                         rs.getString("nmdisplay"),
                         rs.getString("kdSpes"),
                         rs.getString("nmSpesimen"),
-                        rs.getString("kd_mapping")
+                        rs.getString("kd_mapping"),
+                        rs.getString("permintaan"),
+                        rs.getString("satuan"),
+                        rs.getString("satuanUcum")
                     });
                 }
             } catch (Exception e) {
@@ -1263,6 +1326,9 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         TnmDisplay.setText("");
         TkdSpesimen.setText("");
         TnmDisplaySpesimen.setText("");
+        Tpermintaan.setText("");
+        Tsatuan.setText("");
+        TsatuanUcum.setText("");
         kodeMapping = "";
     }
 
@@ -1275,17 +1341,23 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             TkdSatusehat.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 4).toString());
             TnmDisplay.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 5).toString());
             TkdSpesimen.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 6).toString());
-            TnmDisplaySpesimen.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 7).toString());
+            TnmDisplaySpesimen.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 7).toString());            
+            Tpermintaan.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 9).toString());
+            Tsatuan.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 10).toString());
+            TsatuanUcum.setText(tbLabRs.getValueAt(tbLabRs.getSelectedRow(), 11).toString());
         }
     }
     
     private void getDataSatset() {
         kodeMapping = "";
         if (tbLabSatset.getSelectedRow() != -1) {
-            TkdSatusehat.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 3).toString());
+            Tpermintaan.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 2).toString());
+            TkdSatusehat.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 3).toString());            
             TnmDisplay.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 4).toString());
             TkdSpesimen.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 6).toString());
             TnmDisplaySpesimen.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 7).toString());
+            Tsatuan.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 8).toString());
+            TsatuanUcum.setText(tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 9).toString());
             kodeMapping = tbLabSatset.getValueAt(tbLabSatset.getSelectedRow(), 17).toString();
         }
     }
@@ -1301,7 +1373,8 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
         try {
             if (cmbMaping.getSelectedIndex() == 0) {
                 ps2 = koneksi.prepareStatement("select mp.*, if(mp.kd_mapping='','',ssmpl.kode) kdsatset, if(mp.kd_mapping='','',ssmpl.display) displaytsatset, "
-                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset "
+                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset, "
+                        + "if(mp.kd_mapping='','',ssmpl.permintaan_hasil) permintaan, if(mp.kd_mapping='','',ssmpl.satuan) satuan, if(mp.kd_mapping='','',ssmpl.satuan_ucum) satuanUcum "
                         + "from master_pemeriksaan_laboratorium_medqlab mp left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=mp.kd_mapping where "
                         + "mp.name like ? or "
                         + "ssmpl.kode like ? or "
@@ -1310,7 +1383,8 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
                         + "ssmpl.spesimen_display like ? order by mp.id");
             } else if (cmbMaping.getSelectedIndex() == 1) {
                 ps2 = koneksi.prepareStatement("select mp.*, if(mp.kd_mapping='','',ssmpl.kode) kdsatset, if(mp.kd_mapping='','',ssmpl.display) displaytsatset, "
-                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset "
+                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset, "
+                        + "if(mp.kd_mapping='','',ssmpl.permintaan_hasil) permintaan, if(mp.kd_mapping='','',ssmpl.satuan) satuan, if(mp.kd_mapping='','',ssmpl.satuan_ucum) satuanUcum "
                         + "from master_pemeriksaan_laboratorium_medqlab mp left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=mp.kd_mapping where "
                         + "mp.kd_mapping='' and mp.name like ? or "
                         + "mp.kd_mapping='' and ssmpl.kode like ? or "
@@ -1319,7 +1393,8 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
                         + "mp.kd_mapping='' and ssmpl.spesimen_display like ? order by mp.id");
             } else if (cmbMaping.getSelectedIndex() == 2) {
                 ps2 = koneksi.prepareStatement("select mp.*, if(mp.kd_mapping='','',ssmpl.kode) kdsatset, if(mp.kd_mapping='','',ssmpl.display) displaytsatset, "
-                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset "
+                        + "if(mp.kd_mapping='','',ssmpl.spesimen_kode) kdspessatset, if(mp.kd_mapping='','',ssmpl.spesimen_display) displayspessatset, "
+                        + "if(mp.kd_mapping='','',ssmpl.permintaan_hasil) permintaan, if(mp.kd_mapping='','',ssmpl.satuan) satuan, if(mp.kd_mapping='','',ssmpl.satuan_ucum) satuanUcum "
                         + "from master_pemeriksaan_laboratorium_medqlab mp left join satu_sehat_master_pemeriksaan_laboratorium ssmpl on ssmpl.kd_mapping=mp.kd_mapping where "
                         + "mp.kd_mapping<>'' and mp.name like ? or "
                         + "mp.kd_mapping<>'' and ssmpl.kode like ? or "
@@ -1350,7 +1425,10 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
                         rs2.getString("kdspessatset"),
                         rs2.getString("displayspessatset"),
                         rs2.getString("kd_mapping"),
-                        rs2.getString("name")
+                        rs2.getString("name"),
+                        rs2.getString("permintaan"),
+                        rs2.getString("satuan"),
+                        rs2.getString("satuanUcum")
                     });
                 }
             } catch (Exception e) {
@@ -1380,7 +1458,10 @@ public final class SatuSehatMapingLaboratorium extends javax.swing.JDialog {
             TnmDisplay.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 3).toString());
             TkdSpesimen.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 4).toString());
             TnmDisplaySpesimen.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 5).toString());
-            kodeMapping = tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 6).toString();
+            kodeMapping = tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 6).toString();            
+            Tpermintaan.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 8).toString());
+            Tsatuan.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 9).toString());
+            TsatuanUcum.setText(tbLabMed.getValueAt(tbLabMed.getSelectedRow(), 10).toString());
         }
     }
     

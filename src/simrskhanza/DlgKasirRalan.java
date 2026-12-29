@@ -8741,35 +8741,15 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan mengklik data pada tabel...!!!");
             tbKasirRalan.requestFocus();
         } else {
-            if (akses.getadmin() == true) {
-                if (tbKasirRalan.getSelectedRow() != -1) {
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    DlgSuratIstirahatSakit form = new DlgSuratIstirahatSakit(null, false);
-                    form.isCek();
-                    form.setData(TNoRw.getText());
-                    form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }
-            } else if (Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "' and kode_unit ='" + kdpoli.getText() + "'").equals(kdpoli.getText())
-                    || Sequel.cariIsi("select h.kode_unit from hak_akses_unit h inner join petugas p on p.user_id = h.nip where "
-                            + "p.nip='" + akses.getkode() + "' and h.kode_unit ='" + kdpoli.getText() + "'").equals(kdpoli.getText())
-                    || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan")
-                    || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan ranap")) {
-                if (tbKasirRalan.getSelectedRow() != -1) {
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    DlgSuratIstirahatSakit form = new DlgSuratIstirahatSakit(null, false);
-                    form.isCek();
-                    form.setData(TNoRw.getText());
-                    form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }
-            } else {
-                JOptionPane.showMessageDialog(null, "Silahkan hubungi petugas poliklinik " + tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(), 6).toString() + " utk. surat istirahat sakitnya...!!!");
-                tbKasirRalan.requestFocus();
+            if (tbKasirRalan.getSelectedRow() != -1) {
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                DlgSuratIstirahatSakit form = new DlgSuratIstirahatSakit(null, false);                
+                form.setData(TNoRw.getText());
+                form.isCek();
+                form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+                form.setLocationRelativeTo(internalFrame1);
+                form.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
             }
         }
     }//GEN-LAST:event_MnSuratIstirahatSakitActionPerformed
@@ -10604,35 +10584,15 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
             JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan mengklik data pada tabel...!!!");
             tbKasirRalan.requestFocus();
         } else {
-            if (akses.getadmin() == true) {
-                if (tbKasirRalan.getSelectedRow() != -1) {
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    DlgSuratKeteranganSakit form = new DlgSuratKeteranganSakit(null, false);
-                    form.isCek();
-                    form.setData(TNoRw.getText(), kdpoli.getText(), tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(), 6).toString(), "ralan");
-                    form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }
-            } else if (Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "' and kode_unit ='" + kdpoli.getText() + "'").equals(kdpoli.getText())
-                    || Sequel.cariIsi("select h.kode_unit from hak_akses_unit h inner join petugas p on p.user_id = h.nip where "
-                            + "p.nip='" + akses.getkode() + "' and h.kode_unit ='" + kdpoli.getText() + "'").equals(kdpoli.getText())
-                    || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan")
-                    || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan ranap")) {
-                if (tbKasirRalan.getSelectedRow() != -1) {
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    DlgSuratKeteranganSakit form = new DlgSuratKeteranganSakit(null, false);
-                    form.isCek();
-                    form.setData(TNoRw.getText(), kdpoli.getText(), tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(), 6).toString(), "ralan");
-                    form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    this.setCursor(Cursor.getDefaultCursor());
-                }
-            } else {
-                JOptionPane.showMessageDialog(null, "Silahkan hubungi petugas poliklinik " + tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(), 6).toString() + " utk. surat keterangan sakitnya...!!!");
-                tbKasirRalan.requestFocus();
+            if (tbKasirRalan.getSelectedRow() != -1) {
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                DlgSuratKeteranganSakit form = new DlgSuratKeteranganSakit(null, false);                
+                form.setData(TNoRw.getText(), kdpoli.getText(), tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(), 6).toString(), "ralan");
+                form.isCek();
+                form.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+                form.setLocationRelativeTo(internalFrame1);
+                form.setVisible(true);
+                this.setCursor(Cursor.getDefaultCursor());
             }
         }
     }//GEN-LAST:event_MnSuratKeteranganSakitActionPerformed

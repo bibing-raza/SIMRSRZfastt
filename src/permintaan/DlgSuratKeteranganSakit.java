@@ -48,7 +48,7 @@ public class DlgSuratKeteranganSakit extends javax.swing.JDialog {
     private PreparedStatement ps, ps1;
     private ResultSet rs, rs1;
     private DlgCariDokter dokter = new DlgCariDokter(null, false);
-    private String bln = "", thn = "", kdkamar = "", statusRawat = "", nmunit = "", tte = "";
+    private String bln = "", thn = "", kdkamar = "", statusRawat = "", nmunit = "", tte = "", kodePoli = "";
     private int x = 0;
     private frmUtama formUtama;
 
@@ -1189,10 +1189,22 @@ public class DlgSuratKeteranganSakit extends javax.swing.JDialog {
         }
     }
     
-    public void isCek(){
-       BtnSimpan.setEnabled(akses.getsurat_sakit());       
-       BtnEdit.setEnabled(akses.getsurat_sakit());
-       BtnHapus.setEnabled(akses.getsurat_sakit());
+    public void isCek() {
+        kodePoli = Sequel.cariIsi("select kd_poli from reg_periksa where no_rawat='" + TNoRW.getText() + "'");
+        if (Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "' and kode_unit ='" + kodePoli + "'").equals(kodePoli)
+                || Sequel.cariIsi("select h.kode_unit from hak_akses_unit h inner join petugas p on p.user_id = h.nip where "
+                        + "p.nip='" + akses.getkode() + "' and h.kode_unit ='" + kodePoli + "'").equals(kodePoli)
+                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan")
+                || Sequel.cariIsi("select kode_unit from hak_akses_unit where nip='" + akses.getkode() + "'").equals("semua ralan ranap")
+                || akses.getadmin() == true) {
+            BtnSimpan.setEnabled(true);
+            BtnEdit.setEnabled(true);
+            BtnHapus.setEnabled(true);
+        } else {
+            BtnSimpan.setEnabled(false);
+            BtnEdit.setEnabled(false);
+            BtnHapus.setEnabled(false);
+        }
     }
     
     public void setData(String norw, String kdkmr, String bangsal, String stts) {
